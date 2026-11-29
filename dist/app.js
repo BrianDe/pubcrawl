@@ -1,0 +1,600 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const iconPaths = {
+ share:'<path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/>',
+ pint:'<path d="M5 4h12l-1.3 15.5c-.1.9-.7 1.5-1.5 1.5H8c-.9 0-1.4-.6-1.5-1.5L5 4Z"/><path d="M5.4 8h11M9 11l.6 6.5M17 7h1.4c3.6 0 3.6 6 .3 7.4l-2.4.7"/>',
+ pin:'<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
+ route:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',swap:'<path d="M8 20V4L4 8m4-4 4 4m4-4v16l4-4m-4 4-4-4"/>',
+ walk:'<circle cx="14" cy="4" r="1.8"/><path d="m6 13 2-4 4-1.3 3 4.8 4 .5M12 8l-2 7 4 3 1.5 4M10 15l-4 7"/>',
+ arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',fit:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>',
+ locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+ close:'<path d="m6 6 12 12m0-12L6 18"/>',check:'<path d="m4 12 5 5L20 6"/>',trash:'<path d="M4 6h16m-13 0 1 15h8l1-15M9 6V3h6v3"/>'
+};
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const originalIds=new Set(PUB_CITY.curatedIds);
+const pubs=new Map(PUB_CITY.pubs.map(p=>[p.id,p]));
+const edges=new Map([...pubs.keys()].map(id=>[id,[]]));
+function connect(a,b,meters,forward,reverse,points,original){
+ edges.get(a).push({to:b,text:forward,meters,points,original});
+ edges.get(b).push({to:a,text:reverse,meters,points:[...points].reverse(),original});
+}
+for(const e of PUB_CITY.curatedLegs)connect(...e,true);
+for(const e of PUB_CITY.legs)connect(...e,false);
+function findRoute(from,to){
+ // Keep the original curated walks when both endpoints belong to the first edition.
+ const original=originalIds.has(from)&&originalIds.has(to);
+ const costs=new Map([[from,0]]), previous=new Map(), frontier=new Set([from]);
+ while(frontier.size){
+  let closest,lowest=Infinity;
+  for(const id of frontier)if(costs.get(id)<lowest){lowest=costs.get(id);closest=id}
+  if(closest===to)break;
+  frontier.delete(closest);
+  for(const leg of edges.get(closest)){
+   if(original&&!leg.original)continue;
+   const next=lowest+leg.meters;
+   if(next>=(costs.get(leg.to)??Infinity))continue;
+   costs.set(leg.to,next);previous.set(leg.to,{id:closest,leg});frontier.add(leg.to);
+  }
+ }
+ if(!costs.has(to))throw new Error('Missing walking connection');
+ const ids=[to],legs=[];
+ let current=to;
+ while(current!==from){const link=previous.get(current);ids.unshift(link.id);legs.unshift(link.leg);current=link.id}
+ return {ids,legs,meters:costs.get(to)};
+}
+function routeLink(walk,base){
+ const url=new URL(base);
+ url.search='';url.hash='';
+ if(PUB_CITY.id!=='london')url.searchParams.set('city',PUB_CITY.id);
+ url.searchParams.set('from',walk.ids[0]);url.searchParams.set('to',walk.ids.at(-1));
+ if(walk.maxPubs)url.searchParams.set('max',walk.maxPubs);
+ if(walk.custom)url.searchParams.set('edit','1');
+ if(walk.ids.length>2)url.searchParams.set('via',walk.ids.slice(1,-1).join('.'));
+ return url.href;
+}
+function parseLimit(value){
+ const n=Number(value);
+ return Number.isInteger(n)&&n>=2&&n<=pubs.size?n:null;
+}
+function limitedStops(walk,limit){
+ if(!limit||walk.ids.length<=limit)return walk.ids;
+ // Spread the optional stops through the walk by distance, preserving their order.
+ const distances=[0];
+ for(const leg of walk.legs)distances.push(distances.at(-1)+leg.meters);
+ const ids=[walk.ids[0]];
+ let previous=0;
+ for(let i=1;i<limit-1;i++){
+  const target=walk.meters*i/(limit-1);
+  const last=walk.ids.length-(limit-i);
+  let best=previous+1;
+  while(best<last&&Math.abs(distances[best+1]-target)<Math.abs(distances[best]-target))best++;
+  ids.push(walk.ids[best]);previous=best;
+ }
+ return [...ids,walk.ids.at(-1)];
+}
+async function walkThrough(ids,maxPubs){
+ const legs=[];
+ for(let i=1;i<ids.length;i++){
+  const a=ids[i-1],b=ids[i];
+  const existing=edges.get(a).find(e=>e.to===b);
+  legs.push(existing||streetLeg(await loadStreetGraph(),pubs.get(a),pubs.get(b)));
+ }
+ return {ids,legs,meters:legs.reduce((sum,leg)=>sum+leg.meters,0),maxPubs};
+}
+async function planWalk(from,to,maxPubs,via,custom){
+ if(Array.isArray(via)){
+  const ids=[from,...via,to];
+  const valid=ids.length<=pubs.size&&new Set(ids).size===ids.length&&ids.every(id=>pubs.has(id));
+  const legacyPath=valid&&ids.slice(1).every((id,i)=>edges.get(ids[i]).some(leg=>leg.to===id));
+  const allowed=maxPubs?ids.length<=maxPubs:legacyPath;
+  if(valid&&(custom||allowed)){
+   const exact=await walkThrough(ids,maxPubs);
+   if(!maxPubs||ids.length<=maxPubs)return {...exact,custom};
+   return {...await walkThrough(limitedStops(exact,maxPubs),maxPubs),custom};
+  }
+ }
+ const base=findRoute(from,to);
+ const ids=limitedStops(base,maxPubs);
+ return ids===base.ids?{...base,maxPubs}:walkThrough(ids,maxPubs);
+}
+const options=[...pubs.values()].sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
+const normal=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const neighbourhoods=p=>[p.area,...(p.alsoIn||[])];
+const venueTypes={hotel:'Hotel bar',restaurant:'Restaurant bar'};
+function venueDetails(p){
+ return [p.hotel,p.area,p.address!==p.area?p.address:''].filter(Boolean).join(' · ');
+}
+const searchText=new Map(options.map(p=>[p.id,normal([p.name,p.hotel,...(p.aliases||[]),...(p.types||[]).map(t=>venueTypes[t]),...neighbourhoods(p),p.address].join(' '))]));
+const areas=[...new Set(options.flatMap(neighbourhoods))].sort();
+for(const area of areas)$('areaFilter').add(new Option(area,area));
+const requestedWalk=new URLSearchParams(location.search);
+const startPub=requestedWalk.get('from'),endPub=requestedWalk.get('to');
+const hasWalk=pubs.has(startPub)&&pubs.has(endPub)&&startPub!==endPub;
+$('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endPub:PUB_CITY.defaultTo;
+const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
+$('maxPubs').max=String(pubs.size);
+$('maxPubs').value=sharedLimit??'';
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+pubs.size+(PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+let picking='from',pageSize=60,showNearby=false;
+let customVia=null;
+
+function changeEndpoint(side,id){
+ $(side).value=id;
+ if(customVia)customVia=customVia.filter(stop=>stop!==id);
+ updateRoute();
+}
+async function editStops(ids){
+ if(!route||editing)return;
+ const revision=++planRevision;
+ const limit=route.maxPubs;
+ editing=true;
+ $('retryRoute').hidden=true;
+ planningStatus('Updating your walk…');
+ try{
+  const next=await walkThrough(ids,limit);
+  if(revision!==planRevision)return;
+  $('from').value=ids[0];
+  $('to').value=ids.at(-1);
+  customVia=ids.slice(1,-1);
+  route={...next,custom:true};
+  selected=null;$('popup').hidden=true;
+  editing=false;syncSelectors();renderRoute();
+  note('Walk updated · '+ids.length+' pubs.');
+ }catch{
+  if(revision!==planRevision)return;
+  editing=false;
+  planningStatus('Could not update the walk. Your previous route is still available.',true);
+  $('retryRoute').textContent='Retry edit';
+  $('retryRoute').hidden=false;$('retryRoute').onclick=()=>editStops(ids);
+ }
+}
+function mayAddStop(){
+ if(!route||editing)return false;
+ if(route.maxPubs&&route.ids.length>=route.maxPubs){
+  note('Your walk has reached its '+route.maxPubs+'-pub limit. Remove a pub or raise Maximum pubs.');
+  return false;
+ }
+ return true;
+}
+function insertStop(id,index){
+ if(!mayAddStop()||route.ids.includes(id))return;
+ const ids=[...route.ids];
+ ids.splice(index,0,id);
+ editStops(ids);
+}
+function removeStop(id){
+ if(route&&route.ids.length>2)editStops(route.ids.filter(stop=>stop!==id));
+}
+$('addStop').onclick=()=>{if(mayAddStop())openPicker('insert')};
+function syncSelectors(){
+ for(const id of ['from','to']){
+  const venue=pubs.get($(id).value);
+  $(id).textContent=venue.name;$(id).setAttribute('aria-label',(id==='from'?'Starting pub':'Destination pub')+', '+venue.name);
+ }
+}
+function renderResults(){
+ let query=normal($('pubQuery').value);
+ if(PUB_CITY.id==='seattle')query=query.replace(/\bbell town\b/g,'belltown').replace(/\bcapital hill\b/g,'capitol hill').replace(/\bfreemont\b/g,'fremont');
+ const words=query.split(' ').filter(Boolean);
+ const area=$('areaFilter').value,other=$(picking==='from'?'to':'from').value;
+ const excluded=new Set(picking==='insert'?route.ids:[other]);
+ const type=$('venueType').value;
+ const matches=options.filter(p=>(!type||p.types?.includes(type))&&!excluded.has(p.id)&&(!area||neighbourhoods(p).includes(area))&&words.every(word=>searchText.get(p.id).includes(word)));
+ const noun=PUB_CITY.id==='seattle'?'venue':'pub';
+ $('matchCount').textContent=matches.length?matches.length+' '+noun+(matches.length===1?'':'s'):'No matches. Try another name or change the filters.';
+ const list=$('pubResults');list.replaceChildren();
+ for(const p of matches.slice(0,pageSize)){
+  const b=document.createElement('button');b.className='pub-result';b.value=p.id;
+  const name=document.createElement('strong'),info=document.createElement('small');
+  name.textContent=p.name;info.textContent=venueDetails(p);
+  b.append(name,info);
+  b.onclick=()=>{
+   $('picker').close();
+   if(picking==='insert')insertStop(p.id,Number($('stopPosition').value));
+   else changeEndpoint(picking,p.id);
+  };
+  list.append(b);
+ }
+ if(matches.length>pageSize){const more=document.createElement('button');more.className='more-pubs';more.textContent=PUB_CITY.id==='seattle'?'Show more venues':'Show more pubs';more.onclick=()=>{const prior=pageSize;pageSize+=60;renderResults();$('pubResults').children[prior]?.focus()};list.append(more)}
+}
+function openPicker(id){
+ picking=id;
+ $('positionField').hidden=id!=='insert';
+ if(id==='insert'){
+  $('pickerTitle').textContent='Add a pub';
+  const position=$('stopPosition');
+  position.replaceChildren(...route.ids.map((stop,i)=>new Option('Before '+(i+1)+'. '+pubs.get(stop).name,i)));
+  position.add(new Option('After '+route.ids.length+'. '+pubs.get(route.ids.at(-1)).name,route.ids.length));
+  position.value=String(route.ids.length-1);
+ }else $('pickerTitle').textContent=id==='from'?'Choose your starting pub':'Choose your destination pub';
+ $('pubQuery').value='';$('areaFilter').value='';$('venueType').value='';pageSize=60;renderResults();$('picker').showModal();$('pubQuery').focus();
+}
+for(const id of ['from','to'])$(id).onclick=()=>openPicker(id);
+$('picker').querySelector('.dialog-close').onclick=()=>$('picker').close();
+$('picker').onclick=e=>{if(e.target===$('picker')){const r=$('picker').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('picker').close()}};
+$('pubQuery').oninput=$('areaFilter').onchange=$('venueType').onchange=()=>{pageSize=60;renderResults();$('pubResults').scrollTop=0};
+let route,step=null,selected=null,noticeTimer,view;
+const key=PUB_CITY.savedKey;
+let saved=[];
+function savedEntry(walk){
+ return {ids:[...walk.ids],meters:walk.meters,maxPubs:walk.maxPubs||null,custom:!!walk.custom};
+}
+function readSaved(value){
+ if(Array.isArray(value)){
+  const [from,to]=value;
+  return value.length===2&&from!==to&&pubs.has(from)&&pubs.has(to)?savedEntry(findRoute(from,to)):null;
+ }
+ if(!Array.isArray(value?.ids)||value.ids.length<2||value.ids.length>pubs.size||!value.ids.every(id=>pubs.has(id))||
+    new Set(value.ids).size!==value.ids.length||!Number.isFinite(value.meters)||value.meters<0)return null;
+ const limit=parseLimit(value.maxPubs);
+ if(value.maxPubs!=null&&(!limit||value.ids.length>limit))return null;
+ return {ids:value.ids,meters:value.meters,maxPubs:limit,custom:value.custom===true};
+}
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'[]');
+ if(Array.isArray(data))saved=data.map(readSaved).filter(Boolean);
+}catch{}
+function savedIndex(walk){
+ return saved.findIndex(item=>item.maxPubs===walk.maxPubs&&item.ids.length===walk.ids.length&&
+   item.ids.every((id,index)=>walk.ids[index]===id));
+}
+function note(msg){clearTimeout(noticeTimer);$('notice').textContent=msg;noticeTimer=setTimeout(()=>$('notice').textContent='',5000)}
+function persist(){try{localStorage.setItem(key,JSON.stringify(saved));return true}catch{note('Your browser could not save this walk on this device.');return false}}
+function distance(m){
+ if(PUB_CITY.id==='seattle')return m<161?Math.round(m*3.28084/10)*10+' ft':(m/1609.344).toFixed(1)+' mi';
+ return m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
+}
+const minutes=m=>Math.max(1,Math.round(m/75));
+function saveUI(){
+ const isSaved=route&&savedIndex(route)>=0;
+ $('save').innerHTML='<i>'+icon(isSaved?'check':'bookmark')+'</i>'+(isSaved?'Walk saved':'Save walk');
+ $('save').setAttribute('aria-pressed',String(isSaved));$('saveCount').textContent=saved.length?'('+saved.length+')':'';
+}
+let planRevision=0,editing=false;
+function planningStatus(message,isError=false){
+ $('routeStatus').textContent=message;$('routeStatus').classList.toggle('error',isError);
+ for(const id of ['start','save','shareWalk','addStop'])$(id).disabled=!route||editing;
+ for(const b of $('stops').querySelectorAll('.stop-remove'))b.disabled=editing;
+}
+async function updateRoute(via=null){
+ const revision=++planRevision;
+ editing=false;
+ step=null;selected=null;$('popup').hidden=true;
+ route=null;syncSelectors();renderWalking();saveUI();
+ $('retryRoute').hidden=true;$('retryRoute').textContent='Retry route';
+ $('stats').replaceChildren();$('stops').replaceChildren();$('itCount').textContent='';
+ $('markers').replaceChildren();$('trail').removeAttribute('d');$('halo').removeAttribute('d');
+ const field=$('maxPubs'),limit=parseLimit(field.value);
+ if(!field.validity.valid||(field.value!==''&&!limit)){
+  field.setAttribute('aria-invalid','true');planningStatus('Enter a whole number from 2 to '+pubs.size+', or leave the limit blank.',true);return;
+ }
+ field.removeAttribute('aria-invalid');planningStatus('Planning your walk…');
+ try{
+  const next=await planWalk($('from').value,$('to').value,limit,customVia??via,customVia!==null);
+  if(revision!==planRevision)return;
+  route=next;
+ }catch{
+  if(revision!==planRevision)return;
+  planningStatus('The walking map could not be loaded. Try again to plan this route.',true);
+  $('retryRoute').hidden=false;$('retryRoute').onclick=()=>updateRoute(via);return;
+ }
+ renderRoute();
+}
+function renderRoute(){
+ planningStatus('');
+ $('stats').innerHTML=[[route.ids.length,'pubs'],[distance(route.meters),'distance'],[minutes(route.meters)+' min','walking']].map(([a,b])=>'<div class="stat"><strong>'+a+'</strong><small>'+b+'</small></div>').join('');
+ $('itCount').textContent=route.ids.length+' pub landmarks';
+ $('stops').replaceChildren(...route.ids.map((id,i)=>{
+  const p=pubs.get(id),n=i+1,card=document.createElement('article');card.className='stop';
+  const caption=i===0?'Starting pub':i===route.ids.length-1?'Destination':'Waypoint';
+  card.innerHTML='<div class="stop-top"><span class="stop-num">'+String(n).padStart(2,'0')+'</span><span class="mini">'+caption.toUpperCase()+'</span></div><h3></h3><p></p><details><summary></summary><p></p></details>';
+  card.querySelector('h3').textContent=p.name;card.querySelector('p').textContent=[p.hotel,p.area].filter(Boolean).join(' · ');
+  card.querySelector('summary').textContent=i?'Walking directions':'Starting point';
+  card.querySelector('details p').textContent=[i?route.legs[i-1].text+' ('+distance(route.legs[i-1].meters)+')':(p.address||p.area),p.entrance].filter(Boolean).join(' ');
+  if(route.ids.length>2){
+   const remove=document.createElement('button');
+   remove.className='stop-remove edit-control';
+   remove.type='button';
+   remove.setAttribute('aria-label','Remove '+p.name+' from walk');
+   remove.innerHTML='<i>'+icon('minus')+'</i> Remove';
+   remove.onclick=()=>removeStop(id);
+   card.querySelector('.stop-top').append(remove);
+  }
+  return card;
+ }));
+ saveUI();renderWalking();fitRoute();
+}
+
+$('maxPubs').oninput=()=>updateRoute();
+$('swap').onclick=()=>{
+ const reverseVia=route?.ids.slice(1,-1).reverse();
+ if(customVia)customVia=[...customVia].reverse();
+ const a=$('from').value;$('from').value=$('to').value;$('to').value=a;updateRoute(reverseVia);
+};
+$('save').onclick=()=>{
+ const i=savedIndex(route),before=saved.slice();
+ if(i===-1)saved.unshift(savedEntry(route));else saved.splice(i,1);
+ if(!persist())saved=before;else note(i===-1?'Walk saved to this device.':'Walk removed from saved walks.');saveUI();
+};
+function openTab(isSaved){
+ $('planner').hidden=isSaved;$('saved').hidden=!isSaved;syncLocationWatch();
+ for(const [el,active] of [[$('plannerTab'),!isSaved],[$('savedTab'),isSaved]]){el.classList.toggle('current',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}
+ if(isSaved)drawSaved();else requestAnimationFrame(fitRoute);
+ window.scrollTo(0,0);
+}
+$('plannerTab').onclick=()=>openTab(false);$('savedTab').onclick=()=>openTab(true);
+function drawSaved(){
+ if(!saved.length){$('savedList').innerHTML='<div class="empty"><h2>No saved walks yet</h2><p>Choose two pubs in the route planner, then tap Save walk.</p><button class="primary">Plan a walk</button></div>';$('savedList').querySelector('button').onclick=()=>openTab(false);return}
+ $('savedList').replaceChildren(...saved.map((r,i)=>{
+  const a=r.ids[0],b=r.ids.at(-1),card=document.createElement('article');card.className='saved-card';card.innerHTML='<div><h2></h2><small></small></div><button class="primary">Open walk</button><button class="remove" aria-label="Remove saved walk"><i>'+icon('trash')+'</i></button>';
+  card.querySelector('h2').textContent=pubs.get(a).name+' → '+pubs.get(b).name;card.querySelector('small').textContent=r.ids.length+' pubs · '+distance(r.meters)+' · '+minutes(r.meters)+' min'+(r.maxPubs?' · Max '+r.maxPubs+' pubs':'');
+  card.querySelector('.primary').onclick=()=>{$('from').value=a;$('to').value=b;$('maxPubs').value=r.maxPubs??'';customVia=r.custom?r.ids.slice(1,-1):null;openTab(false);updateRoute(r.ids.slice(1,-1))};
+  card.querySelector('.remove').onclick=()=>{const before=saved.slice();saved.splice(i,1);if(!persist())saved=before;drawSaved();saveUI()};return card;
+ }));
+}
+function renderWalking(){
+ const active=step!==null;
+ $('walking').hidden=!active;$('planning').hidden=active;
+ document.querySelector('.panel-head h2').textContent=active?'On your walk':'Your walk';
+ if(!active)return;
+ const done=step>=route.legs.length,p=pubs.get(route.ids[done?route.ids.length-1:step+1]);
+ $('walking').innerHTML='<div class="mini"></div><h3></h3><div class="leg-meta"></div><p></p><div id="gpsText"></div><button class="primary"></button><button class="secondary back"></button><button class="secondary exit">End walk</button>';
+ const el=$('walking');el.querySelector('.mini').textContent=done?'DESTINATION REACHED':'LEG '+(step+1)+' OF '+route.legs.length;
+ el.querySelector('h3').textContent=done?'You’ve arrived.':p.name;
+ el.querySelector('.leg-meta').textContent=done?p.name:'From '+pubs.get(route.ids[step]).name+' · '+distance(route.legs[step].meters);
+ el.querySelector('p').textContent=done?'You’ve walked from '+pubs.get(route.ids[0]).name+' to '+p.name+'.':route.legs[step].text;
+ const next=el.querySelector('.primary');next.textContent=done?'Back to planner':'I’m at this pub';next.onclick=()=>{if(done){endWalk();return}step++;renderWalking();fitRoute()};
+ const prev=el.querySelector('.back');prev.hidden=step===0;prev.textContent='Previous leg';prev.onclick=()=>{step--;renderWalking();fitRoute()};
+ el.querySelector('.exit').hidden=done;el.querySelector('.exit').onclick=endWalk;updateGPS();
+}
+function endWalk(){step=null;selected=null;$('popup').hidden=true;renderWalking();fitRoute()}
+$('start').onclick=()=>{step=0;selected=null;$('popup').hidden=true;renderWalking();fitRoute()};
+const toMap=(p)=>projectPub(p.lon,p.lat);
+function routePoints(){
+ if(step!==null&&step<route.legs.length)return route.legs[step].points.map(p=>projectPub(...p));
+ return route.legs.flatMap(l=>l.points.map(p=>projectPub(...p)));
+}
+function visibleIds(){return step!==null&&step<route.legs.length?route.ids.slice(step,step+2):route.ids}
+const map=$('map');
+const venueCoordinates=new Map(options.map(p=>[p.id,toMap(p)]));
+$('nearby').onclick=()=>{showNearby=!showNearby;$('nearby').setAttribute('aria-pressed',String(showNearby));selected=null;$('popup').hidden=true;drawMap()};
+function bounded(cx,cy,widthScale){
+ const w=map.clientWidth,h=map.clientHeight;
+ const scale=Math.min(Math.max(widthScale,.15),Math.max(PUB_MAP.width/w,PUB_MAP.height/h));
+ const vw=w*scale,vh=h*scale;
+ return {x:vw>PUB_MAP.width?(PUB_MAP.width-vw)/2:Math.max(0,Math.min(PUB_MAP.width-vw,cx-vw/2)),y:vh>PUB_MAP.height?(PUB_MAP.height-vh)/2:Math.max(0,Math.min(PUB_MAP.height-vh,cy-vh/2)),w:vw,h:vh,scale};
+}
+function fitRoute(){
+ if(!route||!map.clientWidth)return;
+ const pts=[...routePoints(),...visibleIds().map(id=>toMap(pubs.get(id)))];
+ let x=Infinity,y=Infinity,right=-Infinity,bottom=-Infinity;
+ for(const [px,py] of pts){
+  x=Math.min(x,px);y=Math.min(y,py);right=Math.max(right,px);bottom=Math.max(bottom,py);
+ }
+ const dx=right-x,dy=bottom-y;
+ const scale=Math.max(dx/Math.max(80,map.clientWidth-130),dy/Math.max(70,map.clientHeight-122),.76);
+ view=bounded(x+dx/2,y+dy/2,scale);drawMap();
+}
+function showPub(id){
+ selected=id;const p=pubs.get(id),box=$('popup');
+ box.replaceChildren();box.hidden=false;
+ const title=document.createElement('b'),address=document.createElement('small'),close=document.createElement('button');
+ title.textContent=p.name;address.textContent=venueDetails(p);
+ close.className='close-popup';close.innerHTML=icon('close');close.setAttribute('aria-label','Close pub details');
+ close.onclick=()=>{selected=null;box.hidden=true;drawMap()};
+ box.append(title,address,close);
+ if(step===null){
+  const actions=document.createElement('div');actions.className='popup-actions';
+  for(const [side,label] of [['from','Start here'],['to','Walk here']]){
+   if(id===$('from').value||id===$('to').value)continue;
+   const select=document.createElement('button');select.textContent=label;
+   select.onclick=()=>{changeEndpoint(side,id)};actions.append(select);
+  }
+  const onRoute=route.ids.includes(id);
+  if(!onRoute||route.ids.length>2){
+   const edit=document.createElement('button');
+   edit.textContent=onRoute?'Remove from walk':'Add before destination';
+   edit.onclick=()=>onRoute?removeStop(id):insertStop(id,route.ids.length-1);
+   actions.prepend(edit);
+  }
+  if(actions.childElementCount)box.append(actions);
+ }
+ drawMap();close.focus({preventScroll:true});
+}
+function nearbyPins(routeIds){
+ const pins=[],occupied=new Set();
+ // Keep an overview readable while making more pubs available as the walker zooms in.
+ for(const p of options){
+  if(routeIds.includes(p.id))continue;
+  const [x,y]=venueCoordinates.get(p.id),px=(x-view.x)/view.scale,py=(y-view.y)/view.scale;
+  if(px<8||py<8||px>map.clientWidth-8||py>map.clientHeight-8)continue;
+  const key=Math.floor(px/35)+','+Math.floor(py/35);
+  if(occupied.has(key))continue;
+  occupied.add(key);const b=document.createElement('button');b.className='nearby-pin';
+  b.setAttribute('aria-label','Show '+p.name+' in '+p.area);b.title=p.name;
+  b.style.left=px+'px';b.style.top=py+'px';b.innerHTML=icon('pint');b.onclick=()=>showPub(p.id);pins.push(b);
+ }
+ return pins;
+}
+function drawMap(){
+ if(!view)return;
+ $('mapCanvas').setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
+ renderPubMapTiles($('baseMap'),view,map.clientWidth);
+ drawLocation();
+ if(!route)return;
+ const points=routePoints(),d=points.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join('');
+ $('halo').setAttribute('d',d);$('trail').setAttribute('d',d);
+ const ids=visibleIds(),labels=[];
+ const pins=ids.map((id,i)=>{
+  const p=pubs.get(id),[x,y]=toMap(p);
+  const b=document.createElement('button');b.className='marker'+(i===ids.length-1?' last':'')+(selected===id?' selected':'');
+  const px=(x-view.x)/view.scale,py=(y-view.y)/view.scale;
+  b.style.left=px+'px';b.style.top=py+'px';b.setAttribute('aria-label','Show '+p.name);
+  b.innerHTML='<span class="pin-shape"><i>'+icon('pint')+'</i></span>';
+  b.onclick=()=>showPub(id);
+  labels.push({b,i,px,py,text:p.name.replace(/^The /,'')});return b;
+ });
+ const boxes=[];const mapWidth=map.clientWidth;
+ // Endpoints get first choice of label position in crowded parts of the map.
+ for(const item of [labels[0],labels.at(-1),...labels.slice(1,-1)]){
+  const width=item.text.length*6.25+16,left=Math.max(4,Math.min(mapWidth-width-4,item.px-width/2));
+  const ys=[item.py+8,item.py-60];
+  for(const top of ys){
+   const box={left,right:left+width,top,bottom:top+20};
+   if(top<5||box.bottom>map.clientHeight-12||boxes.some(q=>q.left<box.right+4&&q.right>box.left-4&&q.top<box.bottom+3&&q.bottom>box.top-3))continue;
+   if(labels.some(q=>q!==item&&q.px+17>left&&q.px-17<box.right&&q.py>top&&q.py-34<box.bottom))continue;
+   const label=document.createElement('span');label.className='pin-label';label.textContent=item.text;label.style.left='calc(50% + '+(left+width/2-item.px)+'px)';label.style.top='calc(100% + '+(top-item.py)+'px)';item.b.append(label);boxes.push(box);break;
+  }
+ }
+ $('markers').replaceChildren(...(showNearby?nearbyPins(ids):[]),...pins);
+}
+function zoom(factor){if(!view)return;view=bounded(view.x+view.w/2,view.y+view.h/2,view.scale*factor);drawMap()}
+$('plus').onclick=()=>zoom(.72);$('minus').onclick=()=>zoom(1/.72);$('fit').onclick=()=>{followLocation=false;fitRoute()};
+let drag=null;
+map.onpointerdown=e=>{if(e.target.closest('button')||!view)return;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...view}}};
+map.onpointermove=e=>{if(!drag)return;followLocation=false;const v=drag.view;view=bounded(v.x+v.w/2+(drag.x-e.clientX)*v.scale,v.y+v.h/2+(drag.y-e.clientY)*v.scale,v.scale);drawMap()};
+map.onpointerup=map.onpointercancel=()=>{drag=null};
+map.onkeydown=e=>{if(e.target!==map)return;const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(shifts[e.key]&&view){e.preventDefault();followLocation=false;const [x,y]=shifts[e.key];view=bounded(view.x+view.w*(.5+.15*x),view.y+view.h*(.5+.15*y),view.scale);drawMap()}};
+// A fix belongs only to this visible page. Saved walks and share URLs use pub IDs.
+let position=null,watchId=null,watchGeneration=0,locationEnabled=false,followLocation=false;
+function inAtlas(point){
+ return point&&point.x>=0&&point.y>=0&&point.x<=PUB_MAP.width&&point.y<=PUB_MAP.height;
+}
+function drawLocation(){
+ const visible=Boolean(view&&inAtlas(position));
+ const marker=$('gpsMarker');marker.hidden=!visible;
+ if(!visible){
+  marker.style.removeProperty('left');marker.style.removeProperty('top');
+  $('gpsAccuracy').style.removeProperty('width');$('gpsAccuracy').style.removeProperty('height');return;
+ }
+ marker.style.left=(position.x-view.x)/view.scale+'px';
+ marker.style.top=(position.y-view.y)/view.scale+'px';
+ const metresPerUnit=PUB_MAP.metersPerUnit*Math.cos(position.lat*Math.PI/180);
+ const diameter=2*position.accuracy/(metresPerUnit*view.scale);
+ const ring=$('gpsAccuracy');
+ ring.hidden=!Number.isFinite(diameter)||diameter<=0;
+ if(!ring.hidden){ring.style.width=diameter+'px';ring.style.height=diameter+'px'}
+}
+function updateGPS(){
+ const el=$('gpsText');if(!el)return;
+ el.textContent='';
+ if(!inAtlas(position)||!route||step===null||step>=route.legs.length)return;
+ const p=pubs.get(route.ids[step+1]),meters=Math.hypot((p.lat-position.lat)*PUB_CITY.metresPerLat,(p.lon-position.lon)*PUB_CITY.metresPerLon);
+ el.textContent=meters<35?'Your location is close to this pub.':distance(meters)+' to the next pub as the crow flies.';el.className='leg-meta';
+}
+function clearFix(){
+ position=null;$('gpsReading').textContent='';$('centreGPS').hidden=true;drawLocation();updateGPS();
+}
+function pauseLocation(){
+ watchGeneration++;
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+ watchId=null;clearFix();
+}
+function disableLocation(){
+ if(!locationEnabled)return;
+ locationEnabled=false;followLocation=false;pauseLocation();
+ $('locate').setAttribute('aria-pressed','false');$('gpsPanel').hidden=true;$('gpsStatus').textContent='';
+ if(route)fitRoute();
+}
+function centreOnPosition(){
+ if(!inAtlas(position)||!map.clientWidth)return;
+ view=bounded(position.x,position.y,view?.scale||1);
+ drawMap();
+}
+function syncLocationWatch(){
+ if(!locationEnabled)return;
+ if(document.hidden||$('planner').hidden){pauseLocation();return}
+ if(watchId!==null)return;
+ const generation=++watchGeneration;
+ $('gpsStatus').textContent='Finding your location…';
+ const current=()=>locationEnabled&&generation===watchGeneration&&!document.hidden&&!$('planner').hidden;
+ function onFix({coords}){
+  if(!current())return;
+  const {latitude:lat,longitude:lon,accuracy}=coords;
+  if(!Number.isFinite(lat)||!Number.isFinite(lon))return;
+  const [x,y]=projectPub(lon,lat);
+  position={lat,lon,x,y,accuracy};
+  const inside=inAtlas(position);
+  $('gpsStatus').textContent=inside?'Your live location':'Your location is outside the '+PUB_CITY.name+' map';
+  const accuracyText=Number.isFinite(accuracy)?' · Accuracy ±'+Math.round(accuracy)+' m':'';
+  $('gpsReading').textContent=lat.toFixed(5)+', '+lon.toFixed(5)+accuracyText;
+  $('centreGPS').hidden=!inside;
+  if(inside&&followLocation)centreOnPosition();else drawLocation();
+  updateGPS();
+ }
+ function onError(error){
+  if(!current())return;
+  if(error.code===1){disableLocation();note('Location access is off. Allow it in your browser to show the blue dot.');return}
+  clearFix();$('gpsStatus').textContent='Waiting for a location fix…';
+ }
+ try{
+  watchId=navigator.geolocation.watchPosition(onFix,onError,{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+ }catch{
+  disableLocation();note('Location is unavailable in this browser.');
+ }
+}
+$('locate').onclick=()=>{
+ if(locationEnabled){disableLocation();return}
+ if(!navigator.geolocation){note('Location is unavailable in this browser.');return}
+ locationEnabled=true;followLocation=true;$('locate').setAttribute('aria-pressed','true');$('gpsPanel').hidden=false;
+ // Switch to location-independent tile loading before any position can move the map.
+ prepareLocalMapTiles().then(()=>{if(locationEnabled&&!document.hidden&&!$('planner').hidden)drawMap()});
+ syncLocationWatch();
+};
+$('centreGPS').onclick=()=>{followLocation=true;centreOnPosition()};
+document.addEventListener('visibilitychange',syncLocationWatch);
+window.addEventListener('pagehide',disableLocation);
+new ResizeObserver(()=>{
+ if(!map.clientWidth)return;
+ if(followLocation&&inAtlas(position))centreOnPosition();else fitRoute();
+}).observe(map);
+const shareDialog=$('shareDialog');
+$('shareWalk').onclick=()=>{
+ const url=routeLink(route,document.querySelector('link[rel=canonical]').href);
+ const image=$('routeQr');
+ try{
+  const qr=qrcode(0,'M');
+  qr.addData(url,'Byte');qr.make();
+  image.src=qr.createDataURL(6,24);image.hidden=false;
+  $('shareHint').textContent='Scan to open the same pub-by-pub route.';
+ }catch{
+  image.hidden=true;image.removeAttribute('src');
+  $('shareHint').textContent='This walk is too long for a QR code. Share the route link below.';
+ }
+ $('routeLink').value=url;
+ $('shareRouteName').textContent=pubs.get(route.ids[0]).name+' → '+pubs.get(route.ids.at(-1)).name;
+ $('shareStats').textContent=route.ids.length+' pubs · '+distance(route.meters)+' · '+minutes(route.meters)+' min';
+ $('shareStatus').textContent='';
+ $('sendRoute').hidden=typeof navigator.share!=='function';
+ shareDialog.showModal();
+};
+$('closeShare').onclick=()=>shareDialog.close();
+shareDialog.addEventListener('click',event=>{
+ if(event.target!==shareDialog)return;
+ const rect=shareDialog.getBoundingClientRect();
+ if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)shareDialog.close();
+});
+$('copyRoute').onclick=async()=>{
+ const link=$('routeLink');
+ try{
+  await navigator.clipboard.writeText(link.value);
+  $('shareStatus').textContent='Route link copied.';
+ }catch{
+  link.focus();link.select();link.setSelectionRange(0,link.value.length);
+  $('shareStatus').textContent='The route link is selected. Use Copy to share it.';
+ }
+};
+$('sendRoute').onclick=async()=>{
+ try{
+  await navigator.share({title:'Pubways · '+$('shareRouteName').textContent,url:$('routeLink').value});
+ }catch(error){
+  if(error.name!=='AbortError')$('shareStatus').textContent='Use Copy link to share this walk.';
+ }
+};
+const sharedVia=hasWalk?requestedWalk.get('via'):null;
+const sharedStops=sharedVia?sharedVia.split('.'):null;
+if(hasWalk&&requestedWalk.get('edit')==='1')customVia=sharedStops??[];
+updateRoute(sharedStops);

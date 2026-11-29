@@ -1,0 +1,12 @@
+{
+  "width": 12288,
+  "height": 18432,
+  "tileSize": 2048,
+  "columns": 6,
+  "rows": 9,
+  "westMercator": -13633919.861170318,
+  "northMercator": 6066042.5647115875,
+  "metersPerUnit": 2.388657133911758,
+  "firstTileColumn": -1,
+  "firstTileRow": -2
+}

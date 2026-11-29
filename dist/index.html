@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17392e"><link rel="canonical" href="https://publican-walking-atlas.briandeen.chatgpt.site/"><title>Pubways · Pub-to-pub walking atlas</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="bar"><a class="brand" href="./" aria-label="Pubways home"><span class="crest" data-icon="pint"></span>Pubways</a><nav aria-label="Main navigation"><button id="plannerTab" class="tab current" aria-current="page">Route planner</button><button id="savedTab" class="tab">Saved walks <span id="saveCount"></span></button></nav><label class="city-field"><i data-icon="pin"></i><select id="cityPicker" aria-label="Atlas city"><option value="london">London</option><option value="seattle">Seattle</option></select><i data-icon="down"></i></label></div></header>
+<main><section id="planner">
+<div class="mast"><div><div class="eyebrow"><span class="line"></span> A PUB-TO-PUB WALKING GUIDE</div><h1>Route planner</h1><p><span id="coverage">Loading your walking atlas…</span></p></div><img class="pub-art" alt="" width="180" height="120"></div>
+<div class="workspace">
+<section class="panel controls" aria-label="Walk planner"><div class="panel-head"><h2>Your walk</h2><button type="button" id="shareWalk" class="share-button" aria-haspopup="dialog"><i data-icon="share"></i> Share</button></div>
+<div id="planning"><div class="planner-fields"><div class="field"><label for="from">STARTING PUB</label><div class="select-wrap"><span class="spot start"></span><button class="picker-trigger" id="from" aria-haspopup="dialog"></button><i data-icon="down"></i></div></div>
+<div class="swap-line"><span></span><button id="swap" class="swap" aria-label="Swap starting pub and destination" title="Reverse walk"><i data-icon="swap"></i></button></div>
+<div class="field"><label for="to">DESTINATION PUB</label><div class="select-wrap"><span class="spot end"></span><button class="picker-trigger" id="to" aria-haspopup="dialog"></button><i data-icon="down"></i></div></div></div>
+<div class="limit-field"><label for="maxPubs">Maximum pubs</label><input id="maxPubs" type="number" min="2" step="1" inputmode="numeric" placeholder="No limit" aria-describedby="limitHint routeStatus"><small id="limitHint">Includes your starting and destination pubs.</small></div>
+<div id="routeStatus" role="status" aria-live="polite"></div><button id="retryRoute" class="secondary" hidden>Retry route</button>
+<div id="stats" class="stats"></div><button id="start" class="primary"><i data-icon="walk"></i> Start walk <i class="push" data-icon="arrow"></i></button>
+<button id="save" class="secondary"><i data-icon="bookmark"></i><span>Save walk</span></button></div>
+<div id="walking" hidden aria-live="polite"></div></section>
+<div class="map-column"><section class="map-card" aria-label="Interactive walking route map">
+<div id="map" tabindex="0" role="region" aria-label="Walking route map. Drag to pan. Use the map buttons to zoom or reset."><svg id="mapCanvas" aria-hidden="true" preserveAspectRatio="none"><g id="baseMap"></g><path id="halo" fill="none" stroke="#fff7dd" stroke-width="7" vector-effect="non-scaling-stroke"/><path id="trail" fill="none" stroke="#ac532b" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div><div id="gpsMarker" hidden role="img" aria-label="Your current location"><span id="gpsAccuracy" aria-hidden="true"></span><span class="user-dot" aria-hidden="true"></span></div></div>
+<div class="map-switches"><button class="map-title nearby-toggle" id="nearby" aria-pressed="false"><i data-icon="pint"></i> Nearby pubs</button><button class="map-title" id="locate" aria-pressed="false" aria-controls="gpsPanel" title="Show your location on this device"><i data-icon="locate"></i> My location</button></div><div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 20 34"><path d="M10 1L17 27 10 20Z" fill="#284739"/><path d="M10 1L3 27 10 20Z" fill="#fffbed" stroke="#284739"/></svg></div>
+<div class="map-tools"><button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="fit" title="Fit route" aria-label="Fit route"><i data-icon="fit"></i></button><button id="centreGPS" hidden title="Centre on my location" aria-label="Centre on my location"><i data-icon="locate"></i></button></div>
+<div id="popup" class="popup" hidden></div>
+<div class="map-key"><span></span> Your route</div><div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div></section>
+<div id="gpsPanel" class="gps-panel" hidden>
+  <div><strong id="gpsStatus" role="status">Finding your location…</strong><span id="gpsReading"></span></div>
+  <small>Visible only on this device.</small>
+</div></div>
+</div>
+<section class="itinerary"><div class="section-heading"><div><div class="eyebrow"><span class="line"></span> THE ITINERARY</div><h2>Pub by pub</h2></div><div class="itinerary-tools"><span class="landmark-count" id="itCount"></span><button type="button" id="addStop" class="share-button edit-control" aria-haspopup="dialog" disabled><i data-icon="plus"></i> Add a pub</button></div></div><div id="stops" class="stops"></div></section></section>
+<section id="saved" hidden><div class="mast"><div><div class="eyebrow"><span class="line"></span> YOUR WALKING ATLAS</div><h1>Saved walks</h1><p id="savedIntro">Walks you’ve kept on this device.</p></div></div><div id="savedList"></div></section>
+</main>
+<dialog id="picker" aria-labelledby="pickerTitle"><div class="picker-heading"><h2 id="pickerTitle">Choose a pub</h2><button class="dialog-close" aria-label="Close pub search"><i data-icon="close"></i></button></div>
+<div class="search-tools"><div id="positionField" hidden><label for="stopPosition">Position on walk</label><select id="stopPosition"></select></div><label for="pubQuery">Search pubs</label><input id="pubQuery" type="search" placeholder="Pub name, street or neighbourhood" autocomplete="off" enterkeyhint="search"><div class="venue-filters"><div><label for="areaFilter">Neighbourhood</label><select id="areaFilter"><option value="">All neighbourhoods</option></select></div><div id="venueTypeField" hidden><label for="venueType">Venue type</label><select id="venueType"><option value="">All venues</option><option value="hotel">Hotel bars</option><option value="restaurant">Restaurant bars</option></select></div></div></div>
+<div id="matchCount" aria-live="polite"></div><div id="pubResults"></div></dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle" aria-describedby="shareHint">
+<div class="picker-heading"><h2 id="shareTitle">Share this walk</h2><button type="button" class="dialog-close" id="closeShare" aria-label="Close share dialog"><i data-icon="close"></i></button></div>
+<div class="share-body"><p id="shareRouteName"></p><p id="shareStats"></p>
+<img id="routeQr" alt="QR code for this pub walk" width="260" height="260">
+<p id="shareHint">Scan to open the same pub-by-pub route.</p>
+<label for="routeLink">Route link</label><input id="routeLink" type="url" readonly spellcheck="false">
+<div class="share-actions"><button type="button" class="primary" id="copyRoute">Copy link</button><button type="button" id="sendRoute" class="share-button" hidden><i data-icon="share"></i> Share link</button></div>
+<div id="shareStatus" role="status" aria-live="polite"></div></div></dialog>
+<div role="status" id="notice" aria-live="polite"></div>
+<script src="projection.js"></script><script src="vendor/qrcode-1.4.4.js"></script><script src="walking.js"></script><script type="module" src="atlas.js"></script></body></html>
