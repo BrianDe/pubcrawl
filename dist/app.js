@@ -34,6 +34,7 @@ function findRoute(from,to){
   frontier.delete(closest);
   for(const leg of edges.get(closest)){
    if(original&&!leg.original)continue;
+   if(leg.to!==to&&pubs.get(leg.to).unavailable)continue;
    const next=lowest+leg.meters;
    if(next>=(costs.get(leg.to)??Infinity))continue;
    costs.set(leg.to,next);previous.set(leg.to,{id:closest,leg});frontier.add(leg.to);
@@ -221,12 +222,12 @@ async function planWalk(from,to,maxPubs,via,custom){
  const ids=limitedStops(base,maxPubs);
  return ids===base.ids?{...base,maxPubs}:walkThrough(ids,maxPubs);
 }
-const options=[...pubs.values()].sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
+const options=[...pubs.values()].filter(pub=>!pub.unavailable).sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
 const normal=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const neighbourhoods=p=>[p.area,...(p.alsoIn||[])];
 const venueTypes={hotel:'Hotel bar',restaurant:'Restaurant bar'};
 function venueDetails(p){
- return [p.hotel,p.area,p.address!==p.area?p.address:''].filter(Boolean).join(' · ');
+ return [p.unavailable,p.hotel,p.area,p.address!==p.area?p.address:''].filter(Boolean).join(' · ');
 }
 const searchText=new Map(options.map(p=>[p.id,normal([p.name,p.hotel,...(p.aliases||[]),...(p.types||[]).map(t=>venueTypes[t]),...neighbourhoods(p),p.address].join(' '))]));
 const areas=[...new Set(options.flatMap(neighbourhoods))].sort();
@@ -236,9 +237,9 @@ const startPub=requestedWalk.get('from'),endPub=requestedWalk.get('to');
 const hasWalk=pubs.has(startPub)&&pubs.has(endPub)&&startPub!==endPub;
 $('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endPub:PUB_CITY.defaultTo;
 const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
-$('maxPubs').max=String(pubs.size);
+$('maxPubs').max=String(options.length);
 $('maxPubs').value=sharedLimit??'';
-$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+pubs.size+(PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length+(PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
 let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
 
@@ -394,7 +395,7 @@ async function updateRoute(via=null){
  $('markers').replaceChildren();$('trail').removeAttribute('d');$('halo').removeAttribute('d');
  const field=$('maxPubs'),limit=parseLimit(field.value);
  if(!field.validity.valid||(field.value!==''&&!limit)){
-  field.setAttribute('aria-invalid','true');planningStatus('Enter a whole number from 2 to '+pubs.size+', or leave the limit blank.',true);return;
+  field.setAttribute('aria-invalid','true');planningStatus('Enter a whole number from 2 to '+options.length+', or leave the limit blank.',true);return;
  }
  field.removeAttribute('aria-invalid');planningStatus('Planning your walk…');
  try{
@@ -416,7 +417,7 @@ function renderRoute(){
   const p=pubs.get(id),n=i+1,card=document.createElement('article');card.className='stop';
   const caption=i===0?'Starting pub':i===route.ids.length-1?'Destination':'Waypoint';
   card.innerHTML='<div class="stop-top"><span class="stop-num">'+String(n).padStart(2,'0')+'</span><span class="mini">'+caption.toUpperCase()+'</span></div><h3></h3><p></p><details><summary></summary><p></p></details>';
-  card.querySelector('h3').textContent=p.name;card.querySelector('p').textContent=[p.hotel,p.area].filter(Boolean).join(' · ');
+  card.querySelector('h3').textContent=p.name;card.querySelector('p').textContent=[p.unavailable,p.hotel,p.area].filter(Boolean).join(' · ');
   card.querySelector('summary').textContent=i?'Walking directions':'Starting point';
   card.querySelector('details p').textContent=[i?route.legs[i-1].text+' ('+distance(route.legs[i-1].meters)+')':(p.address||p.area),p.entrance].filter(Boolean).join(' ');
   if(route.ids.length>2){
@@ -511,7 +512,7 @@ function showPub(id){
  close.className='close-popup';close.innerHTML=icon('close');close.setAttribute('aria-label','Close pub details');
  close.onclick=()=>{selected=null;box.hidden=true;drawMap()};
  box.append(title,address,close);
- if(step===null){
+ if(step===null&&!p.unavailable){
   const actions=document.createElement('div');actions.className='popup-actions';
   for(const [side,label] of [['from','Start here'],['to','Walk here']]){
    if(id===$('from').value||id===$('to').value)continue;

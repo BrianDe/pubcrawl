@@ -1,0 +1,2187 @@
+{
+  "checked": "2026-11-29",
+  "coverage": "City of London and the north-bank corridor to Canary Wharf, including the adjoining Docklands neighbourhoods.",
+  "directories": [
+    "https://aleconner.beer/map",
+    "https://www.london.camra.org.uk/viewnode.php?id=136568",
+    "https://ratings.food.gov.uk/open-data",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "venues": [
+    {
+      "id": "camra-154656",
+      "name": "The Masons Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/masons-arms-london-154656",
+        "https://www.masonsarmsec2.com/"
+      ]
+    },
+    {
+      "id": "camra-154667",
+      "name": "Core Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/core-bar-london-154667"
+      ]
+    },
+    {
+      "id": "camra-154676",
+      "name": "Bishop's Vaults",
+      "sources": [
+        "https://camra.org.uk/pubs/bishops-vaults-london-154676"
+      ]
+    },
+    {
+      "id": "camra-154755",
+      "name": "The Last Exchange",
+      "sources": [
+        "https://www.publicanestate.com/locations/last-exchange"
+      ]
+    },
+    {
+      "id": "camra-156266",
+      "name": "Alban of London",
+      "sources": [
+        "https://camra.org.uk/pubs/alban-of-london-london-156266"
+      ]
+    },
+    {
+      "id": "n1150003215",
+      "name": "Keats at the Globe",
+      "sources": [
+        "https://camra.org.uk/pubs/keats-at-the-globe-london-156517",
+        "https://www.openstreetmap.org/node/1150003215"
+      ]
+    },
+    {
+      "id": "city-mr-fogg-s-city-tavern-8329",
+      "name": "Mr Fogg's City Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/mr-foggs-city-tavern-london-155042"
+      ]
+    },
+    {
+      "id": "city-the-anthologist-9132",
+      "name": "The Anthologist",
+      "sources": [
+        "https://camra.org.uk/pubs/anthologist-london-156543"
+      ]
+    },
+    {
+      "id": "east-fridays-pub-e14-9sj",
+      "name": "Friday’s Pub",
+      "sources": [
+        "https://www.pubology.co.uk/pubs/3585.html"
+      ]
+    },
+    {
+      "id": "east-millwall-rugby-clubhouse-e14-3dn",
+      "name": "Millwall Rugby Clubhouse",
+      "sources": [
+        "https://www.millwallrugby.com/membership"
+      ]
+    },
+    {
+      "id": "east-the-leadenhall-tavern-ec3v-0as",
+      "name": "The Leadenhall Tavern",
+      "sources": [
+        "https://leadenhalltavern.co.uk/",
+        "https://leadenhalltavern.co.uk/private-hire",
+        "https://ratings.food.gov.uk/business/1958917"
+      ]
+    },
+    {
+      "id": "elc-154619",
+      "name": "Mother Kelly's",
+      "sources": [
+        "https://camra.org.uk/pubs/mother-kellys-bethnal-green-154619"
+      ]
+    },
+    {
+      "id": "elc-154626",
+      "name": "Cornershop",
+      "sources": [
+        "https://camra.org.uk/pubs/cornershop-london-154626"
+      ]
+    },
+    {
+      "id": "elc-154717",
+      "name": "Leman Street Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/leman-street-tavern-london-154717"
+      ]
+    },
+    {
+      "id": "elc-154849",
+      "name": "Rocket",
+      "sources": [
+        "https://camra.org.uk/pubs/rocket-canary-wharf-154849"
+      ]
+    },
+    {
+      "id": "elc-154906",
+      "name": "Munich Cricket Club",
+      "sources": [
+        "https://camra.org.uk/pubs/munich-cricket-club-canary-wharf-154906"
+      ]
+    },
+    {
+      "id": "elc-154907",
+      "name": "No. 35 Mackenzie Walk",
+      "sources": [
+        "https://camra.org.uk/pubs/no-35-mackenzie-walk-canary-wharf-154907"
+      ]
+    },
+    {
+      "id": "elc-154917",
+      "name": "640East – Montgomery Square",
+      "sources": [
+        "https://camra.org.uk/pubs/640-east-isle-of-dogs-154917"
+      ]
+    },
+    {
+      "id": "elc-155023",
+      "name": "Market Coffee House & Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/market-coffee-house-bar-london-155023"
+      ]
+    },
+    {
+      "id": "elc-155029",
+      "name": "Knave of Clubs",
+      "sources": [
+        "https://camra.org.uk/pubs/knave-of-clubs-london-155029"
+      ]
+    },
+    {
+      "id": "elc-155204",
+      "name": "The George IV",
+      "sources": [
+        "https://camra.org.uk/pubs/george-iv-poplar-155204"
+      ]
+    },
+    {
+      "id": "elc-155226",
+      "name": "Bread Street Kitchen on the River",
+      "sources": [
+        "https://camra.org.uk/pubs/bread-street-kitchen-on-the-river-limehouse-155226"
+      ]
+    },
+    {
+      "id": "elc-155476",
+      "name": "Old George",
+      "sources": [
+        "https://camra.org.uk/pubs/old-george-bethnal-green-155476"
+      ]
+    },
+    {
+      "id": "elc-155479",
+      "name": "Sun Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/sun-tavern-bethnal-green-155479"
+      ]
+    },
+    {
+      "id": "elc-155489",
+      "name": "Salmon & Ball",
+      "sources": [
+        "https://camra.org.uk/pubs/salmon-ball-bethnal-green-155489"
+      ]
+    },
+    {
+      "id": "elc-155519",
+      "name": "Angel & Crown",
+      "sources": [
+        "https://camra.org.uk/pubs/angel-crown-bethnal-green-155519"
+      ]
+    },
+    {
+      "id": "elc-155651",
+      "name": "Dundee Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/dundee-arms-bethnal-green-155651"
+      ]
+    },
+    {
+      "id": "elc-155672",
+      "name": "Coborn",
+      "sources": [
+        "https://camra.org.uk/pubs/coborn-bow-155672"
+      ]
+    },
+    {
+      "id": "elc-155737",
+      "name": "Rusty Bike",
+      "sources": [
+        "https://camra.org.uk/pubs/rusty-bike-bow-155737"
+      ]
+    },
+    {
+      "id": "elc-155739",
+      "name": "Cherry",
+      "sources": [
+        "https://camra.org.uk/pubs/cherry-bow-155739"
+      ]
+    },
+    {
+      "id": "elc-155743",
+      "name": "Wentworth Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/wentworth-arms-bow-155743"
+      ]
+    },
+    {
+      "id": "elc-155747",
+      "name": "Morgan Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/morgan-arms-bow-155747"
+      ]
+    },
+    {
+      "id": "elc-155749",
+      "name": "Lord Tredegar",
+      "sources": [
+        "https://camra.org.uk/pubs/lord-tredegar-bow-155749"
+      ]
+    },
+    {
+      "id": "elc-155791",
+      "name": "Victoria",
+      "sources": [
+        "https://camra.org.uk/pubs/victoria-bow-155791"
+      ]
+    },
+    {
+      "id": "elc-156727",
+      "name": "Palm Tree",
+      "sources": [
+        "https://camra.org.uk/pubs/palm-tree-bow-156727"
+      ]
+    },
+    {
+      "id": "elc-197918",
+      "name": "Oasis Bar & Terrace",
+      "sources": [
+        "https://camra.org.uk/pubs/oasis-bar-terrace-isle-of-dogs-197918"
+      ]
+    },
+    {
+      "id": "elc-199184",
+      "name": "Kerb Social Club",
+      "sources": [
+        "https://camra.org.uk/pubs/kerb-social-club-london-199184"
+      ]
+    },
+    {
+      "id": "elc-199883",
+      "name": "The Horsemen",
+      "sources": [
+        "https://camra.org.uk/pubs/horsemen-london-199883"
+      ]
+    },
+    {
+      "id": "elc-200280",
+      "name": "640East – Wood Wharf",
+      "sources": [
+        "https://camra.org.uk/pubs/640-east-london-200280"
+      ]
+    },
+    {
+      "id": "elc-200292",
+      "name": "Lockdown Bar Canary Wharf",
+      "sources": [
+        "https://camra.org.uk/pubs/lockdown-room-london-200292"
+      ]
+    },
+    {
+      "id": "elc-200383",
+      "name": "The Tallyman",
+      "sources": [
+        "https://camra.org.uk/pubs/tallyman-london-200383",
+        "https://thetallyman.co.uk/"
+      ]
+    },
+    {
+      "id": "elc-200403",
+      "name": "XP Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/xp-tavern-london-200403"
+      ]
+    },
+    {
+      "id": "fsa-1046620",
+      "name": "Candlemaker",
+      "sources": [
+        "https://camra.org.uk/pubs/candlemaker-london-154813"
+      ]
+    },
+    {
+      "id": "fsa-1418173",
+      "name": "Traitor's Gate",
+      "sources": [
+        "https://camra.org.uk/pubs/traitors-gate-london-195006"
+      ]
+    },
+    {
+      "id": "fsa-1523643",
+      "name": "Munich Cricket Club",
+      "sources": [
+        "https://camra.org.uk/pubs/munich-cricket-club-london-156592"
+      ]
+    },
+    {
+      "id": "fsa-1924545",
+      "name": "The Lucky Goat",
+      "sources": [
+        "https://camra.org.uk/pubs/lucky-goat-london-199983"
+      ]
+    },
+    {
+      "id": "n10245706076",
+      "name": "Brick Lane Taproom",
+      "sources": [
+        "https://camra.org.uk/pubs/brick-lane-taproom-london-197728",
+        "https://www.openstreetmap.org/node/10245706076"
+      ]
+    },
+    {
+      "id": "n10251784717",
+      "name": "The Buxton",
+      "sources": [
+        "https://camra.org.uk/pubs/buxton-london-155041",
+        "https://www.openstreetmap.org/node/10251784717"
+      ]
+    },
+    {
+      "id": "n10605014605",
+      "name": "Pergola on the Wharf",
+      "sources": [
+        "https://camra.org.uk/pubs/pergola-on-the-wharf-isle-of-dogs-154925",
+        "https://www.openstreetmap.org/node/10605014605"
+      ]
+    },
+    {
+      "id": "n11278392523",
+      "name": "Wilton's Music Hall Mahogany Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/wiltons-music-hall-mahogany-bar-london-154710",
+        "https://www.openstreetmap.org/node/11278392523"
+      ]
+    },
+    {
+      "id": "n1144626359",
+      "name": "The Sea Horse",
+      "sources": [
+        "https://camra.org.uk/pubs/sea-horse-london-156671",
+        "https://www.openstreetmap.org/node/1144626359"
+      ]
+    },
+    {
+      "id": "n11603173108",
+      "name": "CRATE Wood Wharf",
+      "sources": [
+        "https://camra.org.uk/pubs/crate-wood-wharf-isle-of-dogs-199390",
+        "https://www.openstreetmap.org/node/11603173108"
+      ]
+    },
+    {
+      "id": "n116097320",
+      "name": "The Alice",
+      "sources": [
+        "https://camra.org.uk/pubs/alice-london-156565",
+        "https://www.openstreetmap.org/node/116097320"
+      ]
+    },
+    {
+      "id": "n116097730",
+      "name": "The Lion",
+      "sources": [
+        "https://camra.org.uk/pubs/lion-london-156566",
+        "https://www.openstreetmap.org/node/116097730"
+      ]
+    },
+    {
+      "id": "n12250692107",
+      "name": "Goldwood Sports Pub & Kitchen",
+      "sources": [
+        "https://camra.org.uk/pubs/goldwood-sports-pub-kitchen-london-197049",
+        "https://www.openstreetmap.org/node/12250692107"
+      ]
+    },
+    {
+      "id": "n12431593816",
+      "name": "The Wren Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/wren-tavern-london-156663",
+        "https://www.openstreetmap.org/node/12431593816"
+      ]
+    },
+    {
+      "id": "n12529152052",
+      "name": "Goodman's Field",
+      "sources": [
+        "https://camra.org.uk/pubs/goodmans-field-london-155058",
+        "https://www.openstreetmap.org/node/12529152052"
+      ]
+    },
+    {
+      "id": "n12534156760",
+      "name": "The Fenchurch",
+      "sources": [
+        "https://camra.org.uk/pubs/fenchurch-london-198670",
+        "https://www.openstreetmap.org/node/12534156760"
+      ]
+    },
+    {
+      "id": "n12534156761",
+      "name": "The Bolter",
+      "sources": [
+        "https://camra.org.uk/pubs/bolter-london-198006",
+        "https://www.openstreetmap.org/node/12534156761"
+      ]
+    },
+    {
+      "id": "n12599228001",
+      "name": "Feeney's Lloyds Avenue",
+      "sources": [
+        "https://www.feeneysirishpub.com/",
+        "https://www.openstreetmap.org/node/12599228001"
+      ]
+    },
+    {
+      "id": "n12877542100",
+      "name": "Golden Goose",
+      "sources": [
+        "https://camra.org.uk/pubs/golden-goose-london-197273",
+        "https://www.openstreetmap.org/node/12877542100"
+      ]
+    },
+    {
+      "id": "n13327212416",
+      "name": "Three Colts Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/three-colts-tavern-bethnal-green-154899"
+      ]
+    },
+    {
+      "id": "n13471045447",
+      "name": "Wood Street Bar & Restaurant",
+      "sources": [
+        "https://camra.org.uk/pubs/wood-street-london-156550",
+        "https://www.openstreetmap.org/node/13471045447"
+      ]
+    },
+    {
+      "id": "n13809413503",
+      "name": "Wapping Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/wapping-tavern-london-196073",
+        "https://www.openstreetmap.org/node/13809413503"
+      ]
+    },
+    {
+      "id": "n14226401826",
+      "name": "Punch Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/punch-tavern-london-156714",
+        "https://www.openstreetmap.org/node/14226401826"
+      ]
+    },
+    {
+      "id": "n142435502",
+      "name": "135 bar & lounge",
+      "sources": [
+        "https://camra.org.uk/pubs/135-bar-lounge-london-155021",
+        "https://www.openstreetmap.org/node/142435502"
+      ]
+    },
+    {
+      "id": "n1497452168",
+      "name": "Jamaica Wine House",
+      "sources": [
+        "https://camra.org.uk/pubs/jamaica-wine-house-london-156624",
+        "https://www.openstreetmap.org/node/1497452168"
+      ]
+    },
+    {
+      "id": "n1497452177",
+      "name": "Cloth Cornhill",
+      "sources": [
+        "https://camra.org.uk/pubs/cloth-cornhill-london-156623",
+        "https://www.openstreetmap.org/node/1497452177"
+      ]
+    },
+    {
+      "id": "n1497452179",
+      "name": "George and Vulture",
+      "sources": [
+        "https://camra.org.uk/pubs/george-vulture-london-196860",
+        "https://www.openstreetmap.org/node/1497452179"
+      ]
+    },
+    {
+      "id": "n1547392947",
+      "name": "The Windsor",
+      "sources": [
+        "https://camra.org.uk/pubs/windsor-london-156572",
+        "https://www.openstreetmap.org/node/1547392947"
+      ]
+    },
+    {
+      "id": "n1561417481",
+      "name": "Hung, Drawn and Quartered",
+      "sources": [
+        "https://camra.org.uk/pubs/hung-drawn-quartered-london-156600",
+        "https://www.openstreetmap.org/node/1561417481"
+      ]
+    },
+    {
+      "id": "n1717643485",
+      "name": "The Albatross",
+      "sources": [
+        "https://camra.org.uk/pubs/albatross-london-156540",
+        "https://www.openstreetmap.org/node/1717643485"
+      ]
+    },
+    {
+      "id": "n1769294100",
+      "name": "The Oyster Shed",
+      "sources": [
+        "https://camra.org.uk/pubs/oyster-shed-london-156685",
+        "https://www.openstreetmap.org/node/1769294100"
+      ]
+    },
+    {
+      "id": "n1985574418",
+      "name": "Parlour",
+      "sources": [
+        "https://camra.org.uk/pubs/parlour-isle-of-dogs-155193",
+        "https://www.openstreetmap.org/node/1985574418"
+      ]
+    },
+    {
+      "id": "n2018688106",
+      "name": "BrewDog Canary Wharf",
+      "sources": [
+        "https://camra.org.uk/pubs/brewdog-canary-wharf-canary-wharf-154882",
+        "https://www.openstreetmap.org/node/2018688106"
+      ]
+    },
+    {
+      "id": "n21686579",
+      "name": "White Haus",
+      "sources": [
+        "https://camra.org.uk/pubs/white-haus-london-154883",
+        "https://www.openstreetmap.org/node/21686579"
+      ]
+    },
+    {
+      "id": "n249310455",
+      "name": "Dockers Inn",
+      "sources": [
+        "https://camra.org.uk/pubs/dockers-inn-london-155464",
+        "https://www.openstreetmap.org/node/249310455"
+      ]
+    },
+    {
+      "id": "n249314702",
+      "name": "Bistro Bardot (The Turk’s Head)",
+      "sources": [
+        "https://camra.org.uk/pubs/turks-head-london-154855"
+      ]
+    },
+    {
+      "id": "n25473538",
+      "name": "The Liberty Bounds",
+      "sources": [
+        "https://camra.org.uk/pubs/liberty-bounds-london-156597",
+        "https://www.openstreetmap.org/node/25473538"
+      ]
+    },
+    {
+      "id": "n25475187",
+      "name": "The Cheshire Cheese",
+      "sources": [
+        "https://camra.org.uk/pubs/cheshire-cheese-london-156590",
+        "https://www.openstreetmap.org/node/25475187"
+      ]
+    },
+    {
+      "id": "n25496840",
+      "name": "26 Furnival Street",
+      "sources": [
+        "https://camra.org.uk/pubs/26-furnival-street-london-156634"
+      ]
+    },
+    {
+      "id": "n259245834",
+      "name": "Slug & Lettuce Tower Bridge",
+      "sources": [
+        "https://camra.org.uk/pubs/slug-lettuce-london-154608",
+        "https://www.openstreetmap.org/node/259245834"
+      ]
+    },
+    {
+      "id": "n259248888",
+      "name": "Tank & Paddle Minster Court",
+      "sources": [
+        "https://camra.org.uk/pubs/tank-paddle-london-154687",
+        "https://www.openstreetmap.org/node/259248888"
+      ]
+    },
+    {
+      "id": "n259253467",
+      "name": "The Ship",
+      "sources": [
+        "https://camra.org.uk/pubs/ship-london-156611",
+        "https://www.openstreetmap.org/node/259253467"
+      ]
+    },
+    {
+      "id": "n2642857190",
+      "name": "The Libertine",
+      "sources": [
+        "https://camra.org.uk/pubs/libertine-london-200137",
+        "https://www.openstreetmap.org/node/2642857190"
+      ]
+    },
+    {
+      "id": "n265664308",
+      "name": "Dickens Inn",
+      "sources": [
+        "https://camra.org.uk/pubs/dickens-inn-london-155448",
+        "https://www.openstreetmap.org/node/265664308"
+      ]
+    },
+    {
+      "id": "n266560384",
+      "name": "The Banker",
+      "sources": [
+        "https://camra.org.uk/pubs/banker-london-156686",
+        "https://www.openstreetmap.org/node/266560384"
+      ]
+    },
+    {
+      "id": "n2737653447",
+      "name": "The Folly",
+      "sources": [
+        "https://camra.org.uk/pubs/folly-london-156612",
+        "https://www.openstreetmap.org/node/2737653447"
+      ]
+    },
+    {
+      "id": "n277906484",
+      "name": "Forge",
+      "sources": [
+        "https://camra.org.uk/pubs/forge-london-154865",
+        "https://www.openstreetmap.org/node/277906484"
+      ]
+    },
+    {
+      "id": "n277909036",
+      "name": "The Castle",
+      "sources": [
+        "https://camra.org.uk/pubs/castle-london-154970",
+        "https://www.openstreetmap.org/node/277909036"
+      ]
+    },
+    {
+      "id": "n278291760",
+      "name": "The Moretown Belle",
+      "sources": [
+        "https://camra.org.uk/pubs/moretown-belle-london-155452",
+        "https://www.openstreetmap.org/node/278291760"
+      ]
+    },
+    {
+      "id": "n278312956",
+      "name": "Thomas Neale",
+      "sources": [
+        "https://camra.org.uk/pubs/thomas-neale-london-154981",
+        "https://www.openstreetmap.org/node/278312956"
+      ]
+    },
+    {
+      "id": "n288045288",
+      "name": "Hoop and Grapes",
+      "sources": [
+        "https://camra.org.uk/pubs/hoop-grapes-london-156582",
+        "https://www.openstreetmap.org/node/288045288"
+      ]
+    },
+    {
+      "id": "n289830212",
+      "name": "Pitcher and Piano",
+      "sources": [
+        "https://camra.org.uk/pubs/pitcher-piano-london-156619",
+        "https://www.openstreetmap.org/node/289830212"
+      ]
+    },
+    {
+      "id": "n291754220",
+      "name": "The Botanist",
+      "sources": [
+        "https://camra.org.uk/pubs/botanist-london-154695",
+        "https://www.openstreetmap.org/node/291754220"
+      ]
+    },
+    {
+      "id": "n292705417",
+      "name": "The Hydrant",
+      "sources": [
+        "https://camra.org.uk/pubs/hydrant-london-156607",
+        "https://www.openstreetmap.org/node/292705417"
+      ]
+    },
+    {
+      "id": "n2935383884",
+      "name": "The Corn Exchange",
+      "sources": [
+        "https://camra.org.uk/pubs/corn-exchange-london-154604",
+        "https://www.openstreetmap.org/node/2935383884"
+      ]
+    },
+    {
+      "id": "n294162222",
+      "name": "The Dean Swift",
+      "sources": [
+        "https://camra.org.uk/pubs/dean-swift-london-154982",
+        "https://www.openstreetmap.org/node/294162222"
+      ]
+    },
+    {
+      "id": "n295975604",
+      "name": "The New Moon",
+      "sources": [
+        "https://camra.org.uk/pubs/new-moon-london-156613",
+        "https://www.openstreetmap.org/node/295975604"
+      ]
+    },
+    {
+      "id": "n295979629",
+      "name": "Duke of Somerset",
+      "sources": [
+        "https://camra.org.uk/pubs/duke-of-somerset-london-155056",
+        "https://www.openstreetmap.org/node/295979629"
+      ]
+    },
+    {
+      "id": "n296614817",
+      "name": "Balls Brothers",
+      "sources": [
+        "https://camra.org.uk/pubs/balls-brothers-minster-exchange-london-154603",
+        "https://www.openstreetmap.org/node/296614817"
+      ]
+    },
+    {
+      "id": "n296620391",
+      "name": "The Garrick",
+      "sources": [
+        "https://camra.org.uk/pubs/oliver-conquest-london-155064",
+        "https://www.openstreetmap.org/node/296620391"
+      ]
+    },
+    {
+      "id": "n2979737106",
+      "name": "Tank & Paddle Bishopsgate",
+      "sources": [
+        "https://camra.org.uk/pubs/tank-paddle-london-154753",
+        "https://www.openstreetmap.org/node/2979737106"
+      ]
+    },
+    {
+      "id": "n3010570949",
+      "name": "The Good Samaritan",
+      "sources": [
+        "https://camra.org.uk/pubs/good-samaritan-london-154974",
+        "https://www.openstreetmap.org/node/3010570949"
+      ]
+    },
+    {
+      "id": "n302013654",
+      "name": "The Bull & Hide",
+      "sources": [
+        "https://www.bullandhide.co.uk/",
+        "https://www.openstreetmap.org/node/302013654"
+      ]
+    },
+    {
+      "id": "n306135577",
+      "name": "Phoenix",
+      "sources": [
+        "https://camra.org.uk/pubs/phoenix-london-156527",
+        "https://www.openstreetmap.org/node/306135577"
+      ]
+    },
+    {
+      "id": "n316763478",
+      "name": "The Paternoster",
+      "sources": [
+        "https://camra.org.uk/pubs/paternoster-london-156651",
+        "https://www.openstreetmap.org/node/316763478"
+      ]
+    },
+    {
+      "id": "n316763495",
+      "name": "The Side Hustle",
+      "sources": [
+        "https://camra.org.uk/pubs/side-hustle-london-200059",
+        "https://www.openstreetmap.org/node/316763495"
+      ]
+    },
+    {
+      "id": "n3320744028",
+      "name": "Balls Brothers",
+      "sources": [
+        "https://camra.org.uk/pubs/balls-brothers-austin-friars-london-156529",
+        "https://www.openstreetmap.org/node/3320744028"
+      ]
+    },
+    {
+      "id": "n350437645",
+      "name": "The WIld Swan",
+      "sources": [
+        "https://camra.org.uk/pubs/wild-swan-london-199882",
+        "https://www.openstreetmap.org/node/350437645"
+      ]
+    },
+    {
+      "id": "n3576622823",
+      "name": "Star of the East",
+      "sources": [
+        "https://camra.org.uk/pubs/star-of-the-east-poplar-155214",
+        "https://www.openstreetmap.org/node/3576622823"
+      ]
+    },
+    {
+      "id": "n366073061",
+      "name": "The Old Tea Warehouse",
+      "sources": [
+        "https://camra.org.uk/pubs/old-tea-warehouse-london-156560",
+        "https://www.openstreetmap.org/node/366073061"
+      ]
+    },
+    {
+      "id": "n366073245",
+      "name": "Hamilton Hall",
+      "sources": [
+        "https://camra.org.uk/pubs/hamilton-hall-london-156521",
+        "https://www.openstreetmap.org/node/366073245"
+      ]
+    },
+    {
+      "id": "n369119280",
+      "name": "The Sterling Bar & Kitchen",
+      "sources": [
+        "https://camra.org.uk/pubs/sterling-london-156569",
+        "https://www.openstreetmap.org/node/369119280"
+      ]
+    },
+    {
+      "id": "n369119286",
+      "name": "Slug and Lettuce",
+      "sources": [
+        "https://camra.org.uk/pubs/slug-lettuce-london-156567",
+        "https://www.openstreetmap.org/node/369119286"
+      ]
+    },
+    {
+      "id": "n371601279",
+      "name": "the Shoreditch Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/shoreditch-arms-london-154623"
+      ]
+    },
+    {
+      "id": "n3815898017",
+      "name": "Crown & Sugar Loaf",
+      "sources": [
+        "https://camra.org.uk/pubs/crown-sugar-loaf-london-156713",
+        "https://www.openstreetmap.org/node/3815898017"
+      ]
+    },
+    {
+      "id": "n4009487830",
+      "name": "Hit King",
+      "sources": [
+        "https://camra.org.uk/pubs/hit-king-london-155043",
+        "https://www.openstreetmap.org/node/4009487830"
+      ]
+    },
+    {
+      "id": "n4520491034",
+      "name": "Liverpool Street Chop House & Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/liverpool-street-chophouse-tavern-london-199840"
+      ]
+    },
+    {
+      "id": "n4558839822",
+      "name": "The Bethnal Green Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/bethnal-green-tavern-bethnal-green-155487"
+      ]
+    },
+    {
+      "id": "n4564625488",
+      "name": "Nancy Spains",
+      "sources": [
+        "https://camra.org.uk/pubs/nancy-spains-london-156578",
+        "https://www.openstreetmap.org/node/4564625488"
+      ]
+    },
+    {
+      "id": "n4608992745",
+      "name": "Conductor",
+      "sources": [
+        "https://camra.org.uk/pubs/conductor-london-156657",
+        "https://www.openstreetmap.org/node/4608992745"
+      ]
+    },
+    {
+      "id": "n4642335170",
+      "name": "The Fable",
+      "sources": [
+        "https://camra.org.uk/pubs/fable-london-154612",
+        "https://www.openstreetmap.org/node/4642335170"
+      ]
+    },
+    {
+      "id": "n4684785733",
+      "name": "The Editor's Tap",
+      "sources": [
+        "https://camra.org.uk/pubs/editors-tap-london-156628",
+        "https://www.openstreetmap.org/node/4684785733"
+      ]
+    },
+    {
+      "id": "n48928595",
+      "name": "London Hospital Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/london-hospital-tavern-london-154959",
+        "https://www.openstreetmap.org/node/48928595"
+      ]
+    },
+    {
+      "id": "n505769332",
+      "name": "The Albion",
+      "sources": [
+        "https://camra.org.uk/pubs/albion-london-156705",
+        "https://www.openstreetmap.org/node/505769332"
+      ]
+    },
+    {
+      "id": "n5141625722",
+      "name": "The Sir John Hawkshaw",
+      "sources": [
+        "https://camra.org.uk/pubs/sir-john-hawkshaw-london-154699",
+        "https://www.openstreetmap.org/node/5141625722"
+      ]
+    },
+    {
+      "id": "n5238249940",
+      "name": "The Running Horse",
+      "sources": [
+        "https://camra.org.uk/pubs/running-horse-london-154857",
+        "https://www.openstreetmap.org/node/5238249940"
+      ]
+    },
+    {
+      "id": "n5418886554",
+      "name": "The Space Bar",
+      "sources": [
+        "https://www.openstreetmap.org/node/5418886554",
+        "https://www.pubology.co.uk/pubs/5608.html"
+      ]
+    },
+    {
+      "id": "n5565387243",
+      "name": "Broadwood",
+      "sources": [
+        "https://camra.org.uk/pubs/broadwood-london-154861",
+        "https://www.openstreetmap.org/node/5565387243"
+      ]
+    },
+    {
+      "id": "n5593327043",
+      "name": "Bat & Ball City",
+      "sources": [
+        "https://www.thebatandball.com/contact/city"
+      ]
+    },
+    {
+      "id": "n5641663540",
+      "name": "One Under Lime",
+      "sources": [
+        "https://camra.org.uk/pubs/moniker-london-156575",
+        "https://www.openstreetmap.org/node/5641663540"
+      ]
+    },
+    {
+      "id": "n5722196422",
+      "name": "Exchange Square",
+      "sources": [
+        "https://www.openstreetmap.org/node/5722196422",
+        "https://www.publicanestate.com/locations/last-exchange"
+      ]
+    },
+    {
+      "id": "n573854610",
+      "name": "The Henry Addington",
+      "sources": [
+        "https://camra.org.uk/pubs/henry-addington-canary-wharf-155192",
+        "https://www.openstreetmap.org/node/573854610"
+      ]
+    },
+    {
+      "id": "n591974938",
+      "name": "The Monument",
+      "sources": [
+        "https://camra.org.uk/pubs/monument-london-156603",
+        "https://www.openstreetmap.org/node/591974938"
+      ]
+    },
+    {
+      "id": "n592029659",
+      "name": "The Britannia",
+      "sources": [
+        "https://camra.org.uk/pubs/britannia-london-156608",
+        "https://www.openstreetmap.org/node/592029659"
+      ]
+    },
+    {
+      "id": "n5938625417",
+      "name": "Refinery CityPoint",
+      "sources": [
+        "https://camra.org.uk/pubs/refinery-citypoint-london-154659",
+        "https://www.openstreetmap.org/node/5938625417"
+      ]
+    },
+    {
+      "id": "n6019687353",
+      "name": "The Director’s Box",
+      "sources": [
+        "https://camra.org.uk/pubs/directors-box-isle-of-dogs-154702",
+        "https://www.openstreetmap.org/node/6019687353"
+      ]
+    },
+    {
+      "id": "n6119354792",
+      "name": "The Gun",
+      "sources": [
+        "https://camra.org.uk/pubs/gun-london-154884",
+        "https://www.openstreetmap.org/node/6119354792"
+      ]
+    },
+    {
+      "id": "n6358222785",
+      "name": "The Pregnant Man",
+      "sources": [
+        "https://camra.org.uk/pubs/pregnant-man-chancery-lane-154844",
+        "https://www.openstreetmap.org/node/6358222785"
+      ]
+    },
+    {
+      "id": "n638738965",
+      "name": "The Manor Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/manor-arms-poplar-155173",
+        "https://www.openstreetmap.org/node/638738965"
+      ]
+    },
+    {
+      "id": "n6558486186",
+      "name": "Old Toms Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/old-toms-bar-london-156615",
+        "https://www.openstreetmap.org/node/6558486186"
+      ]
+    },
+    {
+      "id": "n662184981",
+      "name": "Vicinity",
+      "sources": [
+        "https://camra.org.uk/pubs/vicinity-london-197012"
+      ]
+    },
+    {
+      "id": "n666475908",
+      "name": "The Saint",
+      "sources": [
+        "https://camra.org.uk/pubs/saint-london-156666",
+        "https://www.openstreetmap.org/node/666475908"
+      ]
+    },
+    {
+      "id": "n666918951",
+      "name": "The Chamberlain",
+      "sources": [
+        "https://camra.org.uk/pubs/chamberlain-london-156587",
+        "https://www.openstreetmap.org/node/666918951"
+      ]
+    },
+    {
+      "id": "n6802993456",
+      "name": "The Telegraph",
+      "sources": [
+        "https://camra.org.uk/pubs/telegraph-london-156535",
+        "https://www.openstreetmap.org/node/6802993456"
+      ]
+    },
+    {
+      "id": "n692162535",
+      "name": "Lamb Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/lamb-tavern-london-156616",
+        "https://www.openstreetmap.org/node/692162535"
+      ]
+    },
+    {
+      "id": "n702773347",
+      "name": "The Cannick Tapps",
+      "sources": [
+        "https://camra.org.uk/pubs/cannick-tapps-london-156674",
+        "https://www.openstreetmap.org/node/702773347"
+      ]
+    },
+    {
+      "id": "n7039548576",
+      "name": "White Swan",
+      "sources": [
+        "https://camra.org.uk/pubs/white-swan-london-155060",
+        "https://www.openstreetmap.org/node/7039548576"
+      ]
+    },
+    {
+      "id": "n7039559892",
+      "name": "Black Horse",
+      "sources": [
+        "https://camra.org.uk/pubs/black-horse-london-155063",
+        "https://www.openstreetmap.org/node/7039559892"
+      ]
+    },
+    {
+      "id": "n7250542203",
+      "name": "The Tommy Flowers",
+      "sources": [
+        "https://camra.org.uk/pubs/tommy-flowers-pub-poplar-154941",
+        "https://www.openstreetmap.org/node/7250542203"
+      ]
+    },
+    {
+      "id": "n739967562",
+      "name": "The Walrus & The Carpenter",
+      "sources": [
+        "https://camra.org.uk/pubs/walrus-carpenter-london-156609",
+        "https://www.openstreetmap.org/node/739967562"
+      ]
+    },
+    {
+      "id": "n7782287099",
+      "name": "Lockdown Bar City Island",
+      "sources": [
+        "https://camra.org.uk/pubs/lockdown-room-leamouth-196570",
+        "https://www.openstreetmap.org/node/7782287099"
+      ]
+    },
+    {
+      "id": "n796482320",
+      "name": "Cock and Woolpack",
+      "sources": [
+        "https://camra.org.uk/pubs/cock-woolpack-london-156618",
+        "https://www.openstreetmap.org/node/796482320"
+      ]
+    },
+    {
+      "id": "n858431027",
+      "name": "Duke of Wellington",
+      "sources": [
+        "https://camra.org.uk/pubs/duke-of-wellington-london-155051",
+        "https://www.openstreetmap.org/node/858431027"
+      ]
+    },
+    {
+      "id": "n9088367540",
+      "name": "Farringdon Tap",
+      "sources": [
+        "https://camra.org.uk/pubs/farringdon-tap-london-154905",
+        "https://www.openstreetmap.org/node/9088367540"
+      ]
+    },
+    {
+      "id": "w100835971",
+      "name": "The Bishops Finger",
+      "sources": [
+        "https://camra.org.uk/pubs/bishops-finger-london-156264",
+        "https://www.openstreetmap.org/way/100835971"
+      ]
+    },
+    {
+      "id": "w1059879142",
+      "name": "Marquis of Cornwallis",
+      "sources": [
+        "https://camra.org.uk/pubs/marquis-of-cornwallis-bethnal-green-155474"
+      ]
+    },
+    {
+      "id": "w107275360",
+      "name": "Princess Of Prussia",
+      "sources": [
+        "https://camra.org.uk/pubs/princess-of-prussia-london-155059",
+        "https://www.openstreetmap.org/way/107275360"
+      ]
+    },
+    {
+      "id": "w107796329",
+      "name": "Grapeshots",
+      "sources": [
+        "https://camra.org.uk/pubs/grapeshots-london-155049",
+        "https://www.openstreetmap.org/way/107796329"
+      ]
+    },
+    {
+      "id": "w140144134",
+      "name": "The Sipping Room",
+      "sources": [
+        "https://camra.org.uk/pubs/sipping-room-isle-of-dogs-155186",
+        "https://www.openstreetmap.org/way/140144134"
+      ]
+    },
+    {
+      "id": "w140144150",
+      "name": "The Ledger Building",
+      "sources": [
+        "https://camra.org.uk/pubs/ledger-building-canary-wharf-155185",
+        "https://www.openstreetmap.org/way/140144150"
+      ]
+    },
+    {
+      "id": "w141393953",
+      "name": "The Crutched Friar",
+      "sources": [
+        "https://camra.org.uk/pubs/crutched-friar-london-156588",
+        "https://www.openstreetmap.org/way/141393953"
+      ]
+    },
+    {
+      "id": "w142390004",
+      "name": "The White Hart",
+      "sources": [
+        "https://camra.org.uk/pubs/white-hart-london-155008",
+        "https://www.openstreetmap.org/way/142390004"
+      ]
+    },
+    {
+      "id": "w142680573",
+      "name": "The Ship",
+      "sources": [
+        "https://camra.org.uk/pubs/ship-london-156606",
+        "https://www.openstreetmap.org/way/142680573"
+      ]
+    },
+    {
+      "id": "w146986819",
+      "name": "St Barts",
+      "sources": [
+        "https://camra.org.uk/pubs/st-barts-london-156256",
+        "https://www.openstreetmap.org/way/146986819"
+      ]
+    },
+    {
+      "id": "w146986827",
+      "name": "The Butcher's Hook and Cleaver",
+      "sources": [
+        "https://camra.org.uk/pubs/butchers-hook-cleaver-london-156254",
+        "https://www.openstreetmap.org/way/146986827"
+      ]
+    },
+    {
+      "id": "w146989400",
+      "name": "Old Red Cow",
+      "sources": [
+        "https://camra.org.uk/pubs/old-red-cow-london-156258",
+        "https://www.openstreetmap.org/way/146989400"
+      ]
+    },
+    {
+      "id": "w147191437",
+      "name": "The Lord Raglan",
+      "sources": [
+        "https://camra.org.uk/pubs/lord-raglan-london-156240",
+        "https://www.openstreetmap.org/way/147191437"
+      ]
+    },
+    {
+      "id": "w1472842938",
+      "name": "Sugar Loaf",
+      "sources": [
+        "https://camra.org.uk/pubs/sugar-loaf-london-156672",
+        "https://www.openstreetmap.org/way/1472842938"
+      ]
+    },
+    {
+      "id": "w148677469",
+      "name": "The Harrow",
+      "sources": [
+        "https://camra.org.uk/pubs/harrow-london-156719",
+        "https://www.openstreetmap.org/way/148677469"
+      ]
+    },
+    {
+      "id": "w155428083",
+      "name": "The Bell",
+      "sources": [
+        "https://camra.org.uk/pubs/bell-london-156682",
+        "https://www.openstreetmap.org/way/155428083"
+      ]
+    },
+    {
+      "id": "w155428084",
+      "name": "The Swan Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/swan-tavern-london-156617",
+        "https://www.openstreetmap.org/way/155428084"
+      ]
+    },
+    {
+      "id": "w156734415",
+      "name": "The Trinity Bell",
+      "sources": [
+        "https://camra.org.uk/pubs/trinity-bell-london-156559",
+        "https://www.openstreetmap.org/way/156734415"
+      ]
+    },
+    {
+      "id": "w156734417",
+      "name": "The Catherine Eddowes",
+      "sources": [
+        "https://www.openstreetmap.org/way/156734417",
+        "https://www.thecatherineeddowes.co.uk/"
+      ]
+    },
+    {
+      "id": "w157322970",
+      "name": "Commercial Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/commercial-tavern-london-155034",
+        "https://www.openstreetmap.org/way/157322970"
+      ]
+    },
+    {
+      "id": "w157322996",
+      "name": "The Crown and Shuttle",
+      "sources": [
+        "https://camra.org.uk/pubs/crown-shuttle-london-155035"
+      ]
+    },
+    {
+      "id": "w157322999",
+      "name": "Queen's Head",
+      "sources": [
+        "https://camra.org.uk/pubs/queens-head-london-154730"
+      ]
+    },
+    {
+      "id": "w157323000",
+      "name": "The Ten Bells",
+      "sources": [
+        "https://camra.org.uk/pubs/ten-bells-london-155032",
+        "https://www.openstreetmap.org/way/157323000"
+      ]
+    },
+    {
+      "id": "w157323017",
+      "name": "The Golden Heart",
+      "sources": [
+        "https://camra.org.uk/pubs/golden-heart-london-155033",
+        "https://www.openstreetmap.org/way/157323017"
+      ]
+    },
+    {
+      "id": "w159751191",
+      "name": "Old Doctor Butler's Head",
+      "sources": [
+        "https://camra.org.uk/pubs/old-doctor-butlers-head-london-156541",
+        "https://www.openstreetmap.org/way/159751191"
+      ]
+    },
+    {
+      "id": "w159922613",
+      "name": "The Pavilion End",
+      "sources": [
+        "https://camra.org.uk/pubs/pavilion-end-london-156662",
+        "https://www.openstreetmap.org/way/159922613"
+      ]
+    },
+    {
+      "id": "w159922620",
+      "name": "Ye Olde Watling",
+      "sources": [
+        "https://camra.org.uk/pubs/olde-watling-london-156664",
+        "https://www.openstreetmap.org/way/159922620"
+      ]
+    },
+    {
+      "id": "w159925752",
+      "name": "Williamson's Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/williamsons-tavern-london-156665",
+        "https://www.openstreetmap.org/way/159925752"
+      ]
+    },
+    {
+      "id": "w160096670",
+      "name": "The Tokenhouse",
+      "sources": [
+        "https://camra.org.uk/pubs/tokenhouse-london-156533",
+        "https://www.openstreetmap.org/way/160096670"
+      ]
+    },
+    {
+      "id": "w160138936",
+      "name": "The Globe",
+      "sources": [
+        "https://camra.org.uk/pubs/globe-london-156516",
+        "https://www.openstreetmap.org/way/160138936"
+      ]
+    },
+    {
+      "id": "w160163216",
+      "name": "Red Lion",
+      "sources": [
+        "https://camra.org.uk/pubs/red-lion-london-156519",
+        "https://www.openstreetmap.org/way/160163216"
+      ]
+    },
+    {
+      "id": "w160279486",
+      "name": "The Jugged Hare",
+      "sources": [
+        "https://camra.org.uk/pubs/jugged-hare-london-156459",
+        "https://www.openstreetmap.org/way/160279486"
+      ]
+    },
+    {
+      "id": "w161420190",
+      "name": "Ye Olde Cock Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/olde-cock-tavern-london-156712",
+        "https://www.openstreetmap.org/way/161420190"
+      ]
+    },
+    {
+      "id": "w161720577",
+      "name": "The Culpeper",
+      "sources": [
+        "https://camra.org.uk/pubs/culpeper-london-155031",
+        "https://www.openstreetmap.org/way/161720577"
+      ]
+    },
+    {
+      "id": "w163644465",
+      "name": "The Star by Liverpool Street",
+      "sources": [
+        "https://camra.org.uk/pubs/star-by-liverpool-street-london-155045",
+        "https://www.openstreetmap.org/way/163644465"
+      ]
+    },
+    {
+      "id": "w163644470",
+      "name": "Woodin's Shades",
+      "sources": [
+        "https://camra.org.uk/pubs/woodins-shades-london-156510",
+        "https://www.openstreetmap.org/way/163644470"
+      ]
+    },
+    {
+      "id": "w163644475",
+      "name": "Kings Stores",
+      "sources": [
+        "https://camra.org.uk/pubs/kings-stores-london-155047",
+        "https://www.openstreetmap.org/way/163644475"
+      ]
+    },
+    {
+      "id": "w165589488",
+      "name": "The Cockpit",
+      "sources": [
+        "https://camra.org.uk/pubs/cockpit-london-156701",
+        "https://www.openstreetmap.org/way/165589488"
+      ]
+    },
+    {
+      "id": "w166320158",
+      "name": "The Blackfriar",
+      "sources": [
+        "https://camra.org.uk/pubs/black-friar-london-156696",
+        "https://www.openstreetmap.org/way/166320158"
+      ]
+    },
+    {
+      "id": "w169291627",
+      "name": "Ye Three Lords",
+      "sources": [
+        "https://camra.org.uk/pubs/three-lords-london-156583",
+        "https://www.openstreetmap.org/way/169291627",
+        "https://www.pubology.co.uk/pubs/967.html"
+      ]
+    },
+    {
+      "id": "w170525606",
+      "name": "The Viaduct Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/viaduct-tavern-london-156244",
+        "https://www.openstreetmap.org/way/170525606"
+      ]
+    },
+    {
+      "id": "w172306189",
+      "name": "Paris Bar",
+      "sources": [
+        "https://www.allinlondon.co.uk/clubs-bars/bars/13145-paris-bar",
+        "https://www.openstreetmap.org/way/172306189"
+      ]
+    },
+    {
+      "id": "w187272264",
+      "name": "Pepper Street Tavern",
+      "sources": [
+        "https://www.openstreetmap.org/way/187272264",
+        "https://www.pubology.co.uk/pubs/3582.html"
+      ]
+    },
+    {
+      "id": "w189811893",
+      "name": "The Gun",
+      "sources": [
+        "https://camra.org.uk/pubs/gun-isle-of-dogs-155250",
+        "https://www.openstreetmap.org/way/189811893"
+      ]
+    },
+    {
+      "id": "w190626268",
+      "name": "The Clement Attlee",
+      "sources": [
+        "https://camra.org.uk/pubs/clement-attlee-limehouse-155215",
+        "https://www.openstreetmap.org/way/190626268"
+      ]
+    },
+    {
+      "id": "w190701335",
+      "name": "The White Swan",
+      "sources": [
+        "https://camra.org.uk/pubs/white-swan-poplar-155216",
+        "https://www.openstreetmap.org/way/190701335"
+      ]
+    },
+    {
+      "id": "w190897364",
+      "name": "The Crown",
+      "sources": [
+        "https://camra.org.uk/pubs/crown-poplar-155213",
+        "https://www.openstreetmap.org/way/190897364"
+      ]
+    },
+    {
+      "id": "w190897365",
+      "name": "Prince Regent",
+      "sources": [
+        "https://camra.org.uk/pubs/prince-regent-poplar-155222",
+        "https://www.openstreetmap.org/way/190897365"
+      ]
+    },
+    {
+      "id": "w191304258",
+      "name": "Callaghanns",
+      "sources": [
+        "https://camra.org.uk/pubs/callaghanns-poplar-155203",
+        "https://www.openstreetmap.org/way/191304258"
+      ]
+    },
+    {
+      "id": "w191304272",
+      "name": "The Festival Inn",
+      "sources": [
+        "https://camra.org.uk/pubs/festival-inn-poplar-155196",
+        "https://www.openstreetmap.org/way/191304272"
+      ]
+    },
+    {
+      "id": "w192328204",
+      "name": "Lord Nelson",
+      "sources": [
+        "https://camra.org.uk/pubs/lord-nelson-isle-of-dogs-155244",
+        "https://www.openstreetmap.org/way/192328204"
+      ]
+    },
+    {
+      "id": "w193308924",
+      "name": "The George",
+      "sources": [
+        "https://camra.org.uk/pubs/george-isle-of-dogs-155249",
+        "https://www.openstreetmap.org/way/193308924"
+      ]
+    },
+    {
+      "id": "w195200692",
+      "name": "The Grapes",
+      "sources": [
+        "https://camra.org.uk/pubs/grapes-limehouse-155228",
+        "https://www.openstreetmap.org/way/195200692"
+      ]
+    },
+    {
+      "id": "w195649317",
+      "name": "The George Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/george-tavern-london-154951",
+        "https://www.openstreetmap.org/way/195649317"
+      ]
+    },
+    {
+      "id": "w195649318",
+      "name": "The Old Ship",
+      "sources": [
+        "https://camra.org.uk/pubs/old-ship-poplar-155220",
+        "https://www.openstreetmap.org/way/195649318"
+      ]
+    },
+    {
+      "id": "w195649319",
+      "name": "The Queen's Head",
+      "sources": [
+        "https://camra.org.uk/pubs/queens-head-poplar-155218",
+        "https://www.openstreetmap.org/way/195649319"
+      ]
+    },
+    {
+      "id": "w200356056",
+      "name": "The Bancroft Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/bancroft-arms-london-155005",
+        "https://www.openstreetmap.org/way/200356056"
+      ]
+    },
+    {
+      "id": "w203526627",
+      "name": "The Shakespeare",
+      "sources": [
+        "https://camra.org.uk/pubs/shakespeare-london-156319",
+        "https://www.openstreetmap.org/way/203526627"
+      ]
+    },
+    {
+      "id": "w204000375",
+      "name": "The Bell",
+      "sources": [
+        "https://camra.org.uk/pubs/bell-london-155044",
+        "https://www.openstreetmap.org/way/204000375"
+      ]
+    },
+    {
+      "id": "w204148499",
+      "name": "The Prospect of Whitby",
+      "sources": [
+        "https://camra.org.uk/pubs/prospect-of-whitby-london-155468",
+        "https://www.openstreetmap.org/way/204148499"
+      ]
+    },
+    {
+      "id": "w205408905",
+      "name": "Light Bar & Dining",
+      "sources": [
+        "https://camra.org.uk/pubs/light-bar-dining-london-154731"
+      ]
+    },
+    {
+      "id": "w209682393",
+      "name": "The Tooke Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/tooke-arms-isle-of-dogs-155238",
+        "https://www.openstreetmap.org/way/209682393"
+      ]
+    },
+    {
+      "id": "w220287081",
+      "name": "The Fleet Tavern",
+      "sources": [
+        "https://www.fleettavern.com/",
+        "https://www.openstreetmap.org/way/220287081"
+      ]
+    },
+    {
+      "id": "w230788987",
+      "name": "Carpenters Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/carpenters-arms-bethnal-green-155525"
+      ]
+    },
+    {
+      "id": "w231202433",
+      "name": "East India Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/east-india-arms-london-156573",
+        "https://www.openstreetmap.org/way/231202433"
+      ]
+    },
+    {
+      "id": "w236653740",
+      "name": "Pride of Spitalfields",
+      "sources": [
+        "https://camra.org.uk/pubs/pride-of-spitalfields-london-155017",
+        "https://www.openstreetmap.org/way/236653740"
+      ]
+    },
+    {
+      "id": "w257334015",
+      "name": "The Brown Bear",
+      "sources": [
+        "https://camra.org.uk/pubs/brown-bear-london-155066",
+        "https://www.openstreetmap.org/way/257334015"
+      ]
+    },
+    {
+      "id": "w260681370",
+      "name": "Dog",
+      "sources": [
+        "https://camra.org.uk/pubs/dog-london-154971",
+        "https://www.openstreetmap.org/way/260681370"
+      ]
+    },
+    {
+      "id": "w264131977",
+      "name": "The White Hart",
+      "sources": [
+        "https://camra.org.uk/pubs/white-hart-london-155055",
+        "https://www.openstreetmap.org/way/264131977"
+      ]
+    },
+    {
+      "id": "w270424950",
+      "name": "Ninety One",
+      "sources": [
+        "https://camra.org.uk/pubs/ninety-one-london-155038",
+        "https://www.openstreetmap.org/way/270424950"
+      ]
+    },
+    {
+      "id": "w274708128",
+      "name": "The Counting House",
+      "sources": [
+        "https://camra.org.uk/pubs/counting-house-london-156620",
+        "https://www.openstreetmap.org/way/274708128"
+      ]
+    },
+    {
+      "id": "w276100290",
+      "name": "The Grocer",
+      "sources": [
+        "https://camra.org.uk/pubs/grocer-london-154711",
+        "https://www.openstreetmap.org/way/276100290"
+      ]
+    },
+    {
+      "id": "w303225529",
+      "name": "The Horn of Plenty",
+      "sources": [
+        "https://camra.org.uk/pubs/horn-of-plenty-london-154996",
+        "https://www.openstreetmap.org/way/303225529"
+      ]
+    },
+    {
+      "id": "w310350976",
+      "name": "The Blind Beggar",
+      "sources": [
+        "https://camra.org.uk/pubs/blind-beggar-london-154960",
+        "https://www.openstreetmap.org/way/310350976"
+      ]
+    },
+    {
+      "id": "w31235539",
+      "name": "The Railway Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/railway-tavern-london-156520",
+        "https://www.openstreetmap.org/way/31235539"
+      ]
+    },
+    {
+      "id": "w314760744",
+      "name": "Williams Ale & Cider House",
+      "sources": [
+        "https://camra.org.uk/pubs/williams-ale-cider-house-london-155050",
+        "https://www.openstreetmap.org/way/314760744"
+      ]
+    },
+    {
+      "id": "w325208608",
+      "name": "Shaw's Booksellers",
+      "sources": [
+        "https://camra.org.uk/pubs/shaws-booksellers-london-156702",
+        "https://www.openstreetmap.org/way/325208608"
+      ]
+    },
+    {
+      "id": "w326328749",
+      "name": "Bunch of Grapes",
+      "sources": [
+        "https://camra.org.uk/pubs/bunch-of-grapes-london-156579",
+        "https://www.openstreetmap.org/way/326328749"
+      ]
+    },
+    {
+      "id": "w353735190",
+      "name": "The Ferry House",
+      "sources": [
+        "https://camra.org.uk/pubs/ferry-house-isle-of-dogs-155246",
+        "https://www.openstreetmap.org/way/353735190"
+      ]
+    },
+    {
+      "id": "w354074631",
+      "name": "The Ship",
+      "sources": [
+        "https://camra.org.uk/pubs/ship-isle-of-dogs-155243",
+        "https://www.openstreetmap.org/way/354074631"
+      ]
+    },
+    {
+      "id": "w354074632",
+      "name": "The Waterman's Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/waterman-arms-isle-of-dogs-155245",
+        "https://www.openstreetmap.org/way/354074632"
+      ]
+    },
+    {
+      "id": "w369188797",
+      "name": "Hungerford Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/hungerford-arms-london-154977",
+        "https://www.openstreetmap.org/way/369188797"
+      ]
+    },
+    {
+      "id": "w372953882",
+      "name": "The Greenwich Pensioner",
+      "sources": [
+        "https://camra.org.uk/pubs/greenwich-pensioner-poplar-155179",
+        "https://www.openstreetmap.org/way/372953882"
+      ]
+    },
+    {
+      "id": "w413193939",
+      "name": "Sir Sydney Smith",
+      "sources": [
+        "https://camra.org.uk/pubs/sir-sydney-smith-london-155068",
+        "https://www.openstreetmap.org/way/413193939"
+      ]
+    },
+    {
+      "id": "w413367881",
+      "name": "Hope & Anchor",
+      "sources": [
+        "https://camra.org.uk/pubs/hope-anchor-poplar-155180",
+        "https://www.openstreetmap.org/way/413367881"
+      ]
+    },
+    {
+      "id": "w422666464",
+      "name": "Turner's Old Star",
+      "sources": [
+        "https://camra.org.uk/pubs/turners-old-star-london-155462",
+        "https://www.openstreetmap.org/way/422666464"
+      ]
+    },
+    {
+      "id": "w425809832",
+      "name": "The Town of Ramsgate",
+      "sources": [
+        "https://camra.org.uk/pubs/town-of-ramsgate-london-155460",
+        "https://www.openstreetmap.org/way/425809832"
+      ]
+    },
+    {
+      "id": "w425809862",
+      "name": "Captain Kidd",
+      "sources": [
+        "https://camra.org.uk/pubs/captain-kidd-london-155458",
+        "https://www.openstreetmap.org/way/425809862"
+      ]
+    },
+    {
+      "id": "w430448024",
+      "name": "The Hand & Shears",
+      "sources": [
+        "https://camra.org.uk/pubs/hand-shears-london-156248",
+        "https://www.openstreetmap.org/way/430448024"
+      ]
+    },
+    {
+      "id": "w430451203",
+      "name": "Rising Sun",
+      "sources": [
+        "https://camra.org.uk/pubs/rising-sun-london-156250",
+        "https://www.openstreetmap.org/way/430451203"
+      ]
+    },
+    {
+      "id": "w439335533",
+      "name": "Lamb and Trotter",
+      "sources": [
+        "https://camra.org.uk/pubs/lamb-trotter-london-156238",
+        "https://www.openstreetmap.org/way/439335533"
+      ]
+    },
+    {
+      "id": "w440123089",
+      "name": "The Rising Sun",
+      "sources": [
+        "https://camra.org.uk/pubs/rising-sun-london-156703",
+        "https://www.openstreetmap.org/way/440123089"
+      ]
+    },
+    {
+      "id": "w448779543",
+      "name": "The Half Moon",
+      "sources": [
+        "https://camra.org.uk/pubs/half-moon-london-154990",
+        "https://www.openstreetmap.org/way/448779543"
+      ]
+    },
+    {
+      "id": "w469650901",
+      "name": "Three Cranes",
+      "sources": [
+        "https://camra.org.uk/pubs/three-cranes-london-156692",
+        "https://www.openstreetmap.org/way/469650901"
+      ]
+    },
+    {
+      "id": "w474237299",
+      "name": "Three Tuns",
+      "sources": [
+        "https://camra.org.uk/pubs/three-tuns-london-156593",
+        "https://www.openstreetmap.org/way/474237299"
+      ]
+    },
+    {
+      "id": "w522314555",
+      "name": "The Golden Fleece",
+      "sources": [
+        "https://camra.org.uk/pubs/golden-fleece-london-156668",
+        "https://www.openstreetmap.org/way/522314555"
+      ]
+    },
+    {
+      "id": "w523388241",
+      "name": "The Vintry",
+      "sources": [
+        "https://camra.org.uk/pubs/vintry-london-156676",
+        "https://www.openstreetmap.org/way/523388241"
+      ]
+    },
+    {
+      "id": "w529246698",
+      "name": "Pelt Trader",
+      "sources": [
+        "https://camra.org.uk/pubs/pelt-trader-london-156726",
+        "https://www.openstreetmap.org/way/529246698"
+      ]
+    },
+    {
+      "id": "w582966821",
+      "name": "The Minories",
+      "sources": [
+        "https://camra.org.uk/pubs/minories-london-156584",
+        "https://www.openstreetmap.org/way/582966821"
+      ]
+    },
+    {
+      "id": "w60186067",
+      "name": "Ye Olde Cheshire Cheese",
+      "sources": [
+        "https://camra.org.uk/pubs/olde-cheshire-cheese-london-156637",
+        "https://www.openstreetmap.org/way/60186067"
+      ]
+    },
+    {
+      "id": "w60890308",
+      "name": "The Old Bell",
+      "sources": [
+        "https://camra.org.uk/pubs/old-bell-london-156715",
+        "https://www.openstreetmap.org/way/60890308"
+      ]
+    },
+    {
+      "id": "w625338336",
+      "name": "Aldgate Tap",
+      "sources": [
+        "https://camra.org.uk/pubs/aldgate-tap-london-196400",
+        "https://www.openstreetmap.org/way/625338336"
+      ]
+    },
+    {
+      "id": "w778627033",
+      "name": "The Artful Dodger",
+      "sources": [
+        "https://camra.org.uk/pubs/artful-dodger-london-155070",
+        "https://www.openstreetmap.org/way/778627033"
+      ]
+    },
+    {
+      "id": "w809354345",
+      "name": "The Olde Wine Shades",
+      "sources": [
+        "https://www.openstreetmap.org/way/809354345"
+      ]
+    },
+    {
+      "id": "w809951119",
+      "name": "The Samuel Pepys",
+      "sources": [
+        "https://camra.org.uk/pubs/samuel-pepys-london-156694",
+        "https://www.openstreetmap.org/way/809951119"
+      ]
+    },
+    {
+      "id": "w815099778",
+      "name": "Fleets",
+      "sources": [
+        "https://camra.org.uk/pubs/fleets-london-156649",
+        "https://www.openstreetmap.org/way/815099778"
+      ]
+    },
+    {
+      "id": "w815099779",
+      "name": "Ye Olde London",
+      "sources": [
+        "https://camra.org.uk/pubs/olde-london-london-156648",
+        "https://www.openstreetmap.org/way/815099779"
+      ]
+    },
+    {
+      "id": "w815659573",
+      "name": "The Happenstance",
+      "sources": [
+        "https://camra.org.uk/pubs/happenstance-london-154657",
+        "https://www.openstreetmap.org/way/815659573"
+      ]
+    },
+    {
+      "id": "w815659597",
+      "name": "Paternoster Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/paternoster-tavern-london-154652",
+        "https://www.openstreetmap.org/way/815659597"
+      ]
+    },
+    {
+      "id": "w835331043",
+      "name": "Lord Aberconway",
+      "sources": [
+        "https://camra.org.uk/pubs/lord-aberconway-london-156496",
+        "https://www.openstreetmap.org/way/835331043"
+      ]
+    },
+    {
+      "id": "w835359400",
+      "name": "Whippet EC2",
+      "sources": [
+        "https://camra.org.uk/pubs/whippet-ec2-london-200018",
+        "https://www.openstreetmap.org/way/835359400"
+      ]
+    },
+    {
+      "id": "w835395161",
+      "name": "Lady Abercorn's Pub and Kitchen",
+      "sources": [
+        "https://camra.org.uk/pubs/lady-abercorns-london-156524",
+        "https://www.openstreetmap.org/way/835395161"
+      ]
+    },
+    {
+      "id": "w837365135",
+      "name": "Dirty Dicks",
+      "sources": [
+        "https://camra.org.uk/pubs/dirty-dicks-london-156509",
+        "https://www.openstreetmap.org/way/837365135"
+      ]
+    },
+    {
+      "id": "w863516669",
+      "name": "The Crosse Keys",
+      "sources": [
+        "https://camra.org.uk/pubs/crosse-keys-london-156614",
+        "https://www.openstreetmap.org/way/863516669"
+      ]
+    },
+    {
+      "id": "w89968893",
+      "name": "The Magpie",
+      "sources": [
+        "https://camra.org.uk/pubs/magpie-london-156512",
+        "https://www.openstreetmap.org/way/89968893"
+      ]
+    },
+    {
+      "id": "w89970679",
+      "name": "The Astronomer",
+      "sources": [
+        "https://camra.org.uk/pubs/astronomer-london-155048",
+        "https://www.openstreetmap.org/way/89970679"
+      ]
+    },
+    {
+      "id": "w945438537",
+      "name": "The Well and Bucket",
+      "sources": [
+        "https://camra.org.uk/pubs/well-bucket-bethnal-green-156722"
+      ]
+    },
+    {
+      "id": "w958434661",
+      "name": "The Arbitrager",
+      "sources": [
+        "https://camra.org.uk/pubs/arbitrager-london-156528",
+        "https://www.openstreetmap.org/way/958434661"
+      ]
+    },
+    {
+      "id": "w996071727",
+      "name": "Magpie & Stump",
+      "sources": [
+        "https://camra.org.uk/pubs/magpie-stump-london-156654",
+        "https://www.openstreetmap.org/way/996071727"
+      ]
+    },
+    {
+      "id": "w996134486",
+      "name": "The Kings Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/kings-arms-bethnal-green-155529"
+      ]
+    },
+    {
+      "id": "w996506223",
+      "name": "Harrild and Sons",
+      "sources": [
+        "https://camra.org.uk/pubs/harrild-sons-london-154611",
+        "https://www.openstreetmap.org/way/996506223"
+      ]
+    },
+    {
+      "id": "w996506249",
+      "name": "Hoop and Grapes",
+      "sources": [
+        "https://camra.org.uk/pubs/hoop-grapes-london-156644",
+        "https://www.openstreetmap.org/way/996506249"
+      ]
+    },
+    {
+      "id": "fsa-293920",
+      "name": "El Vino Fleet Street",
+      "sources": [
+        "https://camra.org.uk/pubs/el-vino-fleet-street-london-199837"
+      ]
+    }
+  ]
+}

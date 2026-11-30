@@ -1,16 +1,16 @@
 // Venue addresses and coordinates from CAMRA, with the Horniman location refined using OpenStreetMap. Walking lengths are rounded OSRM foot-route distances.
 // The directions describe the pedestrian approaches between pub landmarks in each direction.
 window.PUBS = [
-  {id: 'anchor', name: 'The Anchor Bankside', lat: 51.5068, lon: -0.0931, area: 'Bankside', address: '34 Park Street, SE1 9EF'},
-  {id: 'thameside', name: 'The Old Thameside Inn', lat: 51.50699, lon: -0.090624, area: 'Bankside', address: 'Pickfords Wharf, Clink Street, SE1 9DG'},
-  {id: 'mudlark', name: 'The Mudlark', lat: 51.506466, lon: -0.088977, area: 'Bankside', address: 'Montague Close, SE1 9DA'},
-  {id: 'george', name: 'The George Inn', lat: 51.50424, lon: -0.09002, area: 'Borough Market', address: '75–77 Borough High Street, SE1 1NH'},
-  {id: 'grapes', name: 'The Bunch of Grapes', lat: 51.504954, lon: -0.089, area: 'London Bridge', address: '2 St Thomas Street, SE1 9RS'},
-  {id: 'barrowboy', name: 'The Barrowboy & Banker', lat: 51.5062, lon: -0.0887, area: 'London Bridge', address: '6–8 Borough High Street, SE1 9QQ'},
-  {id: 'horniman', name: 'The Horniman at Hay’s', lat: 51.506112, lon: -0.082921, area: 'Hay’s Galleria', address: 'Unit 26, Hay’s Galleria, Counter Street, SE1 2HD'},
-  {id: 'shipwrights', name: 'The Shipwrights Arms', lat: 51.504622, lon: -0.08354, area: 'London Bridge', address: '88 Tooley Street, SE1 2TF'},
-  {id: 'tap', name: 'The Anchor Tap', lat: 51.503602, lon: -0.076004, area: 'Shad Thames', address: '20 Horselydown Lane, SE1 2LN'},
-  {id: 'dean', name: 'The Dean Swift', lat: 51.502929, lon: -0.075154, area: 'Shad Thames', address: '10 Gainsford Street, SE1 2NE'}
+  {id: 'anchor', name: 'The Anchor Bankside', lat: 51.5068, lon: -0.0931, alsoIn: ['Southwark'], area: 'Bankside', address: '34 Park Street, SE1 9EF'},
+  {id: 'thameside', name: 'The Old Thameside Inn', lat: 51.50699, lon: -0.090624, alsoIn: ['Southwark'], area: 'Bankside', address: 'Pickfords Wharf, Clink Street, SE1 9DG'},
+  {id: 'mudlark', name: 'The Mudlark', lat: 51.506466, lon: -0.088977, alsoIn: ['Southwark'], area: 'Bankside', address: 'Montague Close, SE1 9DA'},
+  {id: 'george', name: 'The George Inn', lat: 51.50424, lon: -0.09002, alsoIn: ['Southwark'], area: 'Borough Market', address: '75–77 Borough High Street, SE1 1NH'},
+  {id: 'grapes', name: 'The Bunch of Grapes', lat: 51.504954, lon: -0.089, alsoIn: ['Southwark'], area: 'London Bridge', address: '2 St Thomas Street, SE1 9RS'},
+  {id: 'barrowboy', name: 'The Barrowboy & Banker', lat: 51.5062, lon: -0.0887, alsoIn: ['Southwark'], area: 'London Bridge', address: '6–8 Borough High Street, SE1 9QQ'},
+  {id: 'horniman', name: 'The Horniman at Hay’s', lat: 51.506112, lon: -0.082921, alsoIn: ['Southwark'], area: 'Hay’s Galleria', address: 'Unit 26, Hay’s Galleria, Counter Street, SE1 2HD'},
+  {id: 'shipwrights', name: 'The Shipwrights Arms', lat: 51.504622, lon: -0.08354, alsoIn: ['Southwark'], area: 'London Bridge', address: '88 Tooley Street, SE1 2TF'},
+  {id: 'tap', name: 'The Anchor Tap', lat: 51.503602, lon: -0.076004, alsoIn: ['Southwark'], area: 'Shad Thames', address: '20 Horselydown Lane, SE1 2LN'},
+  {id: 'dean', name: 'The Dean Swift', lat: 51.502929, lon: -0.075154, alsoIn: ['Southwark'], area: 'Shad Thames', address: '10 Gainsford Street, SE1 2NE'}
 ];
 window.LEGS = [
   {a: 'anchor', b: 'thameside', meters: 210,

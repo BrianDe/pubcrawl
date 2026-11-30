@@ -15,12 +15,17 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
 from scipy.spatial import cKDTree, Delaunay
 
-WEST, SOUTH, EAST, NORTH = -0.2320, 51.4820, -0.0220, 51.5309
+WEST, SOUTH, EAST, NORTH = -0.2320, 51.4480, 0.0510, 51.5309
 DEGREES = np.array([69285., 111240.])
 FOOT = {'footway','pedestrian','steps','path','living_street'}
 STREETS = {'residential','unclassified','tertiary','tertiary_link','secondary','secondary_link','primary','primary_link','service','road','track'}
 DENIED = {'no','private','customers','delivery','agricultural','forestry','permit','destination','use_sidepath'}
 ALLOWED = {'yes','designated','permissive','official'}
+
+# This ground-floor promenade is reached from Peninsula Square and serves The O2's
+# public bars and restaurants. Arena seating, backstage passages and station tunnels
+# are separate ways and are excluded by the default indoor-access rule.
+O2_ENTERTAINMENT_AVENUE = 1240494086
 
 class WalkingWays(osmium.SimpleHandler):
     def __init__(self):
@@ -43,7 +48,9 @@ class WalkingWays(osmium.SimpleHandler):
         highway = tags.get('highway','')
         if highway not in FOOT|STREETS and not (highway=='cycleway' and tags.get('foot') in ALLOWED):
             return
-        if tags.get('foot',tags.get('access','')) in DENIED or tags.get('area')=='yes' or tags.get('indoor')=='yes':
+        if tags.get('foot',tags.get('access','')) in DENIED or tags.get('area')=='yes':
+            return
+        if tags.get('indoor')=='yes' and way.id!=O2_ENTERTAINMENT_AVENUE:
             return
         if tags.get('foot:conditional') or tags.get('access:conditional') or tags.get('oneway:foot') in {'yes','-1'} or tags.get('conveying') in {'forward','backward'}:
             return
@@ -55,6 +62,8 @@ class WalkingWays(osmium.SimpleHandler):
         if highway.startswith(('primary','secondary','tertiary')): factor = 1.3
         if highway=='steps': factor = 1.35
         name = tags.get('name') or tags.get('bridge:name') or ''
+        if way.id==O2_ENTERTAINMENT_AVENUE:
+            name='Entertainment Avenue'
         previous = None
         for n in way.nodes:
             current = n.ref
@@ -102,7 +111,7 @@ def attach_pubs(pubs,xy,edges):
     cuts=collections.defaultdict(list); xy_list=list(xy)
     points=[];pub_nodes=[];keep=[];exclusions=[]
     for pub in pubs:
-        point=np.array([pub['lon'],pub['lat']])*DEGREES
+        point=np.array(pub.get('walkingAccess',[pub['lon'],pub['lat']]))*DEGREES
         _, near=tree.query(point,k=36)
         choices=[]
         for i in sorted({owners[j] for j in near}):

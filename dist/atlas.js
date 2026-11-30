@@ -54,7 +54,7 @@ async function loadCity() {
     curatedLegs: window.LEGS.map(e => [e.a, e.b, e.meters, e.forward, e.reverse, window.WALK_PATHS[e.a + ':' + e.b]]),
     defaultFrom: 'anchor', defaultTo: 'tap', metresPerLon: 69285, metresPerLat: 111240,
     savedKey: 'pubways.saved.v1',
-    map: {width: 11164.48075783, height: 4059.81118467, tileSize: 1014.95279617, columns: 11, rows: 4, firstTileColumn: -3,
+    map: {width: 14209.33914638, height: 7104.66957319, tileSize: 1014.95279617, columns: 14, rows: 7, firstTileColumn: -3,
       westMercator: -26905.83395638202, northMercator: 6716674.5494750077, metersPerUnit: 2.409949422637}
   };
 }

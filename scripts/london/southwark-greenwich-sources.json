@@ -1,0 +1,1038 @@
+{
+  "checked": "2026-11-29",
+  "coverage": "South-bank corridor from Southwark to Greenwich, including SE1, SE16, SE8, SE10 and adjoining New Cross SE14.",
+  "directories": [
+    "https://www.sel.camra.org.uk/pubguide",
+    "https://ratings.food.gov.uk/open-data",
+    "https://www.openstreetmap.org/copyright"
+  ],
+  "venues": [
+    {
+      "id": "w77765242",
+      "name": "Union Jack",
+      "sources": [
+        "https://www.openstreetmap.org/way/77765242",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285460"
+      ]
+    },
+    {
+      "id": "n7398105832",
+      "name": "Big Hug Social",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616",
+        "https://www.openstreetmap.org/node/7398105832"
+      ]
+    },
+    {
+      "id": "n7398105830",
+      "name": "Volley South",
+      "sources": [
+        "https://www.openstreetmap.org/node/7398105830",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286444"
+      ]
+    },
+    {
+      "id": "n287240464",
+      "name": "The Hartley",
+      "sources": [
+        "https://camra.org.uk/pubs/hartley-london-158407",
+        "https://www.openstreetmap.org/node/287240464"
+      ]
+    },
+    {
+      "id": "n11304573103",
+      "name": "Hop Kingdom",
+      "sources": [
+        "https://londondrinker.camra.org.uk/wordpress/index.php/2026/09/29/camra-pub-information-update-76/",
+        "https://www.openstreetmap.org/node/11304573103"
+      ]
+    },
+    {
+      "id": "n288026530",
+      "name": "St James of Bermondsey",
+      "sources": [
+        "https://www.openstreetmap.org/node/288026530",
+        "https://www.sel.camra.org.uk/pubguide",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285716"
+      ]
+    },
+    {
+      "id": "n2182219226",
+      "name": "Dover Castle",
+      "sources": [
+        "https://camra.org.uk/pubs/dover-castle-london-158409",
+        "https://www.openstreetmap.org/node/2182219226"
+      ]
+    },
+    {
+      "id": "n13386371751",
+      "name": "Lost Gem",
+      "sources": [
+        "https://camra.org.uk/pubs/lost-gem-london-158350",
+        "https://www.openstreetmap.org/node/13386371751"
+      ]
+    },
+    {
+      "id": "n534962782",
+      "name": "The Sheaf",
+      "sources": [
+        "https://pubsandbeer.co.uk/index.php?ID=P&SAV=10&pub=974",
+        "https://www.openstreetmap.org/node/534962782"
+      ]
+    },
+    {
+      "id": "n7138296487",
+      "name": "Quarter Bar & Lounge",
+      "sources": [
+        "https://www.openstreetmap.org/node/7138296487",
+        "https://www.sel.camra.org.uk/pubguide",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285578"
+      ]
+    },
+    {
+      "id": "w87977984",
+      "name": "The Ancient Foresters",
+      "sources": [
+        "https://www.openstreetmap.org/way/87977984",
+        "https://www.pubsgalore.co.uk/areas/bermondsey/central-london/"
+      ]
+    },
+    {
+      "id": "n6795775062",
+      "name": "Substation – Battersea Brewery",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/6795775062",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286449"
+      ]
+    },
+    {
+      "id": "n4172844859",
+      "name": "EeBria",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/4172844859"
+      ]
+    },
+    {
+      "id": "n9006872322",
+      "name": "The Outpost",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/9006872322"
+      ]
+    },
+    {
+      "id": "n587850226",
+      "name": "Spit and Sawdust",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616",
+        "https://www.openstreetmap.org/node/587850226"
+      ]
+    },
+    {
+      "id": "w428337511",
+      "name": "Waterloo Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/waterloo-arms-london-158448",
+        "https://www.openstreetmap.org/way/428337511"
+      ]
+    },
+    {
+      "id": "n9962758030",
+      "name": "BrewDog Waterloo",
+      "sources": [
+        "https://brewdog.com/pages/bars/waterloo",
+        "https://www.openstreetmap.org/node/9962758030"
+      ]
+    },
+    {
+      "id": "n8324913615",
+      "name": "The Lord Nelson",
+      "sources": [
+        "https://camra.org.uk/pubs/lord-nelson-london-158411",
+        "https://www.openstreetmap.org/node/8324913615",
+        "https://www.pubsgalore.co.uk/areas/bermondsey/central-london/"
+      ]
+    },
+    {
+      "id": "w1062475042",
+      "name": "Angerstein Hotel",
+      "sources": [
+        "https://camra.org.uk/pubs/angerstein-hotel-greenwich-158476",
+        "https://www.openstreetmap.org/way/1062475042"
+      ]
+    },
+    {
+      "id": "w390045367",
+      "name": "Enderby House",
+      "sources": [
+        "https://camra.org.uk/pubs/enderby-house-greenwich-194224",
+        "https://www.openstreetmap.org/way/390045367",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286483"
+      ]
+    },
+    {
+      "id": "n10266443623",
+      "name": "Greenwich Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/greenwich-tavern-greenwich-158500",
+        "https://www.openstreetmap.org/node/10266443623",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285607"
+      ]
+    },
+    {
+      "id": "n10266440541",
+      "name": "Kings Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/kings-arms-greenwich-158501",
+        "https://www.openstreetmap.org/node/10266440541",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285608"
+      ]
+    },
+    {
+      "id": "n12890502869",
+      "name": "Morden Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/morden-arms-greenwich-158491",
+        "https://www.openstreetmap.org/node/12890502869",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285598"
+      ]
+    },
+    {
+      "id": "n12890502854",
+      "name": "Richard I",
+      "sources": [
+        "https://camra.org.uk/pubs/richard-i-greenwich-158487",
+        "https://www.openstreetmap.org/node/12890502854",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285594"
+      ]
+    },
+    {
+      "id": "n10266440600",
+      "name": "The Admiral Hardy",
+      "sources": [
+        "https://camra.org.uk/pubs/admiral-hardy-greenwich-158498",
+        "https://www.openstreetmap.org/node/10266440600",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285605"
+      ]
+    },
+    {
+      "id": "w1095220538",
+      "name": "The Ashburnham Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/ashburnham-arms-greenwich-158492",
+        "https://www.openstreetmap.org/way/1095220538",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285599"
+      ]
+    },
+    {
+      "id": "n10266440578",
+      "name": "The Coach and Horses",
+      "sources": [
+        "https://camra.org.uk/pubs/coach-horses-greenwich-158499",
+        "https://www.openstreetmap.org/node/10266440578",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285606"
+      ]
+    },
+    {
+      "id": "n12819770592",
+      "name": "The Crown",
+      "sources": [
+        "https://camra.org.uk/pubs/crown-greenwich-158512",
+        "https://www.openstreetmap.org/node/12819770592"
+      ]
+    },
+    {
+      "id": "n300452750",
+      "name": "The Cutty Sark",
+      "sources": [
+        "https://camra.org.uk/pubs/cutty-sark-greenwich-158507",
+        "https://www.openstreetmap.org/node/300452750",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285614"
+      ]
+    },
+    {
+      "id": "n5798900528",
+      "name": "The Dial",
+      "sources": [
+        "https://camra.org.uk/pubs/dial-greenwich-199392",
+        "https://www.openstreetmap.org/node/5798900528"
+      ]
+    },
+    {
+      "id": "w160669972",
+      "name": "The Gate Clock",
+      "sources": [
+        "https://camra.org.uk/pubs/gate-clock-greenwich-158509",
+        "https://www.openstreetmap.org/way/160669972",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285616"
+      ]
+    },
+    {
+      "id": "n224146236",
+      "name": "The George & Dragon",
+      "sources": [
+        "https://camra.org.uk/pubs/george-dragon-greenwich-158900",
+        "https://www.openstreetmap.org/node/224146236"
+      ]
+    },
+    {
+      "id": "n10266440633",
+      "name": "The Gipsy Moth",
+      "sources": [
+        "https://camra.org.uk/pubs/gipsy-moth-greenwich-158494",
+        "https://www.openstreetmap.org/node/10266440633",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285601"
+      ]
+    },
+    {
+      "id": "n10105926112",
+      "name": "The Graduate",
+      "sources": [
+        "https://camra.org.uk/pubs/graduate-greenwich-158485",
+        "https://www.openstreetmap.org/node/10105926112"
+      ]
+    },
+    {
+      "id": "n12952885350",
+      "name": "The Lost Hour",
+      "sources": [
+        "https://camra.org.uk/pubs/lost-hour-greenwich-158484",
+        "https://www.openstreetmap.org/node/12952885350"
+      ]
+    },
+    {
+      "id": "w160665955",
+      "name": "Mitre",
+      "sources": [
+        "https://camra.org.uk/pubs/mitre-greenwich-158483",
+        "https://www.openstreetmap.org/way/160665955",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285590"
+      ]
+    },
+    {
+      "id": "n12961239334",
+      "name": "The North Pole",
+      "sources": [
+        "https://camra.org.uk/pubs/north-pole-greenwich-158481",
+        "https://www.openstreetmap.org/node/12961239334"
+      ]
+    },
+    {
+      "id": "w1240494108",
+      "name": "The Observatory",
+      "sources": [
+        "https://camra.org.uk/pubs/observatory-greenwich-159740",
+        "https://www.openstreetmap.org/way/1240494108",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286469"
+      ]
+    },
+    {
+      "id": "w1095646248",
+      "name": "The Old Brewery",
+      "sources": [
+        "https://camra.org.uk/pubs/old-brewery-greenwich-158502",
+        "https://www.openstreetmap.org/way/1095646248",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285609"
+      ]
+    },
+    {
+      "id": "w889916461",
+      "name": "The Pelton Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/pelton-arms-greenwich-158508",
+        "https://www.openstreetmap.org/way/889916461",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285615"
+      ]
+    },
+    {
+      "id": "w193321876",
+      "name": "The Pilot Inn",
+      "sources": [
+        "https://camra.org.uk/pubs/pilot-inn-greenwich-158475",
+        "https://www.openstreetmap.org/way/193321876",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285582"
+      ]
+    },
+    {
+      "id": "n10266449760",
+      "name": "The Plume of Feathers",
+      "sources": [
+        "https://camra.org.uk/pubs/plume-of-feathers-greenwich-158503",
+        "https://www.openstreetmap.org/node/10266449760",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285610"
+      ]
+    },
+    {
+      "id": "n12890502853",
+      "name": "The Prince Of Greenwich",
+      "sources": [
+        "https://camra.org.uk/pubs/prince-of-greenwich-greenwich-158489",
+        "https://www.openstreetmap.org/node/12890502853",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285596"
+      ]
+    },
+    {
+      "id": "n10253245701",
+      "name": "The River Ale House",
+      "sources": [
+        "https://camra.org.uk/pubs/river-ale-house-greenwich-159707",
+        "https://www.openstreetmap.org/node/10253245701",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286436"
+      ]
+    },
+    {
+      "id": "n5659383343",
+      "name": "The Sail Loft",
+      "sources": [
+        "https://camra.org.uk/pubs/sail-loft-greenwich-159620",
+        "https://www.openstreetmap.org/node/5659383343",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286360"
+      ]
+    },
+    {
+      "id": "n10266440595",
+      "name": "The Spanish Galleon",
+      "sources": [
+        "https://camra.org.uk/pubs/spanish-galleon-greenwich-158495",
+        "https://www.openstreetmap.org/node/10266440595",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285602"
+      ]
+    },
+    {
+      "id": "w1240494104",
+      "name": "The Stargazer",
+      "sources": [
+        "https://camra.org.uk/pubs/stargazer-greenwich-196747",
+        "https://www.openstreetmap.org/way/1240494104",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286522"
+      ]
+    },
+    {
+      "id": "w299668095",
+      "name": "The Trafalgar Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/trafalgar-tavern-greenwich-158505",
+        "https://www.openstreetmap.org/way/299668095",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285612"
+      ]
+    },
+    {
+      "id": "n13782246514",
+      "name": "The Vanbrugh",
+      "sources": [
+        "https://camra.org.uk/pubs/vanbrugh-greenwich-158497",
+        "https://www.openstreetmap.org/node/13782246514",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285604"
+      ]
+    },
+    {
+      "id": "w299668096",
+      "name": "The Yacht",
+      "sources": [
+        "https://camra.org.uk/pubs/yacht-greenwich-158504",
+        "https://www.openstreetmap.org/way/299668096",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285611"
+      ]
+    },
+    {
+      "id": "w1075176772",
+      "name": "Olde Rose & Crown",
+      "sources": [
+        "https://camra.org.uk/pubs/olde-rose-crown-greenwich-158478",
+        "https://www.openstreetmap.org/way/1075176772",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285585"
+      ]
+    },
+    {
+      "id": "n444540131",
+      "name": "Amersham Arms",
+      "sources": [
+        "https://www.openstreetmap.org/node/444540131"
+      ]
+    },
+    {
+      "id": "n12532959125",
+      "name": "Marquis of Granby",
+      "sources": [
+        "https://www.openstreetmap.org/node/12532959125",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285671"
+      ]
+    },
+    {
+      "id": "w729179400",
+      "name": "New Cross House",
+      "sources": [
+        "https://www.openstreetmap.org/way/729179400",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285670"
+      ]
+    },
+    {
+      "id": "n280592972",
+      "name": "New Cross Inn",
+      "sources": [
+        "https://www.openstreetmap.org/node/280592972",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285672"
+      ]
+    },
+    {
+      "id": "n280606917",
+      "name": "Royal Albert",
+      "sources": [
+        "https://www.openstreetmap.org/node/280606917",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285675"
+      ]
+    },
+    {
+      "id": "w845506223",
+      "name": "Skehans",
+      "sources": [
+        "https://www.openstreetmap.org/way/845506223",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285668"
+      ]
+    },
+    {
+      "id": "n12569588804",
+      "name": "The Five Bells",
+      "sources": [
+        "https://www.openstreetmap.org/node/12569588804"
+      ]
+    },
+    {
+      "id": "n12876936674",
+      "name": "The Little Crown",
+      "sources": [
+        "https://www.openstreetmap.org/node/12876936674"
+      ]
+    },
+    {
+      "id": "n14321457957",
+      "name": "The Rose Pub & Kitchen",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=127868",
+        "https://www.openstreetmap.org/node/14321457957"
+      ]
+    },
+    {
+      "id": "n12532959124",
+      "name": "The Shirker's Rest",
+      "sources": [
+        "https://www.openstreetmap.org/node/12532959124",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286512"
+      ]
+    },
+    {
+      "id": "w1019982948",
+      "name": "Earl of Derby",
+      "sources": [
+        "https://earlofderby.uk/particulars/",
+        "https://www.openstreetmap.org/way/1019982948",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285667"
+      ]
+    },
+    {
+      "id": "n9657161178",
+      "name": "Badger Badger",
+      "sources": [
+        "https://camra.org.uk/pubs/badger-badger-deptford-194301",
+        "https://www.openstreetmap.org/node/9657161178"
+      ]
+    },
+    {
+      "id": "n12827193551",
+      "name": "Big John's Biltong Bar",
+      "sources": [
+        "https://www.openstreetmap.org/node/12827193551",
+        "https://www.timeout.com/london/bars-and-pubs/big-johns-biltong-bar"
+      ]
+    },
+    {
+      "id": "n12876881598",
+      "name": "Royal George",
+      "sources": [
+        "https://camra.org.uk/pubs/royal-george-deptford-158801",
+        "https://www.openstreetmap.org/node/12876881598"
+      ]
+    },
+    {
+      "id": "n280606863",
+      "name": "Royal Standard",
+      "sources": [
+        "https://camra.org.uk/pubs/royal-standard-deptford-158347",
+        "https://www.openstreetmap.org/node/280606863"
+      ]
+    },
+    {
+      "id": "n5843761645",
+      "name": "Salt Deptford",
+      "sources": [
+        "https://camra.org.uk/pubs/salt-deptford-deptford-159711",
+        "https://www.openstreetmap.org/node/5843761645"
+      ]
+    },
+    {
+      "id": "w1187589494",
+      "name": "The Birds Nest",
+      "sources": [
+        "https://camra.org.uk/pubs/birds-nest-deptford-158802",
+        "https://www.openstreetmap.org/way/1187589494"
+      ]
+    },
+    {
+      "id": "n280606890",
+      "name": "Brookmill",
+      "sources": [
+        "https://camra.org.uk/pubs/brookmill-deptford-158800",
+        "https://www.openstreetmap.org/node/280606890",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285907"
+      ]
+    },
+    {
+      "id": "w372116667",
+      "name": "The Dog & Bell",
+      "sources": [
+        "https://camra.org.uk/pubs/dog-bell-deptford-158798",
+        "https://www.openstreetmap.org/way/372116667",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285905"
+      ]
+    },
+    {
+      "id": "n3371176988",
+      "name": "The Duke",
+      "sources": [
+        "https://camra.org.uk/pubs/duke-deptford-158796",
+        "https://www.openstreetmap.org/node/3371176988",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285903"
+      ]
+    },
+    {
+      "id": "n13054215867",
+      "name": "The Lucky Anchor Ale House",
+      "sources": [
+        "https://camra.org.uk/pubs/lucky-anchor-ale-house-deptford-197937",
+        "https://www.openstreetmap.org/node/13054215867",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286539"
+      ]
+    },
+    {
+      "id": "w288984963",
+      "name": "The Wolf's Tavern",
+      "sources": [
+        "https://camra.org.uk/pubs/wolfs-tavern-deptford-158806",
+        "https://www.openstreetmap.org/way/288984963"
+      ]
+    },
+    {
+      "id": "n9026571820",
+      "name": "Villages Brewery Taproom",
+      "sources": [
+        "https://camra.org.uk/pubs/villages-brewery-taproom-deptford-159693",
+        "https://www.openstreetmap.org/node/9026571820",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286422"
+      ]
+    },
+    {
+      "id": "n13705318213",
+      "name": "The Kernel Taproom",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/13705318213",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286541"
+      ]
+    },
+    {
+      "id": "n2801520394",
+      "name": "The Arch House – Anspach & Hobday",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/2801520394",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286323"
+      ]
+    },
+    {
+      "id": "n8952518733",
+      "name": "Small Beer Brew Co. Taproom",
+      "sources": [
+        "https://bermondsey-beer-mile.co.uk/2021/02/21/the-bermondsey-beer-mile-an-unofficial-introduction/",
+        "https://www.openstreetmap.org/node/8952518733",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286515"
+      ]
+    },
+    {
+      "id": "n11226664637",
+      "name": "Kanpai London Sake Brewery & Taproom",
+      "sources": [
+        "https://kanpai.london/",
+        "https://www.openstreetmap.org/node/11226664637"
+      ]
+    },
+    {
+      "id": "n9008497215",
+      "name": "The Craft Beer & Snack Shack",
+      "sources": [
+        "https://billyfranks.co.uk/pages/craft-beer-snack-shack",
+        "https://www.openstreetmap.org/node/9008497215"
+      ]
+    },
+    {
+      "id": "n4470162948",
+      "name": "The Doodle Bar",
+      "sources": [
+        "https://www.openstreetmap.org/node/4470162948",
+        "https://www.thedoodlebar.com/"
+      ]
+    },
+    {
+      "id": "se1-beer-bar-tanner",
+      "name": "Beer Bar",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616"
+      ]
+    },
+    {
+      "id": "se1-tower-bridge-arms",
+      "name": "The Tower Bridge Arms",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285495"
+      ]
+    },
+    {
+      "id": "n287442502",
+      "name": "The Coach House at the George",
+      "sources": [
+        "https://camra.org.uk/pubs/coach-house-at-the-george-london-158366",
+        "https://www.openstreetmap.org/node/287442502",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285473"
+      ]
+    },
+    {
+      "id": "se1-quill",
+      "name": "The Quill",
+      "sources": [
+        "https://camra.org.uk/pubs/quill-london-196954"
+      ]
+    },
+    {
+      "id": "se1-london-cider-house",
+      "name": "London Cider House",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616"
+      ]
+    },
+    {
+      "id": "n10031218514",
+      "name": "Utobeer",
+      "sources": [
+        "https://london.camra.org.uk/viewnode.php?id=284616",
+        "https://www.openstreetmap.org/node/10031218514"
+      ]
+    },
+    {
+      "id": "se1-bermondsey-bierkeller",
+      "name": "Bermondsey Bierkeller",
+      "sources": [
+        "https://camra.org.uk/pubs/bermondsey-bierkeller-london-199922"
+      ]
+    },
+    {
+      "id": "n7699150385",
+      "name": "Redwood Sports Pub & Kitchen",
+      "sources": [
+        "https://www.openstreetmap.org/node/7699150385",
+        "https://www.pubsgalore.co.uk/areas/london-bridge/central-london/"
+      ]
+    },
+    {
+      "id": "n347412853",
+      "name": "Belushi's London Bridge",
+      "sources": [
+        "https://camra.org.uk/pubs/belushis-london-158359",
+        "https://www.openstreetmap.org/node/347412853"
+      ]
+    },
+    {
+      "id": "w1183431718",
+      "name": "Flat Iron Square",
+      "sources": [
+        "https://www.flatironsquare.co.uk/",
+        "https://www.openstreetmap.org/way/1183431718"
+      ]
+    },
+    {
+      "id": "n587741450",
+      "name": "Molly Mc’s",
+      "sources": [
+        "https://camra.org.uk/pubs/molly-mcs-london-159581",
+        "https://www.openstreetmap.org/node/587741450",
+        "https://www.pubsgalore.co.uk/areas/southwark/central-london/"
+      ]
+    },
+    {
+      "id": "w101328326",
+      "name": "Bermondsey Bar & Kitchen",
+      "sources": [
+        "https://www.openstreetmap.org/way/101328326",
+        "https://www.pubsgalore.co.uk/areas/bermondsey/central-london/"
+      ]
+    },
+    {
+      "id": "se1-los-primos",
+      "name": "Cervecería Los Primos",
+      "sources": [
+        "https://www.hartsgroup.co.uk/news_events/introducing-cerveceria-los-primos/"
+      ]
+    },
+    {
+      "id": "se1-german-kraft",
+      "name": "German Kraft Brewery & Beer Garden",
+      "sources": [
+        "https://camra.org.uk/pubs/german-kraft-london-197455"
+      ]
+    },
+    {
+      "id": "n3493582134",
+      "name": "Orbit Beers Taproom",
+      "sources": [
+        "https://orbitbeers.com/pages/taproom",
+        "https://www.openstreetmap.org/node/3493582134"
+      ]
+    },
+    {
+      "id": "n4784656730",
+      "name": "The Vault",
+      "sources": [
+        "https://www.openstreetmap.org/node/4784656730",
+        "https://www.pubsgalore.co.uk/areas/bermondsey/central-london/"
+      ]
+    },
+    {
+      "id": "sel-deja-vaulty-vu",
+      "name": "Deja Vaulty Vu",
+      "sources": [
+        "https://camra.org.uk/pubs/deja-vaulty-vu-london-200347"
+      ]
+    },
+    {
+      "id": "sel-flag-whistle",
+      "name": "Flag & Whistle",
+      "sources": [
+        "https://camra.org.uk/pubs/flag-whistle-london-158884"
+      ]
+    },
+    {
+      "id": "sel-cut-young-vic",
+      "name": "The Cut at the Young Vic",
+      "sources": [
+        "https://camra.org.uk/pubs/cut-london-159611"
+      ]
+    },
+    {
+      "id": "sel-mother-kellys",
+      "name": "Mother Kelly’s Vauxhall",
+      "sources": [
+        "https://camra.org.uk/pubs/mother-kellys-london-159706"
+      ]
+    },
+    {
+      "id": "fsa-1966033",
+      "name": "Well & Boot",
+      "sources": [
+        "https://camra.org.uk/pubs/well-boot-london-199215"
+      ]
+    },
+    {
+      "id": "sel-286316",
+      "name": "The Victory Pub & Kitchen",
+      "sources": [
+        "https://camra.org.uk/pubs/victory-london-159527",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286316"
+      ]
+    },
+    {
+      "id": "n13615796191",
+      "name": "The Old Library Bar",
+      "sources": [
+        "https://www.oldlibrarybar.com/",
+        "https://www.openstreetmap.org/node/13615796191"
+      ]
+    },
+    {
+      "id": "n3845915784",
+      "name": "The Understudy",
+      "sources": [
+        "https://southbank.london/eat-and-drink/kerb-at-the-understudy",
+        "https://www.openstreetmap.org/node/3845915784"
+      ]
+    },
+    {
+      "id": "n13103481999",
+      "name": "Vaulty Towers",
+      "sources": [
+        "https://www.openstreetmap.org/node/13103481999",
+        "https://www.sel.camra.org.uk/pubguide",
+        "https://www.sel.camra.org.uk/viewnode.php?id=285538"
+      ]
+    },
+    {
+      "id": "n264796527",
+      "name": "All Bar One Butlers Wharf",
+      "sources": [
+        "https://www.openstreetmap.org/node/264796527"
+      ]
+    },
+    {
+      "id": "n534961998",
+      "name": "Boot & Flogger",
+      "sources": [
+        "https://www.davy.co.uk/wine-bar/boot-and-flogger/",
+        "https://www.openstreetmap.org/node/534961998"
+      ]
+    },
+    {
+      "id": "n1346356021",
+      "name": "Southwark Tap & Wine Bar",
+      "sources": [
+        "https://www.openstreetmap.org/node/1346356021"
+      ]
+    },
+    {
+      "id": "n11061898248",
+      "name": "Planet Wax",
+      "sources": [
+        "https://www.openstreetmap.org/node/11061898248"
+      ]
+    },
+    {
+      "id": "n863838579",
+      "name": "The Glitch",
+      "sources": [
+        "https://www.openstreetmap.org/node/863838579"
+      ]
+    },
+    {
+      "id": "n9233569169",
+      "name": "The Oystercatcher",
+      "sources": [
+        "https://camra.org.uk/pubs/oystercatcher-greenwich-159733",
+        "https://www.openstreetmap.org/node/9233569169",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286462"
+      ]
+    },
+    {
+      "id": "sel-286559",
+      "name": "Ship",
+      "sources": [
+        "https://camra.org.uk/pubs/ship-greenwich-199483",
+        "https://www.sel.camra.org.uk/viewnode.php?id=286559"
+      ]
+    },
+    {
+      "id": "se-bustermantis-deptford",
+      "name": "Buster Mantis",
+      "sources": [
+        "https://camra.org.uk/pubs/buster-mantis-deptford-159622"
+      ]
+    },
+    {
+      "id": "se-farriersarms-deptford",
+      "name": "Farriers Arms",
+      "sources": [
+        "https://camra.org.uk/pubs/farriers-arms-deptford-158803"
+      ]
+    },
+    {
+      "id": "se-phongochieprestaurantandpub-deptford",
+      "name": "Pho Ngoc Hiep Restaurant & Pub",
+      "sources": [
+        "https://camra.org.uk/pubs/pho-ngoc-hiep-restaurant-pub-deptford-158799"
+      ]
+    },
+    {
+      "id": "n10081778430",
+      "name": "Little Yak",
+      "sources": [
+        "https://camra.org.uk/pubs/little-yak-deptford-194305",
+        "https://www.openstreetmap.org/node/10081778430"
+      ]
+    },
+    {
+      "id": "n8040044501",
+      "name": "The Watergate",
+      "sources": [
+        "https://camra.org.uk/pubs/watergate-deptford-159744",
+        "https://www.openstreetmap.org/node/8040044501"
+      ]
+    },
+    {
+      "id": "se-jarsbar-deptford",
+      "name": "Jars Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/jars-bar-deptford-194316"
+      ]
+    },
+    {
+      "id": "n12077012446",
+      "name": "Little Nan’s 2.0",
+      "sources": [
+        "https://camra.org.uk/pubs/little-nans-20-deptford-198736",
+        "https://www.openstreetmap.org/node/12077012446"
+      ]
+    },
+    {
+      "id": "n13606401801",
+      "name": "Endeavour",
+      "sources": [
+        "https://camra.org.uk/pubs/endeavour-deptford-196799",
+        "https://www.openstreetmap.org/node/13606401801"
+      ]
+    },
+    {
+      "id": "w1240494145",
+      "name": "All Bar One",
+      "sources": [
+        "https://camra.org.uk/pubs/all-bar-one-greenwich-159551",
+        "https://www.openstreetmap.org/way/1240494145"
+      ]
+    },
+    {
+      "id": "n1389431871",
+      "name": "Davy's Wine Vaults",
+      "sources": [
+        "https://camra.org.uk/pubs/davys-wine-vaults-greenwich-158901",
+        "https://www.openstreetmap.org/node/1389431871"
+      ]
+    },
+    {
+      "id": "n662192233",
+      "name": "Meantime Bar & Kitchen",
+      "sources": [
+        "https://camra.org.uk/pubs/mean-time-bar-kitchen-greenwich-159571",
+        "https://www.openstreetmap.org/node/662192233"
+      ]
+    },
+    {
+      "id": "w1240494136",
+      "name": "Slug & Lettuce at The O2",
+      "sources": [
+        "https://camra.org.uk/pubs/slug-lettuce-greenwich-159509",
+        "https://www.openstreetmap.org/way/1240494136"
+      ]
+    },
+    {
+      "id": "se-littlenansbar-deptford",
+      "name": "Little Nan's Bar",
+      "sources": [
+        "https://camra.org.uk/pubs/little-nans-bar-deptford-159694"
+      ]
+    },
+    {
+      "id": "se-hopburnsandblack-deptford",
+      "name": "Hop Burns & Black",
+      "sources": [
+        "https://www.hopburnsblack.co.uk/pages/about-us-our-hours"
+      ]
+    }
+  ]
+}
