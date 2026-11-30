@@ -75,12 +75,132 @@ function limitedStops(walk,limit){
  }
  return [...ids,walk.ids.at(-1)];
 }
-async function walkThrough(ids,maxPubs){
+
+ // Optimise the order on the same pedestrian network used for directions.
+ // Distances are the graph's pedestrian-preference costs, not straight lines.
+ function stopCosts(graph,ids,source){
+  const start=graph.snaps[ids[source]];
+  if(start===undefined)throw new Error('Unmapped endpoint');
+  const targets=new Set(ids.map(id=>graph.snaps[id]));
+  if(targets.has(undefined))throw new Error('Unmapped endpoint');
+  const costs=new Float64Array(graph.nodes.length).fill(Infinity);
+  const queue=new WalkingQueue();costs[start]=0;queue.push(start,0);
+  while(queue.items.length&&targets.size){
+   const {id,cost}=queue.pop();
+   if(cost!==costs[id])continue;
+   targets.delete(id);
+   for(const [next,weight] of graph.adjacent[id]){
+    const candidate=cost+weight;
+    if(candidate>=costs[next])continue;
+    costs[next]=candidate;queue.push(next,candidate);
+   }
+  }
+  if(targets.size)throw new Error('Disconnected endpoints');
+  return ids.map(id=>costs[graph.snaps[id]]);
+ }
+ function bestStopOrder(cost){
+  const n=cost.length,last=n-1,m=n-2;
+  const original=Array.from({length:n},(_,i)=>i);
+  if(m<2)return original;
+  const total=order=>order.slice(1).reduce((sum,v,i)=>sum+cost[order[i]][v],0);
+  if(m<=10){
+   // Held-Karp: exact fixed-endpoint optimum for normal sized crawls.
+   const count=1<<m,dp=new Float64Array(count*m).fill(Infinity);
+   const prev=new Int16Array(count*m).fill(-1);
+   for(let j=0;j<m;j++)dp[(1<<j)*m+j]=cost[0][j+1];
+   for(let mask=1;mask<count;mask++){
+    for(let j=0;j<m;j++){
+     if(!(mask&(1<<j)))continue;
+     const old=mask^(1<<j);
+     if(!old)continue;
+     for(let k=0;k<m;k++){
+      if(!(old&(1<<k)))continue;
+      const candidate=dp[old*m+k]+cost[k+1][j+1],i=mask*m+j;
+      if(candidate<dp[i]){dp[i]=candidate;prev[i]=k}
+     }
+    }
+   }
+   let mask=count-1,best=Infinity,end=-1;
+   for(let j=0;j<m;j++){
+    const candidate=dp[mask*m+j]+cost[j+1][last];
+    if(candidate<best){best=candidate;end=j}
+   }
+   if(end<0||best>=total(original))return original;
+   const middle=[];
+   while(end>=0){
+    middle.push(end+1);
+    const next=prev[mask*m+end];mask^=1<<end;end=next;
+   }
+   return [0,...middle.reverse(),last];
+  }
+  // Larger walks: nearest-neighbour in both directions, then 2-opt.
+  function greedy(reverse){
+   const start=reverse?last:0,finish=reverse?0:last,order=[start];
+   const left=new Set(original.slice(1,-1));
+   while(left.size){
+    let best=-1,lowest=Infinity;
+    for(const id of left){
+     const d=cost[order.at(-1)][id];
+     if(d<lowest){best=id;lowest=d}
+    }
+    left.delete(best);order.push(best);
+   }
+   order.push(finish);return reverse?order.reverse():order;
+  }
+  function improve(order){
+   order=[...order];
+   // The street graph is undirected, so reversing a segment changes only its boundary costs.
+   for(let pass=0;pass<n*n;pass++){
+    let gain=0,lo=-1,hi=-1;
+    for(let i=1;i<last;i++)for(let j=i+1;j<last;j++){
+     const a=order[i-1],b=order[i],c=order[j],d=order[j+1];
+     const saving=cost[a][b]+cost[c][d]-cost[a][c]-cost[b][d];
+     if(saving>gain){gain=saving;lo=i;hi=j}
+    }
+    if(lo<0)break;
+    order.splice(lo,hi-lo+1,...order.slice(lo,hi+1).reverse());
+   }
+   return order;
+  }
+  let best=original;
+  for(const candidate of [original,greedy(false),greedy(true)]){
+   const order=improve(candidate);
+   if(total(order)<total(best))best=order;
+  }
+  return best;
+ }
+ async function optimiseStops(ids,graph){
+  if(ids.length<=3)return [...ids];
+  const ordered=[...ids];
+  // Bound work for exceptionally long itineraries: improve overlapping blocks.
+  // The boundaries and all selected pubs are retained.
+  for(let offset=0;offset<ordered.length-2;offset+=35){
+   const block=ordered.slice(offset,offset+36);
+   if(block.length<=3)break;
+   const matrix=Array.from({length:block.length},()=>new Float64Array(block.length));
+   for(let i=0;i<block.length-1;i++){
+    const costs=stopCosts(graph,block,i);
+    for(let j=i+1;j<block.length;j++)matrix[i][j]=matrix[j][i]=costs[j];
+    // Let the browser paint the planning status and respond between searches.
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   const order=bestStopOrder(matrix);
+   ordered.splice(offset,block.length,...order.map(i=>block[i]));
+  }
+  return ordered;
+ }
+ async function optimisedWalk(ids,maxPubs){
+  const graph=await loadStreetGraph();
+  const order=await optimiseStops(ids,graph);
+  return walkThrough(order,maxPubs,graph);
+ }
+
+async function walkThrough(ids,maxPubs,graph=null){
  const legs=[];
  for(let i=1;i<ids.length;i++){
   const a=ids[i-1],b=ids[i];
   const existing=edges.get(a).find(e=>e.to===b);
-  legs.push(existing||streetLeg(await loadStreetGraph(),pubs.get(a),pubs.get(b)));
+  legs.push(graph?streetLeg(graph,pubs.get(a),pubs.get(b)):(existing||streetLeg(await loadStreetGraph(),pubs.get(a),pubs.get(b))));
  }
  return {ids,legs,meters:legs.reduce((sum,leg)=>sum+leg.meters,0),maxPubs};
 }
@@ -91,9 +211,10 @@ async function planWalk(from,to,maxPubs,via,custom){
   const legacyPath=valid&&ids.slice(1).every((id,i)=>edges.get(ids[i]).some(leg=>leg.to===id));
   const allowed=maxPubs?ids.length<=maxPubs:legacyPath;
   if(valid&&(custom||allowed)){
-   const exact=await walkThrough(ids,maxPubs);
+   const graph=custom?await loadStreetGraph():null;
+   const exact=await walkThrough(ids,maxPubs,graph);
    if(!maxPubs||ids.length<=maxPubs)return {...exact,custom};
-   return {...await walkThrough(limitedStops(exact,maxPubs),maxPubs),custom};
+   return {...await walkThrough(limitedStops(exact,maxPubs),maxPubs,graph),custom};
   }
  }
  const base=findRoute(from,to);
@@ -122,6 +243,10 @@ let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
 
 function changeEndpoint(side,id){
+ if(route?.custom&&!editing){
+  const from=side==='from'?id:route.ids[0],to=side==='to'?id:route.ids.at(-1);
+  return editStops([from,...route.ids.slice(1,-1).filter(stop=>stop!==from&&stop!==to),to]);
+ }
  $(side).value=id;
  if(customVia)customVia=customVia.filter(stop=>stop!==id);
  updateRoute();
@@ -132,17 +257,17 @@ async function editStops(ids){
  const limit=route.maxPubs;
  editing=true;
  $('retryRoute').hidden=true;
- planningStatus('Updating your walk…');
+ planningStatus('Optimising your walk…');
  try{
-  const next=await walkThrough(ids,limit);
+  const next=await optimisedWalk(ids,limit);
   if(revision!==planRevision)return;
-  $('from').value=ids[0];
-  $('to').value=ids.at(-1);
-  customVia=ids.slice(1,-1);
+  $('from').value=next.ids[0];
+  $('to').value=next.ids.at(-1);
+  customVia=next.ids.slice(1,-1);
   route={...next,custom:true};
   selected=null;$('popup').hidden=true;
   editing=false;syncSelectors();renderRoute();
-  note('Walk updated · '+ids.length+' pubs.');
+  note('Walk optimised · '+next.ids.length+' pubs.');
  }catch{
   if(revision!==planRevision)return;
   editing=false;
@@ -159,9 +284,10 @@ function mayAddStop(){
  }
  return true;
 }
-function insertStop(id,index){
+function insertStop(id,position='auto'){
  if(!mayAddStop()||route.ids.includes(id))return;
  const ids=[...route.ids];
+ const index=position==='start'?0:position==='end'?ids.length:ids.length-1;
  ids.splice(index,0,id);
  editStops(ids);
 }
@@ -193,7 +319,7 @@ function renderResults(){
   b.append(name,info);
   b.onclick=()=>{
    $('picker').close();
-   if(picking==='insert')insertStop(p.id,Number($('stopPosition').value));
+   if(picking==='insert')insertStop(p.id,$('stopPosition').value);
    else changeEndpoint(picking,p.id);
   };
   list.append(b);
@@ -206,9 +332,8 @@ function openPicker(id){
  if(id==='insert'){
   $('pickerTitle').textContent='Add a pub';
   const position=$('stopPosition');
-  position.replaceChildren(...route.ids.map((stop,i)=>new Option('Before '+(i+1)+'. '+pubs.get(stop).name,i)));
-  position.add(new Option('After '+route.ids.length+'. '+pubs.get(route.ids.at(-1)).name,route.ids.length));
-  position.value=String(route.ids.length-1);
+  position.replaceChildren(new Option('Automatic — optimise walking route','auto'),new Option('Make this the starting pub','start'),new Option('Make this the destination','end'));
+  position.value='auto';
  }else $('pickerTitle').textContent=id==='from'?'Choose your starting pub':'Choose your destination pub';
  $('pubQuery').value='';$('areaFilter').value='';$('venueType').value='';pageSize=60;renderResults();$('picker').showModal();$('pubQuery').focus();
 }
@@ -396,8 +521,8 @@ function showPub(id){
   const onRoute=route.ids.includes(id);
   if(!onRoute||route.ids.length>2){
    const edit=document.createElement('button');
-   edit.textContent=onRoute?'Remove from walk':'Add before destination';
-   edit.onclick=()=>onRoute?removeStop(id):insertStop(id,route.ids.length-1);
+   edit.textContent=onRoute?'Remove from walk':'Add to walk';
+   edit.onclick=()=>onRoute?removeStop(id):insertStop(id);
    actions.prepend(edit);
   }
   if(actions.childElementCount)box.append(actions);
