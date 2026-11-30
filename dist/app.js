@@ -23,6 +23,11 @@ function connect(a,b,meters,forward,reverse,points,original){
 }
 for(const e of PUB_CITY.curatedLegs)connect(...e,true);
 for(const e of PUB_CITY.legs)connect(...e,false);
+// Dublin stores suggested connections separately from their on-demand street geometry.
+for(const [a,b,meters] of PUB_CITY.links || []){
+ edges.get(a).push({to:b,meters});
+ edges.get(b).push({to:a,meters});
+}
 function findRoute(from,to){
  // Keep the original curated walks when both endpoints belong to the first edition.
  const original=originalIds.has(from)&&originalIds.has(to);
@@ -201,7 +206,7 @@ async function walkThrough(ids,maxPubs,graph=null){
  for(let i=1;i<ids.length;i++){
   const a=ids[i-1],b=ids[i];
   const existing=edges.get(a).find(e=>e.to===b);
-  legs.push(graph?streetLeg(graph,pubs.get(a),pubs.get(b)):(existing||streetLeg(await loadStreetGraph(),pubs.get(a),pubs.get(b))));
+  legs.push(graph?streetLeg(graph,pubs.get(a),pubs.get(b)):(existing?.points?existing:streetLeg(await loadStreetGraph(),pubs.get(a),pubs.get(b))));
  }
  return {ids,legs,meters:legs.reduce((sum,leg)=>sum+leg.meters,0),maxPubs};
 }
@@ -220,12 +225,12 @@ async function planWalk(from,to,maxPubs,via,custom){
  }
  const base=findRoute(from,to);
  const ids=limitedStops(base,maxPubs);
- return ids===base.ids?{...base,maxPubs}:walkThrough(ids,maxPubs);
+ return ids===base.ids&&!PUB_CITY.links?{...base,maxPubs}:walkThrough(ids,maxPubs);
 }
 const options=[...pubs.values()].filter(pub=>!pub.unavailable).sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
 const normal=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const neighbourhoods=p=>[p.area,...(p.alsoIn||[])];
-const venueTypes={hotel:'Hotel bar',restaurant:'Restaurant bar'};
+const venueTypes={hotel:'Hotel bar',restaurant:PUB_CITY.id==='dublin'?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden'};
 function venueDetails(p){
  return [p.unavailable,p.hotel,p.area,p.address!==p.area?p.address:''].filter(Boolean).join(' · ');
 }
@@ -239,7 +244,7 @@ $('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endP
 const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
 $('maxPubs').max=String(options.length);
 $('maxPubs').value=sharedLimit??'';
-$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length+(PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length+(PUB_CITY.id==='dublin'?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
 let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
 
@@ -310,7 +315,7 @@ function renderResults(){
  const excluded=new Set(picking==='insert'?route.ids:[other]);
  const type=$('venueType').value;
  const matches=options.filter(p=>(!type||p.types?.includes(type))&&!excluded.has(p.id)&&(!area||neighbourhoods(p).includes(area))&&words.every(word=>searchText.get(p.id).includes(word)));
- const noun=PUB_CITY.id==='seattle'?'venue':'pub';
+ const noun=PUB_CITY.id!=='london'?'venue':'pub';
  $('matchCount').textContent=matches.length?matches.length+' '+noun+(matches.length===1?'':'s'):'No matches. Try another name or change the filters.';
  const list=$('pubResults');list.replaceChildren();
  for(const p of matches.slice(0,pageSize)){
@@ -325,7 +330,7 @@ function renderResults(){
   };
   list.append(b);
  }
- if(matches.length>pageSize){const more=document.createElement('button');more.className='more-pubs';more.textContent=PUB_CITY.id==='seattle'?'Show more venues':'Show more pubs';more.onclick=()=>{const prior=pageSize;pageSize+=60;renderResults();$('pubResults').children[prior]?.focus()};list.append(more)}
+ if(matches.length>pageSize){const more=document.createElement('button');more.className='more-pubs';more.textContent=PUB_CITY.id!=='london'?'Show more venues':'Show more pubs';more.onclick=()=>{const prior=pageSize;pageSize+=60;renderResults();$('pubResults').children[prior]?.focus()};list.append(more)}
 }
 function openPicker(id){
  picking=id;

@@ -3,9 +3,15 @@
 let streetGraphRequest;
 function loadStreetGraph(){
  if(!streetGraphRequest){
-  streetGraphRequest=fetch(PUB_CITY.assetRoot+'streets.json').then(async response=>{
+  streetGraphRequest=fetch(PUB_CITY.assetRoot+(PUB_CITY.streetFile || 'streets.json')).then(async response=>{
    if(!response.ok)throw new Error('Street map unavailable');
-   const graph=await response.json();
+   let graph;
+   if(PUB_CITY.streetFile?.endsWith('.gz')){
+    const blob=await response.blob();
+    const header=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+    const stream=header[0]===31&&header[1]===139?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();
+    graph=await new Response(stream).json();
+   }else graph=await response.json();
    const adjacent=Array.from({length:graph.nodes.length},()=>[]);
    for(const [a,b,cost,name] of graph.edges){
     adjacent[a].push([b,cost,name]);
@@ -78,7 +84,7 @@ function streetLeg(graph,a,b){
  }
  if(meters===0){
   const point=points[0];
-  return {to:b.id,text:'Both stops share a mapped street access point. Find '+b.name+' at '+(b.hotel||b.address)+'.',meters:0,points:[point,point]};
+  return {to:b.id,text:'Both stops share a mapped street access point. Find '+b.name+' at '+(b.hotel||b.address||b.area)+'.',meters:0,points:[point,point]};
  }
  const mainStreets=sections.filter(s=>s.length>12).sort((x,y)=>y.length-x.length).slice(0,4).sort((x,y)=>x.index-y.index);
  const via=mainStreets.length?' via '+mainStreets.map(s=>s.name).join(', then '):' along the marked path';

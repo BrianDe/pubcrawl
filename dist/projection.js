@@ -11,7 +11,7 @@ let atlasLoad;
 function tileURL(x,y){
   const column = x + (PUB_MAP.firstTileColumn ?? 0);
   const row = y + (PUB_MAP.firstTileRow ?? 0);
-  return PUB_CITY.assetRoot+'tiles/'+column+'-'+row+'.svg';
+  return PUB_CITY.assetRoot+'tiles/'+column+'-'+row+'.'+(PUB_MAP.tileExtension || 'svg');
 }
 function prepareLocalMapTiles(){
   if(atlasLoad)return atlasLoad;
@@ -23,7 +23,7 @@ function prepareLocalMapTiles(){
       const load=fetch(tileURL(x,y),{cache:'force-cache'}).then(async response=>{
         if(response.ok){
           const svg=await response.blob();
-          localTileImages.set(key,URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})));
+          localTileImages.set(key,URL.createObjectURL(new Blob([svg],{type:PUB_MAP.tileExtension==='webp'?'image/webp':'image/svg+xml'})));
         }
       });
       loads.push(load);

@@ -1,22 +1,27 @@
 const cityPicker = document.getElementById('cityPicker');
-const seattle = new URLSearchParams(location.search).get('city') === 'seattle';
-const city = seattle ? 'Seattle' : 'London';
-cityPicker.value = city.toLowerCase();
+const cityId = [...cityPicker.options].find(option =>
+  option.value === new URLSearchParams(location.search).get('city'))?.value || 'london';
+cityPicker.value = cityId;
+const city = cityPicker.selectedOptions[0].textContent;
 cityPicker.addEventListener('change', () => {
   const url = new URL(location.href);
   url.search = '';
   url.hash = '';
-  if (cityPicker.value === 'seattle') url.searchParams.set('city', 'seattle');
+  if (cityPicker.value !== 'london') url.searchParams.set('city', cityPicker.value);
   location.assign(url);
 });
-window.addEventListener('pageshow', () => { cityPicker.value = city.toLowerCase(); });
+window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = seattle ? 'en-US' : 'en-GB';
-document.querySelector('.brand').href = seattle ? './?city=seattle' : './';
-document.querySelector('.pub-art').src = seattle ? 'seattle/engraving.webp' : 'pub-engraving.webp';
+document.documentElement.lang = {seattle: 'en-US', dublin: 'en-IE', london: 'en-GB'}[cityId];
+document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
+document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
-if (seattle) {
+if (cityId !== 'london') {
+  document.getElementById('venueTypeField').hidden = false;
+  document.querySelector('label[for="pubQuery"]').textContent = 'Search venues';
+}
+if (cityId === 'seattle') {
   const credit = document.createElement('a');
   credit.href = 'https://openmaptiles.org/';
   credit.textContent = 'OpenMapTiles';
@@ -25,9 +30,18 @@ if (seattle) {
   document.querySelector('.attribution').append(' · ', credit);
   document.querySelector('label[for="areaFilter"]').textContent = 'Neighborhood';
   document.querySelector('#areaFilter option').textContent = 'All neighborhoods';
-  document.getElementById('venueTypeField').hidden = false;
-  document.querySelector('label[for="pubQuery"]').textContent = 'Search venues';
   document.getElementById('pubQuery').placeholder = 'Venue, hotel, street or neighborhood';
+}
+if (cityId === 'dublin') {
+  const credit = document.querySelector('.attribution a:last-child');
+  credit.href = 'https://www.revenue.ie/en/corporate/information-about-revenue/statistics/excise/licences/liquor-licences.aspx';
+  credit.textContent = 'Revenue licence register';
+  document.getElementById('pubQuery').placeholder = 'Venue, street or neighbourhood';
+  const filter = document.getElementById('venueType');
+  filter.replaceChildren(...Object.entries({
+    '': 'All venues', pub: 'Pubs', bar: 'Bars', hotel: 'Hotel bars', restaurant: 'Licensed restaurants & cafés',
+    taproom: 'Taprooms & brewpubs', nightclub: 'Nightclubs', biergarten: 'Beer gardens'
+  }).map(([value,label]) => new Option(label,value)));
 }
 
 async function readAtlasFile(path) {
@@ -37,14 +51,16 @@ async function readAtlasFile(path) {
 }
 
 async function loadCity() {
-  if (seattle) {
-    const [atlas, map] = await Promise.all([
-      readAtlasFile('seattle/atlas.json'), readAtlasFile('seattle/config.json')
-    ]);
+  if (cityId !== 'london') {
+    const root = cityId + '/';
+    const [atlas, map] = await Promise.all([readAtlasFile(root + 'atlas.json'), readAtlasFile(root + 'config.json')]);
+    const details = cityId === 'dublin'
+      ? {defaultFrom: 'dub-n10013398691', defaultTo: 'dub-w271055200', metresPerLon: 66540, metresPerLat: 111295,
+         streetFile: 'streets.json.gz'}
+      : {defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe', metresPerLon: 75200, metresPerLat: 111180};
     return {
-      id: 'seattle', name: city, assetRoot: 'seattle/', map, pubs: atlas.pubs, legs: atlas.legs,
-      curatedIds: [], curatedLegs: [], defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe',
-      metresPerLon: 75200, metresPerLat: 111180, savedKey: 'pubways.saved.seattle.v1'
+      id: cityId, name: city, assetRoot: root, map, pubs: atlas.pubs, legs: atlas.legs || [], links: atlas.links,
+      curatedIds: [], curatedLegs: [], savedKey: 'pubways.saved.' + cityId + '.v1', ...details
     };
   }
   await Promise.all([import('./places.js'), import('./paths.js'), import('./expanded.js')]);
