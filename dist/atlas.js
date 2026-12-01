@@ -10,10 +10,11 @@ cityPicker.addEventListener('change', () => {
   if (cityPicker.value !== 'london') url.searchParams.set('city', cityPicker.value);
   location.assign(url);
 });
+cityPicker.disabled = false;
 window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = {seattle: 'en-US', dublin: 'en-IE', london: 'en-GB'}[cityId];
+document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB'}[cityId];
 document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
 document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
@@ -31,6 +32,27 @@ if (cityId === 'seattle') {
   document.querySelector('label[for="areaFilter"]').textContent = 'Neighborhood';
   document.querySelector('#areaFilter option').textContent = 'All neighborhoods';
   document.getElementById('pubQuery').placeholder = 'Venue, hotel, street or neighborhood';
+}
+if (cityId === 'nyc') {
+  document.querySelector('label[for="areaFilter"]').textContent = 'Borough or neighborhood';
+  document.querySelector('#areaFilter option').textContent = 'All areas';
+  document.getElementById('pubQuery').placeholder = 'Venue, street, neighborhood or borough';
+  const attribution = document.querySelector('.attribution');
+  attribution.replaceChildren();
+  for (const [label, url] of [
+    ['NY State Liquor Authority', 'https://data.ny.gov/d/9s3h-dpkz'],
+    ['City of New York', 'https://opendata.cityofnewyork.us/'],
+    ['US Census', 'https://www.census.gov/geographies.html'],
+    ['© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright']
+  ]) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = label;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    if (attribution.childElementCount) attribution.append(' · ');
+    attribution.append(link);
+  }
 }
 if (cityId === 'dublin') {
   const credit = document.querySelector('.attribution a:last-child');
@@ -54,10 +76,14 @@ async function loadCity() {
   if (cityId !== 'london') {
     const root = cityId + '/';
     const [atlas, map] = await Promise.all([readAtlasFile(root + 'atlas.json'), readAtlasFile(root + 'config.json')]);
-    const details = cityId === 'dublin'
-      ? {defaultFrom: 'dub-n10013398691', defaultTo: 'dub-w271055200', metresPerLon: 66540, metresPerLat: 111295,
-         streetFile: 'streets.json.gz'}
-      : {defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe', metresPerLon: 75200, metresPerLat: 111180};
+    const details = {
+      dublin: {defaultFrom: 'dub-n10013398691', defaultTo: 'dub-w271055200', metresPerLon: 66540, metresPerLat: 111295,
+        streetFile: 'streets.json.gz'},
+      seattle: {defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe', metresPerLon: 75200, metresPerLat: 111180},
+      nyc: {defaultFrom: 'sla-0138-21-123999', defaultTo: 'sla-0340-22-107833', metresPerLon: 84450, metresPerLat: 111050, defaultMaxPubs: 6,
+        defaultVia: ['sla-0240-23-141152', 'sla-0340-26-147656'],
+        streetFile: 'streets.json.gz'}
+    }[cityId];
     return {
       id: cityId, name: city, assetRoot: root, map, pubs: atlas.pubs, legs: atlas.legs || [], links: atlas.links,
       curatedIds: [], curatedLegs: [], savedKey: 'pubways.saved.' + cityId + '.v1', ...details

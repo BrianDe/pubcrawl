@@ -23,29 +23,30 @@ function connect(a,b,meters,forward,reverse,points,original){
 }
 for(const e of PUB_CITY.curatedLegs)connect(...e,true);
 for(const e of PUB_CITY.legs)connect(...e,false);
-// Dublin stores suggested connections separately from their on-demand street geometry.
+// Some cities store suggested connections separately from their street geometry.
 for(const [a,b,meters] of PUB_CITY.links || []){
  edges.get(a).push({to:b,meters});
  edges.get(b).push({to:a,meters});
 }
 function findRoute(from,to){
  // Keep the original curated walks when both endpoints belong to the first edition.
+ if(pubs.get(from)?.routable===false||pubs.get(to)?.routable===false)throw new Error('Unmapped endpoint');
  const original=originalIds.has(from)&&originalIds.has(to);
- const costs=new Map([[from,0]]), previous=new Map(), frontier=new Set([from]);
- while(frontier.size){
-  let closest,lowest=Infinity;
-  for(const id of frontier)if(costs.get(id)<lowest){lowest=costs.get(id);closest=id}
+ const costs=new Map([[from,0]]), previous=new Map(), frontier=new WalkingQueue();
+ frontier.push(from,0);
+ while(frontier.items.length){
+  const {id:closest,cost:lowest}=frontier.pop();
+  if(lowest!==costs.get(closest))continue;
   if(closest===to)break;
-  frontier.delete(closest);
   for(const leg of edges.get(closest)){
    if(original&&!leg.original)continue;
    if(leg.to!==to&&pubs.get(leg.to).unavailable)continue;
    const next=lowest+leg.meters;
    if(next>=(costs.get(leg.to)??Infinity))continue;
-   costs.set(leg.to,next);previous.set(leg.to,{id:closest,leg});frontier.add(leg.to);
+   costs.set(leg.to,next);previous.set(leg.to,{id:closest,leg});frontier.push(leg.to,next);
   }
  }
- if(!costs.has(to))throw new Error('Missing walking connection');
+ if(!costs.has(to))throw new Error('Disconnected endpoints');
  const ids=[to],legs=[];
  let current=to;
  while(current!==from){const link=previous.get(current);ids.unshift(link.id);legs.unshift(link.leg);current=link.id}
@@ -229,10 +230,15 @@ async function planWalk(from,to,maxPubs,via,custom){
 }
 const options=[...pubs.values()].filter(pub=>!pub.unavailable).sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
 const normal=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
-const neighbourhoods=p=>[p.area,...(p.alsoIn||[])];
-const venueTypes={hotel:'Hotel bar',restaurant:PUB_CITY.id==='dublin'?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden'};
+const neighbourhoods=p=>[p.area,...(p.alsoIn||[]),p.borough].filter(Boolean);
+const venueTypes={hotel:'Hotel bar',restaurant:['dublin','nyc'].includes(PUB_CITY.id)?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden',winery:'Winery',distillery:'Distillery',venue:'Entertainment venue',licensed:'Licensed food and drink venue'};
+if(PUB_CITY.id==='nyc'){
+ const found=new Set(options.flatMap(p=>p.types||[]));
+ $('venueType').replaceChildren(new Option('All venues',''),...Object.entries(venueTypes)
+  .filter(([id])=>found.has(id)).map(([id,label])=>new Option(label,id)));
+}
 function venueDetails(p){
- return [p.unavailable,p.hotel,p.area,p.address!==p.area?p.address:''].filter(Boolean).join(' · ');
+ return [p.unavailable,p.hotel,p.area,p.borough!==p.area?p.borough:'',p.address!==p.area?p.address:'',p.accessNote||(p.routable===false?'Walking directions unavailable':'')].filter(Boolean).join(' · ');
 }
 const searchText=new Map(options.map(p=>[p.id,normal([p.name,p.hotel,...(p.aliases||[]),...(p.types||[]).map(t=>venueTypes[t]),...neighbourhoods(p),p.address].join(' '))]));
 const areas=[...new Set(options.flatMap(neighbourhoods))].sort();
@@ -243,8 +249,8 @@ const hasWalk=pubs.has(startPub)&&pubs.has(endPub)&&startPub!==endPub;
 $('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endPub:PUB_CITY.defaultTo;
 const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
 $('maxPubs').max=String(options.length);
-$('maxPubs').value=sharedLimit??'';
-$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length+(PUB_CITY.id==='dublin'?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+$('maxPubs').value=sharedLimit??(!hasWalk&&PUB_CITY.defaultMaxPubs?PUB_CITY.defaultMaxPubs:'');
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length.toLocaleString() +(['dublin','nyc'].includes(PUB_CITY.id)?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
 let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
 
@@ -274,12 +280,12 @@ async function editStops(ids){
   selected=null;$('popup').hidden=true;
   editing=false;syncSelectors();renderRoute();
   note('Walk optimised · '+next.ids.length+' pubs.');
- }catch{
+ }catch(error){
   if(revision!==planRevision)return;
   editing=false;
-  planningStatus('Could not update the walk. Your previous route is still available.',true);
+  planningStatus(walkingError(error)||'Could not update the walk. Your previous route is still available.',true);
   $('retryRoute').textContent='Retry edit';
-  $('retryRoute').hidden=false;$('retryRoute').onclick=()=>editStops(ids);
+  $('retryRoute').hidden=Boolean(walkingError(error));$('retryRoute').onclick=()=>editStops(ids);
  }
 }
 function mayAddStop(){
@@ -375,7 +381,7 @@ function savedIndex(walk){
 function note(msg){clearTimeout(noticeTimer);$('notice').textContent=msg;noticeTimer=setTimeout(()=>$('notice').textContent='',5000)}
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved));return true}catch{note('Your browser could not save this walk on this device.');return false}}
 function distance(m){
- if(PUB_CITY.id==='seattle')return m<161?Math.round(m*3.28084/10)*10+' ft':(m/1609.344).toFixed(1)+' mi';
+ if(['seattle','nyc'].includes(PUB_CITY.id))return m<161?Math.round(m*3.28084/10)*10+' ft':(m/1609.344).toFixed(1)+' mi';
  return m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1)+' km';
 }
 const minutes=m=>Math.max(1,Math.round(m/75));
@@ -389,6 +395,12 @@ function planningStatus(message,isError=false){
  $('routeStatus').textContent=message;$('routeStatus').classList.toggle('error',isError);
  for(const id of ['start','save','shareWalk','addStop'])$(id).disabled=!route||editing;
  for(const b of $('stops').querySelectorAll('.stop-remove'))b.disabled=editing;
+}
+function walkingError(error){
+ if(PUB_CITY.id!=='nyc')return '';
+ if(error?.message==='Unmapped endpoint')return 'Walking directions are unavailable for one of these venues. Choose another stop.';
+ if(error?.message==='Disconnected endpoints')return 'No continuous walking route connects these stops. A ferry or other transit may be needed.';
+ return '';
 }
 async function updateRoute(via=null){
  const revision=++planRevision;
@@ -407,8 +419,10 @@ async function updateRoute(via=null){
   const next=await planWalk($('from').value,$('to').value,limit,customVia??via,customVia!==null);
   if(revision!==planRevision)return;
   route=next;
- }catch{
+ }catch(error){
   if(revision!==planRevision)return;
+  const reason=walkingError(error);
+  if(reason){planningStatus(reason,true);return}
   planningStatus('The walking map could not be loaded. Try again to plan this route.',true);
   $('retryRoute').hidden=false;$('retryRoute').onclick=()=>updateRoute(via);return;
  }
@@ -728,4 +742,4 @@ $('sendRoute').onclick=async()=>{
 const sharedVia=hasWalk?requestedWalk.get('via'):null;
 const sharedStops=sharedVia?sharedVia.split('.'):null;
 if(hasWalk&&requestedWalk.get('edit')==='1')customVia=sharedStops??[];
-updateRoute(sharedStops);
+updateRoute(hasWalk?sharedStops:PUB_CITY.defaultVia);

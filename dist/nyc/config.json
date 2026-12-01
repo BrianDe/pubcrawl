@@ -1,0 +1,11 @@
+{
+  "width": 16384,
+  "height": 16384,
+  "tileSize": 2048,
+  "columns": 8,
+  "rows": 8,
+  "westMercator": -8267698.5812164275,
+  "northMercator": 5001285.4670084035,
+  "metersPerUnit": 4,
+  "tileExtension": "webp"
+}
