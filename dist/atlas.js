@@ -104,7 +104,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js');
+  await import('./app.js?v=057d917cc288');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');
