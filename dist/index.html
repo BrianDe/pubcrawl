@@ -1,7 +1,25 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17392e"><link rel="canonical" href="https://publican-walking-atlas.briandeen.chatgpt.site/"><title>Pubways · Pub-to-pub walking atlas</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17392e"><link rel="canonical" href="https://publican-walking-atlas.briandeen.chatgpt.site/"><title>Pubways · Pub-to-pub walking atlas</title><link rel="stylesheet" href="style.css"><style>
+.app-shelf {
+  display: inline-flex; align-items: center; align-self: center; gap: 7px;
+  min-height: 44px; flex-shrink: 0; white-space: nowrap;
+  font-size: .875rem; text-decoration: none; text-underline-offset: .2em;
+}
+.app-shelf svg { width: 16px; height: 16px; }
+.app-shelf:hover { text-decoration: underline; }
+.app-shelf:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+.app-shelf { color: #f3efda; }
+@media (min-width: 701px) and (max-width: 820px) {
+  .bar, .bar nav { gap: 16px; }
+}
+@media (max-width: 700px) {
+  .bar nav { gap: clamp(10px, 4vw, 24px); }
+  .app-shelf { margin-left: auto; }
+}
+</style>
+</head>
 <body>
-<header><div class="bar"><a class="brand" href="./" aria-label="Pubways home"><span class="crest" data-icon="pint"></span>Pubways</a><nav aria-label="Main navigation"><button id="plannerTab" class="tab current" aria-current="page">Route planner</button><button id="savedTab" class="tab">Saved walks <span id="saveCount"></span></button></nav><label class="city-field"><i data-icon="pin"></i><select id="cityPicker" disabled aria-label="Atlas city"><option value="london">London</option><option value="seattle">Seattle</option><option value="dublin">Dublin</option><option value="nyc">New York City</option></select><i data-icon="down"></i></label></div></header>
+<header><div class="bar"><a class="brand" href="./" aria-label="Pubways home"><span class="crest" data-icon="pint"></span>Pubways</a><nav aria-label="Main navigation"><button id="plannerTab" class="tab current" aria-current="page">Route planner</button><button id="savedTab" class="tab">Saved walks <span id="saveCount"></span></button><a class="app-shelf" href="https://brians-app-shelf.briandeen.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="All apps on The App Shelf (opens in a new tab or window)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All apps</a></nav><label class="city-field"><i data-icon="pin"></i><select id="cityPicker" disabled aria-label="Atlas city"><option value="london">London</option><option value="seattle">Seattle</option><option value="dublin">Dublin</option><option value="nyc">New York City</option></select><i data-icon="down"></i></label></div></header>
 <main><section id="planner">
 <div class="mast"><div><div class="eyebrow"><span class="line"></span> A PUB-TO-PUB WALKING GUIDE</div><h1>Route planner</h1><p><span id="coverage">Loading your walking atlas…</span></p></div><img class="pub-art" alt="" width="180" height="120"></div>
 <div class="workspace">
