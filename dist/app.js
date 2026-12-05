@@ -598,10 +598,55 @@ function drawMap(){
 }
 function zoom(factor){if(!view)return;view=bounded(view.x+view.w/2,view.y+view.h/2,view.scale*factor);drawMap()}
 $('plus').onclick=()=>zoom(.72);$('minus').onclick=()=>zoom(1/.72);$('fit').onclick=()=>{followLocation=false;fitRoute()};
-let drag=null;
-map.onpointerdown=e=>{if(e.target.closest('button')||!view)return;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,view:{...view}}};
-map.onpointermove=e=>{if(!drag)return;followLocation=false;const v=drag.view;view=bounded(v.x+v.w/2+(drag.x-e.clientX)*v.scale,v.y+v.h/2+(drag.y-e.clientY)*v.scale,v.scale);drawMap()};
-map.onpointerup=map.onpointercancel=()=>{drag=null};
+// Rebase when a finger lands or lifts so pan and pinch share the same view.
+const mapPointers=new Map();
+let gesture=null, mapFrame=null;
+function pointerGeometry(){
+ const [a,b=a]=mapPointers.values();
+ const rect=map.getBoundingClientRect();
+ return {
+  x:(a.x+b.x)/2-rect.left, y:(a.y+b.y)/2-rect.top,
+  span:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))
+ };
+}
+function rebaseGesture(){
+ gesture=mapPointers.size ? {...pointerGeometry(),view} : null;
+}
+map.onpointerdown=e=>{
+ if(!view||e.button!==0)return;
+ const pin=e.target.closest('button');
+ if(pin&&e.pointerType==='mouse')return;
+ mapPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ // Leave a single contact on a pin clickable. Capture both on the stable
+ // map element before a pinch redraw replaces the pin buttons.
+ if(mapPointers.size===1&&pin)pin.setPointerCapture(e.pointerId);
+ else for(const id of mapPointers.keys())map.setPointerCapture(id);
+ rebaseGesture();
+};
+map.onpointermove=e=>{
+ if(!mapPointers.has(e.pointerId))return;
+ mapPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const p=pointerGeometry(),g=gesture,v=g.view;
+ if(!map.hasPointerCapture(e.pointerId)){
+  if(Math.hypot(p.x-g.x,p.y-g.y)<6)return;
+  map.setPointerCapture(e.pointerId);
+ }
+ followLocation=false;
+ // Keep the same map point under the moving midpoint, even at zoom limits.
+ const scale=bounded(0,0,v.scale*g.span/p.span).scale;
+ const cx=v.x+g.x*v.scale+(map.clientWidth/2-p.x)*scale;
+ const cy=v.y+g.y*v.scale+(map.clientHeight/2-p.y)*scale;
+ view=bounded(cx,cy,scale);
+ if(mapFrame===null)mapFrame=requestAnimationFrame(()=>{mapFrame=null;drawMap()});
+};
+function endMapPointer(e){
+ if(mapPointers.delete(e.pointerId))rebaseGesture();
+}
+map.onpointerup=map.onpointercancel=endMapPointer;
+// A pin can lose capture to the map, or be removed by a location refresh.
+document.addEventListener('lostpointercapture',e=>{
+ if(!map.hasPointerCapture(e.pointerId))endMapPointer(e);
+});
 map.onkeydown=e=>{if(e.target!==map)return;const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(shifts[e.key]&&view){e.preventDefault();followLocation=false;const [x,y]=shifts[e.key];view=bounded(view.x+view.w*(.5+.15*x),view.y+view.h*(.5+.15*y),view.scale);drawMap()}};
 // A fix belongs only to this visible page. Saved walks and share URLs use pub IDs.
 let position=null,watchId=null,watchGeneration=0,locationEnabled=false,followLocation=false;
