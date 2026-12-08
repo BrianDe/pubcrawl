@@ -1,0 +1,11 @@
+{
+  "width": 24576,
+  "height": 18432,
+  "tileSize": 2048,
+  "columns": 12,
+  "rows": 9,
+  "westMercator": -58665.371648055174,
+  "northMercator": 6746960.425079914,
+  "metersPerUnit": 4.2,
+  "tileExtension": "webp"
+}

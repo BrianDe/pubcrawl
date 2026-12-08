@@ -64,6 +64,29 @@ window.renderPubMapTiles = function(group, view, pixelWidth) {
     if(!href)continue;
     const node = image(href,x * tileSize,y * tileSize,tileSize,tileSize);
     node.dataset.tile = key;
+    group.insertBefore(node,group.querySelector('[data-inset]'));
+  }
+  // Retain the original detailed street tiles where they cover the view.
+  // GPS mode must use only the preloaded, location-independent atlas.
+  const inset=PUB_CITY.inset;
+  if (!inset) return;
+  const detail=new Map();
+  if (!localTileImages && view.w/pixelWidth <= 1.1) {
+    const ox=(inset.westMercator-PUB_MAP.westMercator)/PUB_MAP.metersPerUnit;
+    const oy=(PUB_MAP.northMercator-inset.northMercator)/PUB_MAP.metersPerUnit;
+    const size=inset.tileSize*inset.metersPerUnit/PUB_MAP.metersPerUnit;
+    for(let y=0;y<inset.rows;y++) for(let x=0;x<inset.columns;x++){
+      const px=ox+x*size,py=oy+y*size;
+      if(px>view.x+view.w||py>view.y+view.h||px+size<view.x||py+size<view.y)continue;
+      detail.set('tiles/'+(x+inset.firstTileColumn)+'-'+y+'.svg',[px,py,size,size]);
+    }
+  }
+  for (const node of group.querySelectorAll('[data-inset]')) {
+    if (!detail.delete(node.getAttribute('href'))) node.remove();
+  }
+  for(const [url,position] of detail){
+    const node=image(url,...position);
+    node.dataset.inset='1';
     group.append(node);
   }
 };

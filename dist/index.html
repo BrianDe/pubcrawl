@@ -16,10 +16,16 @@
   .bar nav { gap: clamp(10px, 4vw, 24px); }
   .app-shelf { margin-left: auto; }
 }
+
+#cityView:not([hidden]) + .map-key { display:none }
+#cityView { min-height:40px; bottom:24px; padding:8px 14px; color:var(--forest); font-size:.875rem; font-weight:600 }
+#cityView:hover,.borough-pin:hover { background:#e6eadb }
+.borough-pin { pointer-events:auto; position:absolute; transform:translate(-50%,-50%); padding:5px 8px; white-space:nowrap; font-size:.8125rem; font-weight:600; color:var(--forest); background:#fffdf4f5; border:1px solid #a2b099; border-radius:5px; box-shadow:0 1px 4px #29312122 }
+.guide-link { display:block; width:fit-content; margin-top:.5rem; padding:.3rem 0; text-decoration:underline; text-underline-offset:.18em; color:var(--forest); font-size:.875rem; font-weight:600 }
 </style>
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="./" aria-label="Pubways home"><span class="crest" data-icon="pint"></span>Pubways</a><nav aria-label="Main navigation"><button id="plannerTab" class="tab current" aria-current="page">Route planner</button><button id="savedTab" class="tab">Saved walks <span id="saveCount"></span></button><a class="app-shelf" href="https://brians-app-shelf.briandeen.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="All apps on The App Shelf (opens in a new tab or window)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All apps</a></nav><label class="city-field"><i data-icon="pin"></i><select id="cityPicker" disabled aria-label="Atlas city"><option value="london">London</option><option value="seattle">Seattle</option><option value="dublin">Dublin</option><option value="nyc">New York City</option></select><i data-icon="down"></i></label></div></header>
+<header><div class="bar"><a class="brand" href="./" aria-label="Pubways home"><span class="crest" data-icon="pint"></span>Pubways</a><nav aria-label="Main navigation"><button id="plannerTab" class="tab current" aria-current="page">Route planner</button><button id="savedTab" class="tab">Saved walks <span id="saveCount"></span></button><a class="app-shelf" href="https://brians-app-shelf.briandeen.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="All apps on The App Shelf (opens in a new tab or window)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>All apps</a></nav><label class="city-field"><i data-icon="pin"></i><select id="cityPicker" disabled aria-label="Atlas city"><option value="london">London</option><option value="seattle">Seattle</option><option value="dublin">Dublin</option><option value="nyc">New York City</option><option value="helsinki">Helsinki</option></select><i data-icon="down"></i></label></div></header>
 <main><section id="planner">
 <div class="mast"><div><div class="eyebrow"><span class="line"></span> A PUB-TO-PUB WALKING GUIDE</div><h1>Route planner</h1><p><span id="coverage">Loading your walking atlas…</span></p></div><img class="pub-art" alt="" width="180" height="120"></div>
 <div class="workspace">
@@ -37,7 +43,7 @@
 <div class="map-switches"><button class="map-title nearby-toggle" id="nearby" aria-pressed="false"><i data-icon="pint"></i> Nearby pubs</button><button class="map-title" id="locate" aria-pressed="false" aria-controls="gpsPanel" title="Show your location on this device"><i data-icon="locate"></i> My location</button></div><div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 20 34"><path d="M10 1L17 27 10 20Z" fill="#284739"/><path d="M10 1L3 27 10 20Z" fill="#fffbed" stroke="#284739"/></svg></div>
 <div class="map-tools"><button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button><button id="fit" title="Fit route" aria-label="Fit route"><i data-icon="fit"></i></button><button id="centreGPS" hidden title="Centre on my location" aria-label="Centre on my location"><i data-icon="locate"></i></button></div>
 <div id="popup" class="popup" hidden></div>
-<div class="map-key"><span></span> Your route</div><div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div></section>
+<button id="cityView" class="map-key" type="button" aria-controls="map" hidden>Show city</button><div class="map-key"><span></span> Your route</div><div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div></section>
 <div id="gpsPanel" class="gps-panel" hidden>
   <div><strong id="gpsStatus" role="status">Finding your location…</strong><span id="gpsReading"></span></div>
   <small>Visible only on this device.</small>
@@ -58,4 +64,4 @@
 <div class="share-actions"><button type="button" class="primary" id="copyRoute">Copy link</button><button type="button" id="sendRoute" class="share-button" hidden><i data-icon="share"></i> Share link</button></div>
 <div id="shareStatus" role="status" aria-live="polite"></div></div></dialog>
 <div role="status" id="notice" aria-live="polite"></div>
-<script src="projection.js"></script><script src="vendor/qrcode-1.4.4.js"></script><script src="walking.js"></script><script type="module" src="atlas.js?v=b4c03bbc6836"></script></body></html>
+<script src="projection.js?v=c6c204d5b0ce"></script><script src="vendor/qrcode-1.4.4.js"></script><script src="walking.js?v=0229520c8b6e"></script><script type="module" src="atlas.js?v=c55c55de0f9e"></script></body></html>

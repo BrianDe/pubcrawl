@@ -12,6 +12,7 @@ function loadStreetGraph(){
     const stream=header[0]===31&&header[1]===139?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();
     graph=await new Response(stream).json();
    }else graph=await response.json();
+   if(graph.parts)return loadPackedGraph(graph);
    const adjacent=Array.from({length:graph.nodes.length},()=>[]);
    for(const [a,b,cost,name] of graph.edges){
     adjacent[a].push([b,cost,name]);
@@ -61,7 +62,7 @@ function streetLeg(graph,a,b){
   const {id,cost}=queue.pop();
   if(id===end)break;
   if(cost!==costs[id])continue;
-  for(const [next,weight,name] of adjacent[id]){
+  for(const [next,weight,name] of (graph.neighbours?graph.neighbours(id):adjacent[id])){
    const candidate=cost+weight;
    if(candidate>=costs[next])continue;
    costs[next]=candidate;previous[next]=id;street[next]=name;queue.push(next,candidate);
@@ -71,7 +72,7 @@ function streetLeg(graph,a,b){
  const path=[];
  for(let id=end;id!==-1;id=previous[id])path.push(id);
  path.reverse();
- const points=path.map(id=>[nodes[id][0]/scale,nodes[id][1]/scale]);
+ const points=path.map(id=>graph.point?graph.point(id):[nodes[id][0]/scale,nodes[id][1]/scale]);
  let meters=0;
  const sections=[];
  for(let i=1;i<points.length;i++){
@@ -89,4 +90,35 @@ function streetLeg(graph,a,b){
  const mainStreets=sections.filter(s=>s.length>12).sort((x,y)=>y.length-x.length).slice(0,4).sort((x,y)=>x.index-y.index);
  const via=mainStreets.length?' via '+mainStreets.map(s=>s.name).join(', then '):' along the marked path';
  return {to:b.id,text:'Walk from '+a.name+' to '+b.name+via+'.',meters:Math.round(meters),points};
+}
+
+// London keeps its larger network in typed arrays. Store both directions as
+// indices into the same edge table rather than allocating millions of objects.
+async function loadPackedGraph(meta){
+ const n=meta.nodes,m=meta.edges;
+ const chunks=await Promise.all(meta.parts.map(async name=>{
+  const r=await fetch(PUB_CITY.assetRoot+name);
+  if(!r.ok)throw new Error('Street map unavailable');
+  const blob=await r.blob(), header=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+  const stream=header[0]===31&&header[1]===139?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();
+  return new Int32Array(await new Response(stream).arrayBuffer());
+ }));
+ const data=new Int32Array(2*n+4*m);
+ let pos=0;
+ for(const chunk of chunks){data.set(chunk,pos);pos+=chunk.length}
+ if(pos!==data.length)throw new Error('Incomplete street map');
+ const [a,b,c,s]=[0,1,2,3].map(i=>data.subarray(2*n+i*m,2*n+(i+1)*m));
+ const offsets=new Uint32Array(n+1);
+ for(let i=0;i<m;i++){offsets[a[i]+1]++;offsets[b[i]+1]++}
+ for(let i=1;i<=n;i++)offsets[i]+=offsets[i-1];
+ const cursor=offsets.slice(), arcs=new Uint32Array(2*m);
+ for(let i=0;i<m;i++){arcs[cursor[a[i]]++]=i;arcs[cursor[b[i]]++]=i}
+ return {nodes:{length:n},scale:1e6,names:meta.names,snaps:meta.snaps,
+  point:id=>[data[id]/1e6,data[n+id]/1e6],
+  *neighbours(id){
+   for(let index=offsets[id];index<offsets[id+1];index++){
+    const i=arcs[index];yield [a[i]+b[i]-id,c[i],s[i]];
+   }
+  }
+ };
 }

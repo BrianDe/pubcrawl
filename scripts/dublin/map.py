@@ -12,27 +12,25 @@ from shapely import from_wkb
 from shapely.geometry import LineString, box
 from shapely.ops import polygonize, unary_union
 
-from venues import WEST, NORTH, EAST, SOUTH
 
 RADIUS, UNIT, TILE = 6378137, 3., 2048
-MERC_W = RADIUS*math.radians(WEST-.007)
-MERC_N = RADIUS*math.asinh(math.tan(math.radians(NORTH+.005)))
 LAND, WATER, GREEN = '#eeeada', '#afcfcb', '#cbd7b9'
 ROADS = {'motorway':6,'trunk':6,'primary':5,'secondary':5,'tertiary':4,'residential':3,'unclassified':3,
          'living_street':3,'pedestrian':2,'footway':1,'path':1,'steps':1,'service':1,'cycleway':1}
 
 
-def project(lon, lat):
-    return ((RADIUS*math.radians(lon)-MERC_W)/UNIT,
-            (MERC_N-RADIUS*math.asinh(math.tan(math.radians(lat))))/UNIT)
-
-
-def run(pbf, directory):
+def run(pbf, directory, bounds):
+    west,south,east,north=bounds
+    merc_w=RADIUS*math.radians(west-.007)
+    merc_n=RADIUS*math.asinh(math.tan(math.radians(north+.005)))
+    def project(lon,lat):
+        return ((RADIUS*math.radians(lon)-merc_w)/UNIT,
+                (merc_n-RADIUS*math.asinh(math.tan(math.radians(lat))))/UNIT)
     out=Path(directory); (out/'tiles').mkdir(parents=True, exist_ok=True)
-    w,h=project(EAST+.007,SOUTH-.005)
+    w,h=project(east+.007,south-.005)
     cols,rows=math.ceil(w/TILE), math.ceil(h/TILE)
     write=dict(width=cols*TILE,height=rows*TILE,tileSize=TILE,columns=cols,rows=rows,
-               westMercator=MERC_W,northMercator=MERC_N,metersPerUnit=UNIT,tileExtension='webp')
+               westMercator=merc_w,northMercator=merc_n,metersPerUnit=UNIT,tileExtension='webp')
     (out/'config.json').write_text(json.dumps(write, indent=2)+'\n')
     layers=defaultdict(list); coasts=[]; streets=[]; places=[]
     def add(kind,points,holes=()):
@@ -133,4 +131,6 @@ def run(pbf, directory):
     print(cols,rows,'map tiles and overview',flush=True)
 
 
-if __name__=='__main__':run(*sys.argv[1:])
+if __name__=='__main__':
+    from venues import WEST, SOUTH, EAST, NORTH
+    run(*sys.argv[1:], (WEST, SOUTH, EAST, NORTH))

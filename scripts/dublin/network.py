@@ -10,7 +10,6 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
 from scipy.spatial import cKDTree, Delaunay
 
-from venues import WEST, SOUTH, EAST, NORTH, SCALE
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from generate_network import WalkingWays, FOOT, STREETS
 
@@ -19,7 +18,8 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, separators=(',', ':'), ensure_ascii=False))
 
 
-def run(pbf, input_file, directory):
+def run(pbf, input_file, directory, bounds, scale):
+    west, south, east, north = bounds
     out = Path(directory)
     out.mkdir(parents=True, exist_ok=True)
     streets = WalkingWays()
@@ -34,7 +34,7 @@ def run(pbf, input_file, directory):
             for n in obj.nodes:
                 if not n.location.valid(): continue
                 lon, lat = n.lon, n.lat
-                if WEST-.007<lon<EAST+.007 and SOUTH-.005<lat<NORTH+.005:
+                if west-.007<lon<east+.007 and south-.005<lat<north+.005:
                     streets.nodes[n.ref] = (lon, lat)
             streets.way(obj)
     ids = sorted({n for edge in streets.segments for n in edge})
@@ -42,7 +42,7 @@ def run(pbf, input_file, directory):
     coords = np.array([streets.nodes[v] for v in ids])
     pairs = np.array([(index[a],index[b]) for a,b in streets.segments], dtype=np.int32)
     factors = np.array([factor for factor,name in streets.segments.values()])
-    lengths = np.linalg.norm((coords[pairs[:,0]]-coords[pairs[:,1]])*SCALE, axis=1)
+    lengths = np.linalg.norm((coords[pairs[:,0]]-coords[pairs[:,1]])*scale, axis=1)
     weights = np.maximum(1,np.rint(lengths*factors*100))
     names = [''] + sorted({name for factor,name in streets.segments.values()}-{''})
     name_index = {n:i for i,n in enumerate(names)}
@@ -52,10 +52,10 @@ def run(pbf, input_file, directory):
     matrix = coo_matrix((np.tile(weights,2), (np.r_[a,b],np.r_[b,a])), shape=(len(coords),len(coords))).tocsr()
     _, comp = connected_components(matrix)
     main = np.flatnonzero(comp==np.argmax(np.bincount(comp)))
-    tree = cKDTree(coords[main]*SCALE)
+    tree = cKDTree(coords[main]*scale)
     pubs, snaps, excluded = [], [], []
     for pub in json.loads(Path(input_file).read_text()):
-        distance, nearest = tree.query(np.array([pub['lon'],pub['lat']])*SCALE)
+        distance, nearest = tree.query(np.array([pub['lon'],pub['lat']])*scale)
         if distance>90:
             excluded.append((pub['name'], round(distance)))
             continue
@@ -94,7 +94,7 @@ def run(pbf, input_file, directory):
         if i!=j: links.add(tuple(sorted((int(i),int(j)))))
     for i,row in enumerate(costs):
         for j in np.argsort(row,kind='stable')[:7]: link(i,j)
-    xy = np.asarray([[p['lon'],p['lat']] for p in pubs])*SCALE
+    xy = np.asarray([[p['lon'],p['lat']] for p in pubs])*scale
     for face in Delaunay(xy).simplices:
         for i,j in zip(face,np.roll(face,1)):
             if costs[i,j]<210000 and costs[i,j]<max(40000,np.linalg.norm(xy[i]-xy[j])*250): link(i,j)
@@ -106,4 +106,5 @@ def run(pbf, input_file, directory):
 
 
 if __name__=='__main__':
-    run(*sys.argv[1:])
+    from venues import WEST, SOUTH, EAST, NORTH, SCALE
+    run(*sys.argv[1:], (WEST, SOUTH, EAST, NORTH), SCALE)

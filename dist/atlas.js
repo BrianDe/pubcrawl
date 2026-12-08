@@ -14,11 +14,11 @@ cityPicker.disabled = false;
 window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB'}[cityId];
+document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI'}[cityId];
 document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
 document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
-if (cityId !== 'london') {
+{
   document.getElementById('venueTypeField').hidden = false;
   document.querySelector('label[for="pubQuery"]').textContent = 'Search venues';
 }
@@ -54,6 +54,14 @@ if (cityId === 'nyc') {
     attribution.append(link);
   }
 }
+if (cityId === 'helsinki') {
+  const credit = document.querySelector('.attribution a:last-child');
+  credit.href = 'https://kartta.hel.fi/';
+  credit.textContent = 'Districts: City of Helsinki';
+  document.querySelector('label[for="areaFilter"]').textContent = 'District';
+  document.querySelector('#areaFilter option').textContent = 'All districts';
+  document.getElementById('pubQuery').placeholder = 'Venue, street or district';
+}
 if (cityId === 'dublin') {
   const credit = document.querySelector('.attribution a:last-child');
   credit.href = 'https://www.revenue.ie/en/corporate/information-about-revenue/statistics/excise/licences/liquor-licences.aspx';
@@ -77,6 +85,9 @@ async function loadCity() {
     const root = cityId + '/';
     const [atlas, map] = await Promise.all([readAtlasFile(root + 'atlas.json'), readAtlasFile(root + 'config.json')]);
     const details = {
+      helsinki: {defaultFrom: 'hel-n1376356016', defaultTo: 'hel-n5368320181',
+        defaultVia: ['hel-n1369465658', 'hel-n3423321083'], defaultMaxPubs: 4,
+        metresPerLon: 55500, metresPerLat: 111415, streetFile: 'streets.json.gz'},
       dublin: {defaultFrom: 'dub-n10013398691', defaultTo: 'dub-w271055200', metresPerLon: 66540, metresPerLat: 111295,
         streetFile: 'streets.json.gz'},
       seattle: {defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe', metresPerLon: 75200, metresPerLat: 111180},
@@ -89,14 +100,29 @@ async function loadCity() {
       curatedIds: [], curatedLegs: [], savedKey: 'pubways.saved.' + cityId + '.v1', ...details
     };
   }
-  await Promise.all([import('./places.js'), import('./paths.js'), import('./expanded.js')]);
+  document.querySelector('label[for="areaFilter"]').textContent = 'Borough or area';
+  document.querySelector('#areaFilter option').textContent = 'All areas';
+  document.getElementById('pubQuery').placeholder = 'Name, street, postcode or area';
+  const credit = document.createElement('a');
+  credit.href = 'https://ratings.food.gov.uk/open-data';
+  credit.target = '_blank';
+  credit.rel = 'noopener';
+  credit.textContent = 'Food Standards Agency';
+  document.querySelector('.attribution').append(' · ', credit);
+  const [atlas, map] = await Promise.all([
+    readAtlasFile('london/atlas.json?v=ldn2'), readAtlasFile('london/config.json'),
+    import('./places.js'), import('./paths.js'), import('./expanded.js')
+  ]);
+  const {applyAccess, accessLeg} = await import('./london/access.js?v=e8780932224c');
+  applyAccess(atlas.pubs);
   return {
-    id: 'london', name: city, assetRoot: '', pubs: [...window.PUBS, ...window.EXTRA_PUBS],
+    accessLeg, removedIds: atlas.removedIds, id: 'london', name: city, assetRoot: 'london/', pubs: atlas.pubs, links: atlas.links,
+    streetFile: 'network.json?v=ldn1', map,
     legs: window.EXTRA_LEGS, curatedIds: window.PUBS.map(pub => pub.id),
     curatedLegs: window.LEGS.map(e => [e.a, e.b, e.meters, e.forward, e.reverse, window.WALK_PATHS[e.a + ':' + e.b]]),
     defaultFrom: 'anchor', defaultTo: 'tap', metresPerLon: 69285, metresPerLat: 111240,
     savedKey: 'pubways.saved.v1',
-    map: {width: 14209.33914638, height: 7104.66957319, tileSize: 1014.95279617, columns: 14, rows: 7, firstTileColumn: -3,
+    inset: {width: 14209.33914638, height: 7104.66957319, tileSize: 1014.95279617, columns: 14, rows: 7, firstTileColumn: -3,
       westMercator: -26905.83395638202, northMercator: 6716674.5494750077, metersPerUnit: 2.409949422637}
   };
 }
@@ -104,7 +130,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js?v=cdbeac8a4a6e');
+  await import('./app.js?v=0bf70b389f6b');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');
