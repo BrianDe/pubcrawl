@@ -14,7 +14,7 @@ cityPicker.disabled = false;
 window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI', berlin: 'en-DE'}[cityId];
+document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI', berlin: 'en-DE', newcastle: 'en-GB'}[cityId];
 document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
 document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
@@ -53,6 +53,18 @@ if (cityId === 'nyc') {
     if (attribution.childElementCount) attribution.append(' · ');
     attribution.append(link);
   }
+}
+if (cityId === 'newcastle') {
+  const source = document.querySelector('.attribution a:last-child');
+  source.href = 'https://ratings.food.gov.uk/open-data';
+  source.textContent = 'Food Standards Agency';
+  const boundary = source.cloneNode(false);
+  boundary.href = 'https://www.data.gov.uk/dataset/11d2f1bc-0db2-4c4e-9d89-bafdd3032d45/wards-december-2025-boundaries-uk-bgc';
+  boundary.textContent = 'Wards: ONS / OS © Crown copyright';
+  source.parentElement.append(' · ', boundary);
+  document.querySelector('label[for="areaFilter"]').textContent = 'Ward';
+  document.querySelector('#areaFilter option').textContent = 'All wards';
+  document.getElementById('pubQuery').placeholder = 'Venue, street, postcode or ward';
 }
 if (cityId === 'berlin') {
   const credit = document.querySelector('.attribution a:last-child');
@@ -102,6 +114,9 @@ async function loadCity() {
     const root = cityId + '/';
     const [atlas, map] = await Promise.all([readAtlasFile(root + (cityId === 'helsinki' ? 'atlas.json?v=hel2' : 'atlas.json')), readAtlasFile(root + 'config.json')]);
     const details = {
+      newcastle: {defaultFrom: 'ncl-w1151916342', defaultTo: 'ncl-w132013219',
+        defaultVia: ['ncl-n1829204104', 'ncl-w132013222'], defaultMaxPubs: 4,
+        metresPerLon: 64000, metresPerLat: 111325, streetFile: 'streets.json.gz'},
       berlin: {defaultFrom: 'ber-n4866118021', defaultTo: 'ber-n1746938767',
         defaultVia: ['ber-n3390615493', 'ber-n5884458286'], defaultMaxPubs: 4,
         metresPerLon: 67900, metresPerLat: 111275, streetFile: 'network.json'},
@@ -150,7 +165,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js?v=bc1f08cae49f');
+  await import('./app.js?v=247c99df027d');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');
