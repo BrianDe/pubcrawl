@@ -20,7 +20,8 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, separators=(',', ':'), ensure_ascii=False))
 
 
-def extract(pbf, directory):
+def extract(pbf, directory, bounds=(WEST,SOUTH,EAST,NORTH), scale=SCALE):
+    west,south,east,north=bounds
     out = Path(directory)
     out.mkdir(parents=True, exist_ok=True)
     streets = WalkingWays()
@@ -35,7 +36,7 @@ def extract(pbf, directory):
             for n in obj.nodes:
                 if not n.location.valid(): continue
                 lon, lat = n.lon, n.lat
-                if WEST-.007<lon<EAST+.007 and SOUTH-.005<lat<NORTH+.005:
+                if west-.007<lon<east+.007 and south-.005<lat<north+.005:
                     streets.nodes[n.ref] = (lon, lat)
             streets.way(obj)
     ids = sorted({n for edge in streets.segments for n in edge})
@@ -43,7 +44,7 @@ def extract(pbf, directory):
     coords = np.array([streets.nodes[v] for v in ids])
     pairs = np.array([(index[a],index[b]) for a,b in streets.segments], dtype=np.int32)
     factors = np.array([factor for factor,name in streets.segments.values()])
-    lengths = np.linalg.norm((coords[pairs[:,0]]-coords[pairs[:,1]])*SCALE, axis=1)
+    lengths = np.linalg.norm((coords[pairs[:,0]]-coords[pairs[:,1]])*scale, axis=1)
     weights = np.maximum(1,np.rint(lengths*factors*100))
     names = [''] + sorted({name for factor,name in streets.segments.values()}-{''})
     name_index = {n:i for i,n in enumerate(names)}
@@ -53,25 +54,29 @@ def extract(pbf, directory):
     matrix = coo_matrix((np.tile(weights,2), (np.r_[a,b],np.r_[b,a])), shape=(len(coords),len(coords))).tocsr()
     _, comp = connected_components(matrix)
     main = np.flatnonzero(comp==np.argmax(np.bincount(comp)))
-    tree = cKDTree(coords[main]*SCALE)
     np.savez(out/"graph",coords=coords,pairs=pairs,weights=weights,names=names,label=label,main=main)
 
 def build(directory, output):
+    root=Path(directory)
+    old=json.loads(Path('dist/streets.json').read_text())
+    pubs=json.loads((root/'pubs.json').read_text())
+    removed=json.loads(Path(__file__).with_name('removed.json').read_text())
+    pubs=[pub for pub in pubs if pub['id'] not in removed]
+    build_graph(root,output,pubs,old,removed,SCALE,125)
+
+
+def build_graph(directory, output, pubs, old, removed, scale, snap_limit):
     from collections import defaultdict
     import hashlib
     root,out=Path(directory),Path(output)
     f=np.load(root/'graph.npz')
     coords,pairs,weights,names,label,main=[f[k] for k in ('coords','pairs','weights','names','label','main')]
-    xy=coords*SCALE
+    xy=coords*scale
     n=len(coords)
     active=np.zeros(n,bool);active[main]=True
     mask=active[pairs[:,0]]
     edges=np.column_stack((pairs,weights,label)).astype(np.int32)[mask]
     tree=cKDTree(xy[main])
-    old=json.loads(Path('dist/streets.json').read_text())
-    pubs=json.loads((root/'pubs.json').read_text())
-    removed=json.loads(Path(__file__).with_name('removed.json').read_text())
-    pubs=[pub for pub in pubs if pub['id'] not in removed]
     snaps={}
     groups=defaultdict(list)
     for p in pubs:
@@ -79,8 +84,8 @@ def build(directory, output):
         loc=[p['lon'],p['lat']]
         if id in old['snaps']:
             loc=np.array(old['nodes'][old['snaps'][id]])/old['scale']
-        d,i=tree.query(loc*SCALE)
-        if d>125 or p.get('routable')==False:
+        d,i=tree.query(loc*scale)
+        if d>snap_limit or p.get('routable')==False:
             assert id not in old['snaps'],(id,d)
             p.update(routable=False)
             if 'walking directions unavailable' not in p.get('accessNote','').lower():
@@ -92,7 +97,7 @@ def build(directory, output):
     nearby_roads=cKDTree((xy[named[:,0]]+xy[named[:,1]])*.5)
     for p in pubs:
         if not p.get('address') or p['address'].isdigit():
-            d,j=nearby_roads.query(np.array([p['lon'],p['lat']])*SCALE)
+            d,j=nearby_roads.query(np.array([p['lon'],p['lat']])*scale)
             if d<95:p['address']='Near '+names[named[j,3]]
     fixed=np.zeros(n,bool);fixed[list(groups)]=True
     # Peel unused dead ends. Retain every venue attachment.
