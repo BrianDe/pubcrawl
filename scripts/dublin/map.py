@@ -19,18 +19,18 @@ ROADS = {'motorway':6,'trunk':6,'primary':5,'secondary':5,'tertiary':4,'resident
          'living_street':3,'pedestrian':2,'footway':1,'path':1,'steps':1,'service':1,'cycleway':1}
 
 
-def run(pbf, directory, bounds):
+def run(pbf, directory, bounds, unit=UNIT):
     west,south,east,north=bounds
     merc_w=RADIUS*math.radians(west-.007)
     merc_n=RADIUS*math.asinh(math.tan(math.radians(north+.005)))
     def project(lon,lat):
-        return ((RADIUS*math.radians(lon)-merc_w)/UNIT,
-                (merc_n-RADIUS*math.asinh(math.tan(math.radians(lat))))/UNIT)
+        return ((RADIUS*math.radians(lon)-merc_w)/unit,
+                (merc_n-RADIUS*math.asinh(math.tan(math.radians(lat))))/unit)
     out=Path(directory); (out/'tiles').mkdir(parents=True, exist_ok=True)
     w,h=project(east+.007,south-.005)
     cols,rows=math.ceil(w/TILE), math.ceil(h/TILE)
     write=dict(width=cols*TILE,height=rows*TILE,tileSize=TILE,columns=cols,rows=rows,
-               westMercator=merc_w,northMercator=merc_n,metersPerUnit=UNIT,tileExtension='webp')
+               westMercator=merc_w,northMercator=merc_n,metersPerUnit=unit,tileExtension='webp')
     (out/'config.json').write_text(json.dumps(write, indent=2)+'\n')
     layers=defaultdict(list); coasts=[]; streets=[]; places=[]
     def add(kind,points,holes=()):

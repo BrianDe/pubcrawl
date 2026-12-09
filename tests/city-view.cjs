@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const read=f=>fs.readFileSync(__dirname+'/../dist/'+f,'utf8');
 const app=read('app.js'),projection=read('projection.js');
 const button=()=>({style:{},offsetWidth:100,setAttribute(){}});
-for(const [id,name] of Object.entries({london:'London',nyc:'New York City',dublin:'Dublin',seattle:'Seattle',helsinki:'Helsinki'})){
+for(const [id,name] of Object.entries({london:'London',nyc:'New York City',dublin:'Dublin',seattle:'Seattle',helsinki:'Helsinki',berlin:'Berlin'})){
  const map={focus(){}},elements={cityView:button(),nearby:button(),popup:button()};
  const c={map,PUB_CITY:{id,name},PUB_MAP:JSON.parse(read(id+'/config.json')),
   options:JSON.parse(read(id+'/atlas.json')).pubs.filter(p=>!p.unavailable),

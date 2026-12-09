@@ -14,7 +14,7 @@ cityPicker.disabled = false;
 window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI'}[cityId];
+document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI', berlin: 'en-DE'}[cityId];
 document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
 document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
@@ -54,6 +54,14 @@ if (cityId === 'nyc') {
     attribution.append(link);
   }
 }
+if (cityId === 'berlin') {
+  const credit = document.querySelector('.attribution a:last-child');
+  credit.href = 'https://download.geofabrik.de/europe/germany/berlin.html';
+  credit.textContent = 'Geofabrik';
+  document.querySelector('label[for="areaFilter"]').textContent = 'Borough or neighbourhood';
+  document.querySelector('#areaFilter option').textContent = 'All areas';
+  document.getElementById('pubQuery').placeholder = 'Venue, street, neighbourhood or borough';
+}
 if (cityId === 'helsinki') {
   const credit = document.querySelector('.attribution a:last-child');
   credit.href = 'https://kartta.hel.fi/';
@@ -85,6 +93,9 @@ async function loadCity() {
     const root = cityId + '/';
     const [atlas, map] = await Promise.all([readAtlasFile(root + 'atlas.json'), readAtlasFile(root + 'config.json')]);
     const details = {
+      berlin: {defaultFrom: 'ber-n4866118021', defaultTo: 'ber-n1746938767',
+        defaultVia: ['ber-n3390615493', 'ber-n5884458286'], defaultMaxPubs: 4,
+        metresPerLon: 67900, metresPerLat: 111275, streetFile: 'network.json'},
       helsinki: {defaultFrom: 'hel-n1376356016', defaultTo: 'hel-n5368320181',
         defaultVia: ['hel-n1369465658', 'hel-n3423321083'], defaultMaxPubs: 4,
         metresPerLon: 55500, metresPerLat: 111415, streetFile: 'streets.json.gz'},
@@ -130,7 +141,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js?v=0bf70b389f6b');
+  await import('./app.js?v=a3027a397edc');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');

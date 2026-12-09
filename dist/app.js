@@ -236,11 +236,11 @@ async function planWalk(from,to,maxPubs,via,custom){
  return ids===base.ids&&!PUB_CITY.links?{...base,maxPubs}:walkThrough(ids,maxPubs);
 }
 const options=[...pubs.values()].filter(pub=>!pub.unavailable).sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
-const normal=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
+const normal=text=>text.toLowerCase().replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const neighbourhoods=p=>[p.area,...(p.alsoIn||[]),p.borough].filter(Boolean);
 const venueTypes={hotel:'Hotel bar',restaurant:['dublin','nyc'].includes(PUB_CITY.id)?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden',winery:'Winery',distillery:'Distillery',venue:'Entertainment venue',licensed:'Licensed food and drink venue'};
 if(PUB_CITY.id==='london')venueTypes.licensed='Other pub, bar or club';
-if(['nyc','london','helsinki'].includes(PUB_CITY.id)){
+if(['nyc','london','helsinki','berlin'].includes(PUB_CITY.id)){
  const found=new Set(options.flatMap(p=>p.types||[]));
  $('venueType').replaceChildren(new Option('All venues',''),...Object.entries(venueTypes)
   .filter(([id])=>found.has(id)).map(([id,label])=>new Option(label,id)));
@@ -250,9 +250,9 @@ function venueDetails(p){
 }
 const searchText=new Map(options.map(p=>[p.id,normal([p.name,p.hotel,p.access?.terminal?"T"+p.access.terminal+" Terminal "+p.access.terminal:"",...(p.aliases||[]),...(p.types||[]).map(t=>venueTypes[t]),...neighbourhoods(p),p.address,PUB_CITY.id==='london'?p.address?.match(/\b[A-Z]{1,2}\d[\dA-Z]?\s*\d[A-Z]{2}\b/i)?.[0].replace(/\s/g,''):''].join(' '))]));
 const areas=[...new Set(options.flatMap(neighbourhoods))].sort();
-if(PUB_CITY.id==='london'){
+if(['london','berlin'].includes(PUB_CITY.id)){
  const boroughs=new Set(options.map(p=>p.borough));
- for(const [label,values] of [['Boroughs and the City',areas.filter(a=>boroughs.has(a))],['Neighbourhoods',areas.filter(a=>!boroughs.has(a))]]){
+ for(const [label,values] of [[PUB_CITY.id==='berlin'?'Boroughs':'Boroughs and the City',areas.filter(a=>boroughs.has(a))],['Neighbourhoods',areas.filter(a=>!boroughs.has(a))]]){
   const group=document.createElement('optgroup');group.label=label;
   for(const a of values)group.append(new Option(a,a));
   $('areaFilter').append(group);
@@ -277,7 +277,7 @@ $('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endP
 const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
 $('maxPubs').max=String(options.length);
 $('maxPubs').value=sharedLimit??(!hasWalk&&PUB_CITY.defaultMaxPubs?PUB_CITY.defaultMaxPubs:'');
-$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length.toLocaleString() +(['dublin','nyc','helsinki'].includes(PUB_CITY.id)?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length.toLocaleString() +(['dublin','nyc','helsinki','berlin'].includes(PUB_CITY.id)?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
 if(PUB_CITY.id==='london')$('coverage').textContent='Explore '+options.length.toLocaleString()+' venue listings across Greater London. Check opening hours and entry before you go.';
 let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
@@ -357,7 +357,7 @@ function renderResults(){
   const name=document.createElement('strong'),info=document.createElement('small');
   name.textContent=p.name;info.textContent=venueDetails(p);
   b.append(name,info);
-  if(PUB_CITY.id==='london'&&p.routable===false)b.disabled=true;
+  if(p.routable===false)b.disabled=true;
   b.onclick=()=>{
    $('picker').close();
    if(picking==='insert')insertStop(p.id,$('stopPosition').value);
