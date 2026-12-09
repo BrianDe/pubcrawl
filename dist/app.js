@@ -238,7 +238,7 @@ async function planWalk(from,to,maxPubs,via,custom){
 const options=[...pubs.values()].filter(pub=>!pub.unavailable).sort((a,b)=>a.name.replace(/^The /i,'').localeCompare(b.name.replace(/^The /i,''))||a.area.localeCompare(b.area));
 const normal=text=>text.toLowerCase().replace(/ß/g,'ss').normalize('NFKD').replace(/[\u0300-\u036f’‘']/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();
 const neighbourhoods=p=>[p.area,...(p.alsoIn||[]),p.borough].filter(Boolean);
-const venueTypes={hotel:'Hotel bar',restaurant:['dublin','nyc'].includes(PUB_CITY.id)?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden',winery:'Winery',distillery:'Distillery',venue:'Entertainment venue',licensed:'Licensed food and drink venue'};
+const venueTypes={hotel:'Hotel bar',restaurant:['dublin','nyc','helsinki'].includes(PUB_CITY.id)?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden',winery:'Winery',distillery:'Distillery',venue:'Entertainment venue',licensed:'Licensed food and drink venue'};
 if(PUB_CITY.id==='london')venueTypes.licensed='Other pub, bar or club';
 if(['nyc','london','helsinki','berlin'].includes(PUB_CITY.id)){
  const found=new Set(options.flatMap(p=>p.types||[]));

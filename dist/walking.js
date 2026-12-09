@@ -6,7 +6,7 @@ function loadStreetGraph(){
   streetGraphRequest=fetch(PUB_CITY.assetRoot+(PUB_CITY.streetFile || 'streets.json')).then(async response=>{
    if(!response.ok)throw new Error('Street map unavailable');
    let graph;
-   if(PUB_CITY.streetFile?.endsWith('.gz')){
+   if(PUB_CITY.streetFile?.split('?')[0].endsWith('.gz')){
     const blob=await response.blob();
     const header=new Uint8Array(await blob.slice(0,2).arrayBuffer());
     const stream=header[0]===31&&header[1]===139?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream();

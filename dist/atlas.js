@@ -65,7 +65,16 @@ if (cityId === 'berlin') {
 if (cityId === 'helsinki') {
   const credit = document.querySelector('.attribution a:last-child');
   credit.href = 'https://kartta.hel.fi/';
-  credit.textContent = 'Districts: City of Helsinki';
+  credit.textContent = 'Helsinki districts';
+  for (const [label, url] of [
+    ['City of Helsinki Service Map', 'https://servicemap.hel.fi/'],
+    ['Finnish alcohol licence register', 'https://avoindata.suomi.fi/data/fi/dataset/alkoholielinkeinorekisteri']
+  ]) {
+    const link = credit.cloneNode(false);
+    link.href = url;
+    link.textContent = label;
+    credit.parentElement.append(' · ', link);
+  }
   document.querySelector('label[for="areaFilter"]').textContent = 'District';
   document.querySelector('#areaFilter option').textContent = 'All districts';
   document.getElementById('pubQuery').placeholder = 'Venue, street or district';
@@ -91,14 +100,14 @@ async function readAtlasFile(path) {
 async function loadCity() {
   if (cityId !== 'london') {
     const root = cityId + '/';
-    const [atlas, map] = await Promise.all([readAtlasFile(root + 'atlas.json'), readAtlasFile(root + 'config.json')]);
+    const [atlas, map] = await Promise.all([readAtlasFile(root + (cityId === 'helsinki' ? 'atlas.json?v=hel2' : 'atlas.json')), readAtlasFile(root + 'config.json')]);
     const details = {
       berlin: {defaultFrom: 'ber-n4866118021', defaultTo: 'ber-n1746938767',
         defaultVia: ['ber-n3390615493', 'ber-n5884458286'], defaultMaxPubs: 4,
         metresPerLon: 67900, metresPerLat: 111275, streetFile: 'network.json'},
       helsinki: {defaultFrom: 'hel-n1376356016', defaultTo: 'hel-n5368320181',
         defaultVia: ['hel-n1369465658', 'hel-n3423321083'], defaultMaxPubs: 4,
-        metresPerLon: 55500, metresPerLat: 111415, streetFile: 'streets.json.gz'},
+        metresPerLon: 55500, metresPerLat: 111415, streetFile: 'streets.json.gz?v=hel2'},
       dublin: {defaultFrom: 'dub-n10013398691', defaultTo: 'dub-w271055200', metresPerLon: 66540, metresPerLat: 111295,
         streetFile: 'streets.json.gz'},
       seattle: {defaultFrom: 'sea-the-diller-room', defaultTo: 'sea-the-5-point-cafe', metresPerLon: 75200, metresPerLat: 111180},
@@ -141,7 +150,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js?v=a3027a397edc');
+  await import('./app.js?v=bc1f08cae49f');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');

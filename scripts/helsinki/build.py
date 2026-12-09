@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import unicodedata
 
 import numpy as np
 import osmium
@@ -75,7 +76,44 @@ def venues(pbf, districts_path):
         if not any(old['name'].casefold() == rec['name'].casefold() and
                    np.hypot((old['lon']-rec['lon'])*SCALE[0], (old['lat']-rec['lat'])*SCALE[1]) < 50 for old in kept):
             kept.append(rec)
-    return kept
+    return add_reviewed_venues(kept, index, names)
+
+
+def name_keys(record):
+    def normalized(value):
+        letters = unicodedata.normalize('NFKD', value.casefold())
+        return ''.join(c for c in letters if c.isalnum())
+    return {normalized(n) for n in [record['name'], *record.get('aliases', [])]}
+
+
+def add_reviewed_venues(records, districts, district_names):
+    # Retain existing stop IDs for shared routes when sources describe the same business.
+    known_ids = {r['id'] for r in records}
+    known_names = [(name_keys(r), r) for r in records]
+    reviewed = json.loads(Path(__file__).with_name('reviewed-venues.json').read_text())
+    for row in reviewed:
+        if row['id'] in known_ids:
+            continue
+        keys = name_keys(row)
+        point = Point(row['lon'], row['lat'])
+        west, south, east, north = BOUNDS
+        if not (west <= point.x <= east and south <= point.y <= north):
+            continue
+        hits = districts.query(point, predicate='intersects')
+        if not len(hits):
+            continue
+        if any(keys & old_keys and np.hypot((point.x - old['lon']) * SCALE[0],
+                                            (point.y - old['lat']) * SCALE[1]) < 75
+               for old_keys, old in known_names):
+            continue
+        record = {key: row[key] for key in ('id', 'name', 'types', 'lon', 'lat', 'address')}
+        if row.get('aliases'):
+            record['aliases'] = row['aliases']
+        record['area'] = district_names[hits[0]]
+        records.append(record)
+        known_ids.add(record['id'])
+        known_names.append((keys, record))
+    return records
 
 
 if __name__ == '__main__':
