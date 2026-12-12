@@ -33,7 +33,7 @@ def distance(a, b):
     return math.hypot((a['lon'] - b['lon']) * SCALE[0], (a['lat'] - b['lat']) * SCALE[1])
 
 
-def osm_venues(pbf):
+def osm_venues(pbf, prefix='ncl-'):
     factory = osmium.geom.WKBFactory()
     source = osmium.FileProcessor(pbf).with_locations().with_areas().with_filter(
         osmium.filter.KeyFilter('amenity', 'bar', 'taproom'))
@@ -59,7 +59,7 @@ def osm_venues(pbf):
         street = ' '.join(filter(None, [t.get('addr:housenumber'), t.get('addr:street')]))
         aliases = sorted({s.strip() for keyname in ('alt_name', 'short_name', 'name:en')
                           for s in t.get(keyname, '').split(';')} - {'', name})
-        yield dict(id='ncl-' + key, name=name, aliases=aliases, types=types, lat=round(point.y, 6),
+        yield dict(id=prefix + key, name=name, aliases=aliases, types=types, lat=round(point.y, 6),
                    lon=round(point.x, 6), address=', '.join(filter(None, [street, t.get('addr:postcode')])))
 
 

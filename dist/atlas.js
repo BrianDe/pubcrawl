@@ -14,7 +14,7 @@ cityPicker.disabled = false;
 window.addEventListener('pageshow', () => { cityPicker.value = cityId; });
 
 document.title = 'Pubways · ' + city + ' walking atlas';
-document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI', berlin: 'en-DE', newcastle: 'en-GB'}[cityId];
+document.documentElement.lang = {seattle: 'en-US', nyc: 'en-US', dublin: 'en-IE', london: 'en-GB', helsinki: 'en-FI', berlin: 'en-DE', newcastle: 'en-GB', cambridge: 'en-GB'}[cityId];
 document.querySelector('.brand').href = cityId === 'london' ? './' : './?city=' + cityId;
 document.querySelector('.pub-art').src = cityId === 'seattle' ? 'seattle/engraving.webp' : 'pub-engraving.webp';
 document.getElementById('savedIntro').textContent = city + ' walks you’ve kept on this device.';
@@ -54,7 +54,7 @@ if (cityId === 'nyc') {
     attribution.append(link);
   }
 }
-if (cityId === 'newcastle') {
+if (cityId === 'newcastle' || cityId === 'cambridge') {
   const source = document.querySelector('.attribution a:last-child');
   source.href = 'https://ratings.food.gov.uk/open-data';
   source.textContent = 'Food Standards Agency';
@@ -114,6 +114,9 @@ async function loadCity() {
     const root = cityId + '/';
     const [atlas, map] = await Promise.all([readAtlasFile(root + (cityId === 'helsinki' ? 'atlas.json?v=hel2' : 'atlas.json')), readAtlasFile(root + 'config.json')]);
     const details = {
+      cambridge: {defaultFrom: 'cam-w149032866', defaultTo: 'cam-w137992313',
+        defaultVia: ['cam-n2538127975', 'cam-n20921876'], defaultMaxPubs: 4,
+        metresPerLon: 68370, metresPerLat: 111270, streetFile: 'streets.json.gz'},
       newcastle: {defaultFrom: 'ncl-w1151916342', defaultTo: 'ncl-w132013219',
         defaultVia: ['ncl-n1829204104', 'ncl-w132013222'], defaultMaxPubs: 4,
         metresPerLon: 64000, metresPerLat: 111325, streetFile: 'streets.json.gz'},
@@ -165,7 +168,7 @@ async function loadCity() {
 try {
   window.PUB_CITY = await loadCity();
   window.PUB_MAP = window.PUB_CITY.map;
-  await import('./app.js?v=247c99df027d');
+  await import('./app.js?v=0092a229f03a');
 } catch {
   document.getElementById('coverage').textContent = 'The ' + city + ' atlas could not be loaded.';
   const retry = document.getElementById('retryRoute');

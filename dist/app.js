@@ -240,7 +240,7 @@ const normal=text=>text.toLowerCase().replace(/ß/g,'ss').normalize('NFKD').repl
 const neighbourhoods=p=>[p.area,...(p.alsoIn||[]),p.borough].filter(Boolean);
 const venueTypes={hotel:'Hotel bar',restaurant:['dublin','nyc','helsinki'].includes(PUB_CITY.id)?'Licensed restaurant or café':'Restaurant bar',pub:'Pub',bar:'Bar',taproom:'Taproom or brewpub',nightclub:'Nightclub',biergarten:'Beer garden',winery:'Winery',distillery:'Distillery',venue:'Entertainment venue',licensed:'Licensed food and drink venue'};
 if(['london','newcastle'].includes(PUB_CITY.id))venueTypes.licensed='Other pub, bar or club';
-if(['nyc','london','helsinki','berlin','newcastle'].includes(PUB_CITY.id)){
+if(['nyc','london','helsinki','berlin','newcastle','cambridge'].includes(PUB_CITY.id)){
  const found=new Set(options.flatMap(p=>p.types||[]));
  $('venueType').replaceChildren(new Option('All venues',''),...Object.entries(venueTypes)
   .filter(([id])=>found.has(id)).map(([id,label])=>new Option(label,id)));
@@ -277,7 +277,7 @@ $('from').value=hasWalk?startPub:PUB_CITY.defaultFrom;$('to').value=hasWalk?endP
 const sharedLimit=hasWalk?parseLimit(requestedWalk.get('max')):null;
 $('maxPubs').max=String(options.length);
 $('maxPubs').value=sharedLimit??(!hasWalk&&PUB_CITY.defaultMaxPubs?PUB_CITY.defaultMaxPubs:'');
-$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length.toLocaleString() +(['dublin','nyc','helsinki','berlin','newcastle'].includes(PUB_CITY.id)?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
+$('coverage').textContent='Find your way through '+PUB_CITY.name+', one pub at a time. Choose from '+options.length.toLocaleString() +(['dublin','nyc','helsinki','berlin','newcastle','cambridge'].includes(PUB_CITY.id)?' drinking establishments.':PUB_CITY.id==='seattle'?' pubs, taprooms and bars.':' pubs.');
 if(PUB_CITY.id==='london')$('coverage').textContent='Explore '+options.length.toLocaleString()+' venue listings across Greater London. Check opening hours and entry before you go.';
 let picking='from',pageSize=60,showNearby=false;
 let customVia=null;
